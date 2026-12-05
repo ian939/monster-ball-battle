@@ -1,7 +1,7 @@
 // 3D 인형뽑기 (plan §5). 볼 더미 = cannon-es 물리, 집게 = 스크립트 연출, 그림 = three.js 저해상도 + 툰 셰이딩 (도트 느낌).
 // 집게는 좌우(x)·앞뒤(z) 로 움직이고 내려간다. 7살이 깊이를 맞출 수 있게 바로 아래 조준점·그림자·위에서 본 지도를 같이 그린다.
-import * as THREE from '../vendor/three.module.min.js?v=2026-12-05i';
-import * as CANNON from '../vendor/cannon-es.js?v=2026-12-05i';
+import * as THREE from '../vendor/three.module.min.js?v=2026-12-05j';
+import * as CANNON from '../vendor/cannon-es.js?v=2026-12-05j';
 const MBB = window.MBB;
 
 export const W = 480, H = 360; // 내부 해상도 (정수배로 키워 보여 줌)
@@ -16,7 +16,8 @@ const CLAW_R = 0.7; // 볼을 잡을 수 있는 가로 거리
 const HOLD = 1.0; // 집게 몸통 높이 − 잡은 볼 중심
 const FLOOR_STOP = 1.25;
 export const MOVE_TIME = 25;
-const SPD = { move: 2.6, drop: 3.6, lift: 3.0, carry: 3.4 };
+const SPD = { move: 2.6, fine: 0.7, drop: 3.6, lift: 3.0, carry: 3.4 };
+const FINE_T = 0.35; // 누르고 처음 0.35초는 천천히 → 톡톡 쳐서 맞출 수 있게
 const TOP = { monster: '#e83838', super: '#3a72e8', hyper: '#2e2e36', master: '#7d3fc8' };
 const rnd = (a, b) => a + Math.random() * (b - a);
 const hd = (a, x, z) => Math.hypot(a.x - x, a.z - z);
@@ -355,12 +356,15 @@ export class Crane3D {
   update(dt) {
     const c = this.claw;
     switch (c.st) {
-      case 'move':
+      case 'move': {
         c.t -= dt;
-        c.x = Math.max(LIM.x0, Math.min(LIM.x1, c.x + c.dx * SPD.move * dt));
-        c.z = Math.max(LIM.z0, Math.min(LIM.z1, c.z + c.dz * SPD.move * dt));
+        c.holdT = c.dx || c.dz ? (c.holdT || 0) + dt : 0;
+        const sp = c.holdT < FINE_T ? SPD.fine : SPD.move;
+        c.x = Math.max(LIM.x0, Math.min(LIM.x1, c.x + c.dx * sp * dt));
+        c.z = Math.max(LIM.z0, Math.min(LIM.z1, c.z + c.dz * sp * dt));
         if (c.t <= 0) { c.t = 0; c.st = 'drop'; }
         break;
+      }
       case 'drop': {
         const t = this.under();
         const stopY = t ? t.position.y + HOLD : FLOOR_STOP;
@@ -375,16 +379,18 @@ export class Crane3D {
           this.missInfo = null;
           this.slipAt = null;
           if (!t || Math.abs(t.position.y + HOLD - c.y) > 0.45 || hd(t.position, c.x, c.z) >= CLAW_R) {
-            this.missInfo = { empty: !t };
+            this.missInfo = { empty: !t, why: 'off', dx: t ? t.position.x - c.x : 0, dz: t ? t.position.z - c.z : 0 };
             if (t) { t.wakeUp(); t.velocity.set(rnd(-1, 1), 1.2, rnd(-1, 1)); }
           } else {
-            const ch = MBB.Gacha.chance({ kind: t.kind, dx: hd(t.position, c.x, c.z), halfW: CLAW_R, covered: this.covered(t), diff: this.opt.diff, gold: c.gold });
-            if (Math.random() < ch.grip) {
+            // 확률 아님: 위가 비어 있고 허용 오차 안이면 반드시 들린다 (gacha.judge)
+            const j = MBB.Gacha.judge({ kind: t.kind, dist: hd(t.position, c.x, c.z), covered: this.covered(t), diff: this.opt.diff, gold: c.gold });
+            if (j.grip) {
               this.pickUp(t, null);
               const dist = Math.hypot(c.x - HOME.x, c.z - HOME.z);
-              if (Math.random() < ch.slip && dist > 2) this.slipAt = rnd(0.2, 0.8);
+              if (Math.random() < j.slip && dist > 2) this.slipAt = rnd(0.2, 0.8);
             } else {
-              this.pickUp(t, c.y + rnd(0.3, 1.3)); // 거의 잡았다가 놓침
+              this.missInfo = { why: j.why, kind: t.kind, dx: t.position.x - c.x, dz: t.position.z - c.z };
+              t.wakeUp(); t.velocity.set(rnd(-0.6, 0.6), j.why === 'covered' ? 0.6 : 1.4, rnd(-0.6, 0.6)); // 흔들리기만
             }
           }
           this.from = { x: c.x, z: c.z };
@@ -460,7 +466,16 @@ export class Crane3D {
       const ly = c.y - 0.9; // 집게 끝에서
       this.laser.position.set(c.x, (ly + sy) / 2, c.z);
       this.laser.scale.y = Math.max(0.01, ly - sy);
-      this.marker.material.color.setHex(Math.floor(this.t * 4) % 2 ? 0xff3050 : 0xffd23f);
+      // 조준점 색: 초록 = 이대로 잡힘 · 노랑 = 조금 빗나감 · 회색 = 위에 볼이 얹혀 못 듦 · 흰색 = 볼 없음
+      const t = this.under();
+      let col = 0xffffff;
+      if (t) {
+        const j = MBB.Gacha.judge({ kind: t.kind, dist: hd(t.position, c.x, c.z), covered: this.covered(t), diff: this.opt.diff, gold: c.gold });
+        col = j.why === 'ok' ? 0x40e070 : j.why === 'covered' ? 0x9a9ab0 : 0xffd23f;
+      }
+      this.aim = col;
+      this.marker.material.color.setHex(col);
+      this.laser.material.color.setHex(col);
     }
     this.bulbs.forEach((b, i) => b.material.color.setHex((Math.floor(this.t * 4) + i) % 2 ? 0xffe066 : 0x8a5a20));
     this.renderer.render(this.scene, this.camera);
@@ -478,6 +493,7 @@ export class Crane3D {
     for (const b of bs) {
       g.fillStyle = TOP[b.kind];
       g.beginPath(); g.arc(X(b.position.x), Z(b.position.z), R * s, 0, 7); g.fill();
+      if (this.covered(b)) { g.fillStyle = 'rgba(10,8,24,.6)'; g.fill(); } // 덮인 볼은 어둡게 (못 듦)
       g.strokeStyle = '#16141f'; g.lineWidth = 1; g.stroke();
     }
     const c = this.claw;

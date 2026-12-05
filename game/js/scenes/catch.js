@@ -1,7 +1,7 @@
 // 인형뽑기 화면 — 3D 기계 (plan §5). 좌우·앞뒤로 옮기고 잡기
-import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-05i';
-import { showOpen } from './open.js?v=2026-12-05i';
-import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-05i';
+import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-05j';
+import { showOpen } from './open.js?v=2026-12-05j';
+import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-05j';
 const MBB = window.MBB;
 const G = MBB.Gacha;
 
@@ -24,7 +24,7 @@ export default function catchScene(root, { go, S, app }) {
 
   const panel = h('aside', { class: 'panel' },
     h('div', { class: 'panel-top' }, h('button', { class: 'btn small ghost back', onclick: () => go('home') }, '◀ 집'), resBox),
-    msg, h('div', { class: 'mapbox' }, h('span', { class: 'label' }, '위에서 본 모습'), map), startBox, timer, ctrl, shardBox);
+    msg, h('div', { class: 'mapbox' }, h('span', { class: 'label' }, '위에서 본 모습 · 어두운 볼은 위가 막혀 못 들어요'), map), startBox, timer, ctrl, shardBox);
   root.append(h('div', { class: `scene catch ${S.settings.hand === 'left' ? 'lefty' : ''}` }, cvWrap, panel));
 
   let pay = null; // 이번 판에 낸 것 (빈 바닥이면 돌려줌)
@@ -59,7 +59,7 @@ export default function catchScene(root, { go, S, app }) {
     Store.save();
     crane.start(gold);
     if (gold) app.voice('gold');
-    say(gold ? '✨ 황금 집게! 이번엔 꼭 잡혀요!' : '◀ ▶ 는 옆으로, ▲ ▼ 는 앞뒤로! 빨간 점이 볼 위에 오면 잡기!');
+    say(gold ? '✨ 황금 집게! 이번엔 꼭 잡혀요!' : '◀ ▶ 는 옆, ▲ ▼ 는 앞뒤! 톡톡 누르면 조금씩 움직여요. 점이 🟢 초록이 되면 잡기!');
     refresh();
   }
   function refund() {
@@ -75,6 +75,15 @@ export default function catchScene(root, { go, S, app }) {
     refresh();
   }
 
+  // 왜 못 잡았는지 (확률이 아니라 이유가 있다 — 2026-12-05)
+  function missWhy(info) {
+    if (info.slip) return '앗, 무거워서 옮기다 미끄러졌어요!';
+    if (info.why === 'covered') return `${G.BALLS[info.kind].n} 위에 다른 볼이 얹혀 있어서 못 들었어요. 위에 있는 볼부터 꺼내 봐요!`;
+    const p = [];
+    if (info.dx > 0.08) p.push('오른쪽(▶)'); else if (info.dx < -0.08) p.push('왼쪽(◀)');
+    if (info.dz > 0.08) p.push('앞(▼)'); else if (info.dz < -0.08) p.push('뒤(▲)');
+    return `조금 빗나갔어요! ${p.length ? p.join('·') + '으로 조금만 더' : '가운데를 더 정확히'} 맞춰 봐요.`;
+  }
   let lastSt = '';
   crane = new Crane3D(cv, {
     balls: S.machine,
@@ -107,8 +116,7 @@ export default function catchScene(root, { go, S, app }) {
         S.shards = Math.min(G.SHARDS_FOR_GOLD, S.shards + 1);
         app.sfx('miss');
         const full = S.shards >= G.SHARDS_FOR_GOLD;
-        say((info.slip ? '앗, 옮기다 떨어졌어요!' : '아깝다! 거의 잡았는데!') +
-          (full ? ' ⭐ 별조각 5개! 다음 판은 황금 집게예요!' : ' 별조각을 하나 받았어요.'));
+        say(missWhy(info) + (full ? ' ⭐ 별조각 5개! 다음 판은 황금 집게예요!' : ' (별조각 +1)'));
       }
       pay = null;
       Store.save();

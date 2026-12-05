@@ -1,8 +1,8 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-05i';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-05i';
-import { evolveFlow } from './evolve.js?v=2026-12-05i';
-import { VFX } from '../vfx.js?v=2026-12-05i';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-05j';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-05j';
+import { evolveFlow } from './evolve.js?v=2026-12-05j';
+import { VFX } from '../vfx.js?v=2026-12-05j';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {

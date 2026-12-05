@@ -3,10 +3,12 @@
   const MBB = (window.MBB = window.MBB || {});
 
   const BALLS = {
-    monster: { n: '몬스터볼', grip: 0.9, slip: 0.05, odds: [70, 25, 5, 0, 0], w: 1 },
-    super: { n: '슈퍼볼', grip: 0.8, slip: 0.1, odds: [35, 45, 18, 2, 0], w: 2 },
-    hyper: { n: '하이퍼볼', grip: 0.65, slip: 0.15, odds: [0, 35, 45, 17, 3], w: 3 },
-    master: { n: '마스터볼', grip: 0.5, slip: 0.2, odds: [0, 0, 30, 45, 25], w: 4 },
+    // tol = 집게 가운데와 볼 가운데가 이만큼 안이면 반드시 들림 (기계 단위, 볼 반지름 0.55)
+    // slip = 들고 옮기다 미끄러질 확률 (무거운 볼만). 2026-12-05 사용자 결정: 확률 → 실력 + 보이는 이유
+    monster: { n: '몬스터볼', tol: 0.45, slip: 0, odds: [70, 25, 5, 0, 0], w: 1 },
+    super: { n: '슈퍼볼', tol: 0.36, slip: 0.05, odds: [35, 45, 18, 2, 0], w: 2 },
+    hyper: { n: '하이퍼볼', tol: 0.27, slip: 0.1, odds: [0, 35, 45, 17, 3], w: 3 },
+    master: { n: '마스터볼', tol: 0.2, slip: 0.15, odds: [0, 0, 30, 45, 25], w: 4 },
   };
   const ORDER = ['monster', 'super', 'hyper', 'master'];
   // 기계 한 통 (3D 기계, 2026-12-05): 60개면 두 층 넘게 쌓여 바닥의 마스터볼이 덮인다
@@ -56,17 +58,18 @@
     return { kind, grade, id, isNew, candy: isNew ? 0 : CANDY[grade] };
   }
 
-  // 집게 판정. dx = 집게 중심과 볼 중심 거리, halfW = 집게 반폭 (plan §5.3)
-  function chance({ kind, dx, halfW, covered, diff, gold }) {
-    if (gold) return { grip: 1, slip: 0 };
+  // 집게 판정 (확률 아님). dist = 집게 가운데와 볼 가운데 가로 거리
+  // → { grip: 들리나, slip: 옮기다 미끄러질 확률, why: 'ok' | 'covered' | 'off' }
+  //   위에 볼이 얹혀 있으면 못 든다 (먼저 걷어내기). 허용 오차 밖이면 빗나감. 황금 집게는 무조건.
+  function judge({ kind, dist, covered, diff, gold }) {
+    if (gold) return { grip: true, slip: 0, why: 'ok' };
     const b = BALLS[kind];
-    const center = 1 - Math.min(1, Math.abs(dx) / halfW) * 0.6;
     const d = DIFF[diff] || 1;
-    return {
-      grip: Math.max(0, Math.min(0.98, b.grip * center * (covered ? 0.5 : 1) * d)),
-      slip: Math.max(0, Math.min(1, b.slip / d)),
-    };
+    if (covered) return { grip: false, slip: 0, why: 'covered' };
+    if (dist > b.tol * d) return { grip: false, slip: 0, why: 'off' };
+    return { grip: true, slip: Math.min(1, b.slip / d), why: 'ok' };
   }
+  const tolOf = (kind, diff) => BALLS[kind].tol * (DIFF[diff] || 1);
 
   // 기계에 남은 볼 종류 목록 → 새로 넣을 볼 (적으면 한 통 채움, 마스터볼은 기계에 최대 1개)
   function refill(kinds) {
@@ -79,5 +82,5 @@
     return add;
   }
 
-  MBB.Gacha = { BALLS, ORDER, FULL, CANDY, SHARDS_FOR_GOLD, PRICE, REFILL_BELOW, rollGrade, pickMon, open, chance, refill, pools };
+  MBB.Gacha = { BALLS, ORDER, FULL, CANDY, SHARDS_FOR_GOLD, PRICE, REFILL_BELOW, rollGrade, pickMon, open, judge, tolOf, refill, pools };
 })();

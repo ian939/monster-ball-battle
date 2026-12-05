@@ -43,16 +43,16 @@ for (const kind of G.ORDER) {
   ok(a.id === b.id, '같은 씨앗인데 결과가 다름');
 }
 
-// 집게 판정
+// 집게 판정 (확률 아님, 2026-12-05): 위가 비고 허용 오차 안이면 반드시 들림
 {
-  const c = (o) => G.chance(Object.assign({ halfW: 13, covered: false, diff: 'normal' }, o));
-  ok(c({ kind: 'monster', dx: 0 }).grip === 0.9, '몬스터볼 가운데 = 90%');
-  ok(Math.abs(c({ kind: 'master', dx: 13 }).grip - 0.2) < 1e-9, '마스터볼 가장자리 = 50%×0.4');
-  ok(c({ kind: 'hyper', dx: 0, covered: true }).grip === 0.325, '덮인 볼 ×0.5');
-  ok(c({ kind: 'master', dx: 9, gold: true }).grip === 1 && c({ kind: 'master', gold: true }).slip === 0, '황금 집게 = 100%');
-  ok(c({ kind: 'monster', dx: 0, diff: 'easy' }).grip <= 0.98, '쉬움에서도 98% 상한');
+  const j = (o) => G.judge(Object.assign({ covered: false, diff: 'normal' }, o));
+  ok(j({ kind: 'monster', dist: 0.44 }).grip && !j({ kind: 'monster', dist: 0.46 }).grip, '몬스터볼 허용 0.45');
+  ok(j({ kind: 'master', dist: 0.19 }).grip && j({ kind: 'master', dist: 0.21 }).why === 'off', '마스터볼 허용 0.2');
+  ok(j({ kind: 'monster', dist: 0, covered: true }).why === 'covered', '덮이면 정중앙이어도 못 듦');
+  ok(j({ kind: 'master', dist: 0.6, covered: true, gold: true }).grip, '황금 집게 = 무조건');
+  ok(j({ kind: 'monster', dist: 0 }).slip === 0 && j({ kind: 'master', dist: 0 }).slip === 0.15, '미끄러짐: 몬스터 0, 마스터 15%');
+  ok(j({ kind: 'hyper', dist: 0.3, diff: 'easy' }).grip && !j({ kind: 'hyper', dist: 0.3 }).grip, '쉬움이면 허용 오차가 넓다');
 }
-
 // 채우기
 {
   const total = Object.values(G.FULL).reduce((a, b) => a + b, 0);
@@ -64,17 +64,18 @@ for (const kind of G.ORDER) {
   ok(full.length === total && full.filter((k) => k === 'master').length === G.FULL.master, `빈 기계 = ${total}개, 마스터 ${G.FULL.master}`);
 }
 
-// 기대 성공률 (가운데 ±6px 로 맞춘다고 가정, 덮임 20%)
+// 아이 조준 오차(가로 거리가 평균 약 0.15 → 레일리 σ=0.12)로 위가 빈 볼을 노릴 때 실제로 받는 비율
 {
   const rng = MBB.rng('exp');
   for (const kind of G.ORDER) {
     let got = 0;
     const T = 20000;
     for (let i = 0; i < T; i++) {
-      const ch = G.chance({ kind, dx: (rng() * 2 - 1) * 6, halfW: 13, covered: rng() < 0.2, diff: 'normal' });
-      if (rng() < ch.grip && rng() >= ch.slip) got++;
+      const dist = 0.12 * Math.sqrt(-2 * Math.log(1 - rng()));
+      const r = G.judge({ kind, dist, covered: false, diff: 'normal' });
+      if (r.grip && rng() >= r.slip) got++;
     }
-    console.log(`잡아서 나오기 기대값 ${G.BALLS[kind].n}: ${((got / T) * 100).toFixed(0)}%`);
+    console.log(`위가 빈 ${G.BALLS[kind].n}을 노렸을 때 받는 비율: ${((got / T) * 100).toFixed(0)}%`);
   }
 }
 

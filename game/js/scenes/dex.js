@@ -1,5 +1,5 @@
 // 도감 (plan §8)
-import { h, bgStyle, sprite, stars, typeChip, modal, GRADE_COL } from '../ui.js?v=2026-12-05i';
+import { h, bgStyle, sprite, stars, typeChip, modal, GRADE_COL } from '../ui.js?v=2026-12-05j';
 const MBB = window.MBB;
 
 export default function dex(root, { go, S }) {
