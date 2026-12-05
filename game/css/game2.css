@@ -458,3 +458,7 @@
   .oppcard .tipbox .tip ~ .tip { display: none; } /* 팁은 하나만 (나머지는 배틀 소개·결과에서) */
   .oppcard .btn.big { min-height: 56px; }
 }
+/* 퀴즈 돌아가며 하기 */
+.qz-subj.done { filter: grayscale(.7) brightness(.75); }
+.qz-cycle { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 18px; background: rgba(0,0,0,.4); padding: 6px 12px; }
+.qz-cycle span.on { color: var(--yellow); } .qz-cycle small { color: var(--muted); }

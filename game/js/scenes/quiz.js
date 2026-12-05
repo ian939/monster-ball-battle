@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06p';
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06r';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -30,6 +30,10 @@ export default function quiz(root, { go, S, app }) {
     return h('i', { class: sb.cleared[lv] ? 'done' : lv <= sb.open ? 'open' : '' }, ['', '①', '②', '③'][lv]);
   }));
   const left = () => Qz.roundsLeft(Q, perDay(), today);
+  const rotate = () => S.settings.quizRotate !== false; // 돌아가며 하기 (부모 모드에서 끌 수 있음)
+  const isLocked = (k) => Qz.locked(Q, k, rotate());
+  const others = (k) => Qz.KEYS.filter((x) => x !== k && !Q.cycle.includes(x)).map((x) => Qz.SUBJ[x].n).join('·');
+  const lockedToast = (k) => app.toast(`${Qz.SUBJ[k].n}은(는) 이번에 했어요! ${others(k)}을(를) 한 번씩 하면 다시 할 수 있어요.`, 3000);
 
   // ---------- 1. 과목 고르기 ----------
   function menu() {
@@ -40,15 +44,18 @@ export default function quiz(root, { go, S, app }) {
     body.replaceChildren(
       h('div', { class: 'qz-subjs' }, Qz.KEYS.map((k) => {
         const s = Qz.SUBJ[k], sb = Q.subj[k];
-        return h('button', { class: 'qz-subj', style: { '--sc': s.c }, onclick: () => (sb.base ? levels(k) : testIntro([k])) },
+        const lk = isLocked(k);
+        return h('button', { class: `qz-subj ${lk ? 'done' : ''}`, style: { '--sc': s.c }, onclick: () => (!sb.base ? testIntro([k]) : lk ? lockedToast(k) : levels(k)) },
           h('span', { class: 'qz-stampn' }, `⭐ ${Q.stamps[k] || 0}`),
           h('div', { class: 'qz-ic' }, s.ic), h('div', { class: 'qz-n' }, s.n),
-          sb.base ? dots(k) : h('div', { class: 'qz-s' }, '🔍 실력 알아보기'));
+          !sb.base ? h('div', { class: 'qz-s' }, '🔍 실력 알아보기') : lk ? h('div', { class: 'qz-s' }, '✅ 했어요! 다른 과목 먼저') : dots(k));
       })),
       h('div', { class: 'row qz-row' },
         anyBase ? h('button', { class: 'btn big blue', onclick: () => start('mix', null) }, '🌈 골고루 퀴즈') : null,
         h('button', { class: 'btn big gold', onclick: stampBoard }, '⭐ 스탬프판'),
         !Qz.KEYS.every((k) => Q.subj[k].base) ? h('button', { class: 'btn big ghost', onclick: () => testIntro(Qz.KEYS.filter((k) => !Q.subj[k].base)) }, '🔍 남은 과목 알아보기') : null),
+      rotate() ? h('div', { class: 'qz-cycle' }, '이번 바퀴: ', ...Qz.KEYS.map((k) => h('span', { class: Q.cycle.includes(k) ? 'on' : '' }, `${Q.cycle.includes(k) ? '✅' : '⬜'} ${Qz.SUBJ[k].n}`)),
+        h('small', {}, ' — 네 과목을 한 번씩 하면 다시 처음부터')) : null,
       h('div', { class: 'qz-note' },
         h('div', {}, '10문제를 끝까지 풀면 코인을 받아요: 10개 🪙4 · 8~9개 🪙3 · 6~7개 🪙2 · 그 밖 🪙1 · 레벨 처음 통과 🪙+3'),
         h('div', { class: 'qz-dayleft' }, l === Infinity ? '오늘은 판 제한이 없어요' : l > 0 ? `오늘 코인 받는 판이 ${l}번 남았어요` : '오늘 코인 판은 다 했어요! 지금부터는 연습판 (⭐ 스탬프는 계속 모여요)')));
@@ -226,8 +233,10 @@ export default function quiz(root, { go, S, app }) {
       h('p', { class: 'qz-earn' }, res.practice ? '오늘은 연습판이었어요 (코인 판은 내일 다시!)' : `이번 판 코인 🪙 ${res.coins}개`, ` · 지금 뽑기 ${plays}번 할 수 있어요`),
       h('p', { class: 'muted' }, l === Infinity ? '' : l > 0 ? `오늘 코인 받는 판 ${l}번 남았어요` : '오늘 코인 판은 다 했어요'),
       h('div', { class: 'row' },
-        res.opened ? h('button', { class: 'btn big blue', onclick: () => start(single, res.opened) }, `레벨 ${res.opened} 도전! ▶`) : null,
-        h('button', { class: 'btn big ghost', onclick: () => start(session.which, lv) }, '한 판 더!'),
+        res.opened && !isLocked(single) ? h('button', { class: 'btn big blue', onclick: () => start(single, res.opened) }, `레벨 ${res.opened} 도전! ▶`) : null,
+        single && isLocked(single)
+          ? h('button', { class: 'btn big blue', onclick: menu }, `다음 과목 (${others(single) || '아무거나'}) ▶`)
+          : h('button', { class: 'btn big ghost', onclick: () => start(session.which, lv) }, '한 판 더!'),
         h('button', { class: `btn big ${plays ? 'red' : 'off'}`, onclick: () => go('catch') }, '🎰 뽑으러 가기'))));
     window.__quiz = { end: { c, coins: res.coins, practice: res.practice, stamps: session.stamps, res } };
     session.done = true;

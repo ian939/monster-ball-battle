@@ -37,7 +37,7 @@ with sync_playwright() as p:
     page = b.new_page(viewport={'width': 1024, 'height': 690}, has_touch=True)
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(URL)
-    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, mons: {25: {lv: 5, exp: 0}, 4: {lv: 5, exp: 0}}, team: [25], dex: {25: {n: 1}, 4: {n: 1}}}))')
+    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRotate: false}, mons: {25: {lv: 5, exp: 0}, 4: {lv: 5, exp: 0}}, team: [25], dex: {25: {n: 1}, 4: {n: 1}}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     page.click('text=❓ 게임 방법'); page.wait_for_selector('.scene.help')
     for i, name in enumerate(['flow', 'crane', 'odds', 'battle', 'types']):

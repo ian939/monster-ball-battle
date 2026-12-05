@@ -1,7 +1,7 @@
 // 3D 인형뽑기 (plan §5). 볼 더미 = cannon-es 물리, 집게 = 스크립트 연출, 그림 = three.js 저해상도 + 툰 셰이딩 (도트 느낌).
 // 집게는 좌우(x)·앞뒤(z) 로 움직이고 내려간다. 7살이 깊이를 맞출 수 있게 바로 아래 조준점·그림자·위에서 본 지도를 같이 그린다.
-import * as THREE from '../vendor/three.module.min.js?v=2026-12-06p';
-import * as CANNON from '../vendor/cannon-es.js?v=2026-12-06p';
+import * as THREE from '../vendor/three.module.min.js?v=2026-12-06r';
+import * as CANNON from '../vendor/cannon-es.js?v=2026-12-06r';
 const MBB = window.MBB;
 
 export const W = 480, H = 360; // 내부 해상도 (정수배로 키워 보여 줌)

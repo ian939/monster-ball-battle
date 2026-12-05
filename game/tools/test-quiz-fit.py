@@ -23,7 +23,7 @@ with sync_playwright() as p:
     for (w, hgt) in SIZES:
         page = b.new_page(viewport={'width': w, 'height': hgt}, has_touch=True)
         page.goto(URL)
-        page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRounds: 0}}))')
+        page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRotate: false, quizRounds: 0}}))')
         page.reload(); page.wait_for_selector('.scene.home')
         for subj in ['hangul', 'math', 'english', 'science']:
             for base in [1, 3, 5]:

@@ -73,6 +73,22 @@ ok(run((s) => s <= 4) === 4, '4단계까지 아는 아이 = 4');
   ok(r4.practice && r4.cleared && r4.coins === 3, '연습판이어도 레벨 처음 통과는 +3');
   ok(Qz.roundEnd(Q, 'english', 3, 8, 10, 3, 'd').all3, '레벨 3 통과');
 }
+// 돌아가며 하기 (2026-12-06): 끝까지 푼 과목은 나머지를 한 번씩 해야 다시
+{
+  const S = {}; const Q = Qz.state(S);
+  ['hangul', 'math', 'english', 'science'].forEach((k) => Qz.place(Q, k, 3, 'd'));
+  Qz.roundEnd(Q, 'hangul', 1, 9, 10, 0, 'd');
+  ok(Qz.locked(Q, 'hangul') && !Qz.locked(Q, 'math'), '한글 끝 → 한글만 잠김');
+  ok(!Qz.locked(Q, 'hangul', false), '끄면 안 잠김');
+  Qz.roundEnd(Q, 'math', 1, 3, 9, 0, 'd');
+  ok(!Qz.locked(Q, 'math'), '중간에 그만둔 판(9문제)은 안 침');
+  Qz.roundEnd(Q, null, null, 9, 10, 0, 'd');
+  ok(Q.cycle.length === 1, '골고루 퀴즈는 바퀴에 안 침');
+  Qz.roundEnd(Q, 'math', 1, 5, 10, 0, 'd'); Qz.roundEnd(Q, 'english', 1, 5, 10, 0, 'd');
+  ok(Qz.locked(Q, 'english') && Q.cycle.length === 3, '세 과목 끝');
+  Qz.roundEnd(Q, 'science', 1, 5, 10, 0, 'd');
+  ok(Q.cycle.length === 0 && !Qz.locked(Q, 'hangul'), '네 과목 다 하면 새 바퀴');
+}
 // 퀴즈 앱 기록 가져오기
 {
   const S = {};

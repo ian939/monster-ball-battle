@@ -13,7 +13,7 @@ with sync_playwright() as p:
     page = b.new_page(viewport={'width': 1024, 'height': 690}, has_touch=True)
     page.on('response', lambda r: ('voice/quiz' in r.url) and (got.append(r.url) if r.status < 400 else bad.append(r.url)))
     page.goto(URL)
-    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true}))'); page.reload(); page.wait_for_selector('.scene.home')
+    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRotate: false}}))'); page.reload(); page.wait_for_selector('.scene.home')
     page.evaluate('(() => { const S = __T.S(); const Q = MBB.Quiz.state(S); MBB.Quiz.place(Q, "english", 3, "x"); Q.subj.english.open = 3; __T.save(); __T.go("quiz"); })()')
     page.wait_for_selector('.qz-subj'); page.locator('.qz-subj').nth(2).click(); page.locator('.qz-lv').nth(0).click()
     seen_say = 0

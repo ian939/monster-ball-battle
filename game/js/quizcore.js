@@ -31,6 +31,7 @@
     }
     KEYS.forEach((k) => (S.quiz.subj[k] = Object.assign(freshSubj(), S.quiz.subj[k])));
     S.quiz.stamps = S.quiz.stamps || {};
+    S.quiz.cycle = S.quiz.cycle || []; // 이번 바퀴에 10문제를 끝낸 과목
     if (S.quiz.dayRounds == null) S.quiz.dayRounds = 0;
     return S.quiz;
   }
@@ -135,6 +136,7 @@
       res.roundCoins = ROUND_COINS(correct);
       res.coins = res.roundCoins;
     } else res.practice = true;
+    markRound(Q, k);
     if (k && lv) {
       const sb = Q.subj[k];
       sb.best[lv] = Math.max(sb.best[lv] || 0, correct);
@@ -147,11 +149,19 @@
     }
     return res;
   }
+  // 돌아가며 하기 (2026-12-06 사용자 결정): 한 과목을 끝까지 풀면 나머지 과목을 한 번씩 해야 다시 열림
+  const locked = (Q, k, on = true) => on && Q.cycle.includes(k);
+  function markRound(Q, k) {
+    if (!k || Q.cycle.includes(k)) return;
+    Q.cycle.push(k);
+    if (KEYS.every((x) => Q.cycle.includes(x))) Q.cycle = []; // 네 과목 다 했으면 새 바퀴
+  }
+
   // 스탬프판: 과목별 → { total, boards(완성한 장), cur(지금 장에 찍힌 수) }
   function board(Q, k) {
     const t = Q.stamps[k] || 0;
     return { total: t, boards: Math.floor(t / BOARD), cur: t % BOARD };
   }
 
-  MBB.Quiz = { SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool };
+  MBB.Quiz = { SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool, locked, markRound };
 })();
