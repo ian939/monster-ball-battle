@@ -102,12 +102,22 @@
     const eMult = enemyMult(B, eMove);
     {
       const P = B.p[B.pi], E = B.e[B.ei];
-      const pFirst = P.st.spe > E.st.spe || (P.st.spe === E.st.spe && B.rng() < 0.5);
+      // 순서: 기술 우선도(선제 기술 ⏩) → 스피드 → 같으면 반반 (2026-12-06)
+      const pFirst = first(P, action.move, E, eMove, B.rng) === 'p';
       if (pFirst) { hit(B, 'p', action.move, action.mult, ev); hit(B, 'e', eMove, eMult, ev); }
       else { hit(B, 'e', eMove, eMult, ev); hit(B, 'p', action.move, action.mult, ev); }
     }
     afterHits(B, ev);
     return ev;
+  }
+
+  // 누가 먼저 치나: 'p' | 'e'. rng 가 없으면 같은 스피드는 'tie'
+  const prio = (m) => (m && MBB.MOVES[m].pr) || 0;
+  function first(P, pMove, E, eMove, rng) {
+    const a = prio(pMove), b = prio(eMove);
+    if (a !== b) return a > b ? 'p' : 'e';
+    if (P.st.spe !== E.st.spe) return P.st.spe > E.st.spe ? 'p' : 'e';
+    return rng ? (rng() < 0.5 ? 'p' : 'e') : 'tie';
   }
 
   // 쓰러진 뒤 고르기 (차례 안 씀)
@@ -126,5 +136,5 @@
     return [...B.used].map((i) => ({ idx: i, exp: Math.round(total * (B.p[i].hp > 0 ? 1 : 0.5)) }));
   }
 
-  MBB.Battle = { stats, makeMon, damage, eff, create, turn, swapAfterFaint, expShares, alive, enemyMove };
+  MBB.Battle = { stats, makeMon, damage, eff, create, turn, swapAfterFaint, expShares, alive, enemyMove, first, prio };
 })();

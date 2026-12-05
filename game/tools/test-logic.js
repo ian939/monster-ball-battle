@@ -57,6 +57,22 @@ console.log('예: 10만볼트', A.seqFor(85).map((d) => A.SYM[d]).join(''), '· 
   ok(ev.length === 1 && ev[0].t === 'swap' && B.p[1].hp === hp0 && B.pi === 1, '교체하면 상대가 공격하지 않음 (2026-12-06)');
 }
 
+// ---------- 공격 순서: 우선도 → 스피드 (2026-12-06) ----------
+{
+  const slow = Bt.makeMon({ id: 7, lv: 10 }), fast = Bt.makeMon({ id: 25, lv: 30 });
+  const QA = Object.keys(MBB.MOVES).map(Number).find((m) => MBB.MOVES[m].n === '전광석화');
+  const TK = 33, ES = Object.keys(MBB.MOVES).map(Number).find((m) => MBB.MOVES[m].n === '신속');
+  ok(Bt.first(fast, TK, slow, TK) === 'p' && Bt.first(slow, TK, fast, TK) === 'e', '스피드 높은 쪽이 먼저');
+  ok(Bt.first(slow, QA, fast, TK) === 'p', '느려도 전광석화(⏩+1)는 먼저');
+  ok(Bt.first(slow, QA, fast, ES) === 'e', '상대가 신속(+2)이면 상대가 먼저');
+  ok(Bt.first(fast, null, Bt.makeMon({ id: 25, lv: 30 }), null) === 'tie', '같은 스피드는 tie (화면 표시용)');
+  // 실제 차례: 느린 꼬부기가 전광석화로 먼저 친다
+  const B = Bt.create({ player: [{ id: 7, lv: 10 }], enemy: [{ id: 25, lv: 30 }], seed: 'pr' });
+  B.p[0].st = Object.assign({}, B.p[0].st);
+  const ev = Bt.turn(B, { move: QA, mult: 1 });
+  ok(ev[0].t === 'hit' && ev[0].side === 'p', '차례에서도 선제 기술이 먼저 나감');
+}
+
 // ---------- 성장 ----------
 {
   const mon = { lv: 5, exp: 0 };

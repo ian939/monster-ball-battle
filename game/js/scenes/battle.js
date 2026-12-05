@@ -1,8 +1,8 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06k';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-06k';
-import { evolveFlow } from './evolve.js?v=2026-12-06k';
-import { VFX } from '../vfx.js?v=2026-12-06k';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06m';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-06m';
+import { evolveFlow } from './evolve.js?v=2026-12-06m';
+import { VFX } from '../vfx.js?v=2026-12-06m';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -40,10 +40,17 @@ export default function battle(root, { go, S, app, params }) {
     const pct = (m.hp / m.max) * 100;
     box.classList.remove('hide');
     box.replaceChildren(...[
-      h('div', { class: 'hpn' }, h('b', {}, name(m.id)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null),
+      h('div', { class: 'hpn' }, h('b', {}, name(m.id)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null, fastTag(side)),
       h('div', { class: 'hpbar' }, h('span', {}, 'HP'), h('div', { class: 'hpt' }, h('i', { style: { width: `${pct}%` }, class: pct > 50 ? 'g' : pct > 20 ? 'y' : 'r' }))),
       isMe ? h('div', { class: 'hpnum' }, `${m.hp} / ${m.max}`) : null,
       balls(isMe ? B.p : B.e)].filter(Boolean));
+  }
+  // 먼저 공격 표시: 두 포켓몬이 다 나와 있을 때 스피드가 더 높은 쪽에 ⚡ 빠름
+  function fastTag(side) {
+    if (!B || !B.p[B.pi] || !B.e[B.ei] || meBox.classList.contains('hide') || foeBox.classList.contains('hide')) return null;
+    const ps = B.p[B.pi].st.spe, es = B.e[B.ei].st.spe;
+    if (ps === es) return null;
+    return (side === 'p') === ps > es ? h('span', { class: 'fasttag' }, '⚡빠름') : null;
   }
   function setHp(side, hp, max) {
     const box = side === 'p' ? meBox : foeBox;
@@ -61,6 +68,7 @@ export default function battle(root, { go, S, app, params }) {
     img.src = spriteSrc(m.id, isMe ? 'back' : 'front');
     img.className = `bspr ${isMe ? 'me' : 'foe'} appear${m.big ? ' big' : ''}`;
     drawBox(side);
+    drawBox(isMe ? 'e' : 'p'); // ⚡ 빠름 표시를 양쪽 다시
   }
   function anim(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); return wait(ms * speed()); }
   function pop(text, cls) {
@@ -130,7 +138,7 @@ export default function battle(root, { go, S, app, params }) {
     const tip = !quiz && (lostBefore || B.p.some((m) => m.hp <= 0)) ? Tips.during(S, B) : null;
     if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술은? 맞히면 1.2배!`);
     else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기 준비 완료! '), '어떤 기술이든 고르면 위력 2배!');
-    else msg.replaceChildren(`${name(me.id)}, 무엇을 할까?`, tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
+    else msg.replaceChildren(`${name(me.id)}, 무엇을 할까? `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
     const btns = moves.map((mid) => {
       const mv = MBB.MOVES[mid];
       const e = Bt.eff(mid, foe.id);
@@ -138,7 +146,8 @@ export default function battle(root, { go, S, app, params }) {
       const len = A.lengthFor(mv.p);
       const b = h('button', { class: `mvbtn ${full ? 'finisher' : ''}`, style: { '--mc': MBB.TYPES[mv.t].c }, onclick: () => (quiz ? answerQuiz(mid) : doMove(mid, false)) },
         h('div', { class: 'mvn' }, mv.n, mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, ' ★') : null),
-        h('div', { class: 'mvm' }, typeChip(mv.t), h('span', { class: 'dots' }, '▸'.repeat(len)), star ? h('span', { class: 'mst' }, '✦'.repeat(star)) : null),
+        h('div', { class: 'mvm' }, typeChip(mv.t), h('span', { class: 'dots' }, '▸'.repeat(len)), star ? h('span', { class: 'mst' }, '✦'.repeat(star)) : null,
+          Bt.prio(mid) > 0 ? h('span', { class: 'priotag fast' }, '⏩ 먼저') : Bt.prio(mid) < 0 ? h('span', { class: 'priotag slow' }, '⏪ 나중') : null),
         quiz ? h('span', { class: 'effb quizq' }, '?') : e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null,
         full ? h('span', { class: 'fin-badge' }, '🔥 필살기') : null);
       const wrap = h('div', { class: 'mvwrap' }, b);
@@ -151,6 +160,15 @@ export default function battle(root, { go, S, app, params }) {
         h('button', { class: `btn ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
         opp.kind === 'practice' ? h('button', { class: 'btn ghost', onclick: () => go('adventure') }, '그만하기') : null)));
     window.__battle.menu = { moves, quiz: !!quiz, pick: (i, blind) => (quiz ? answerQuiz(moves[i]) : doMove(moves[i], !!blind)) };
+  }
+
+  // 누가 먼저 치나 (상대가 보통 기술을 쓴다고 보고)
+  function speedLine(me, foe, moves) {
+    const f = Bt.first(me, null, foe, null);
+    const hasFast = moves.some((m) => Bt.prio(m) > 0);
+    if (f === 'p') return h('span', { class: 'spdline fast' }, '⚡ 내가 더 빨라서 먼저 공격해요!');
+    if (f === 'e') return h('span', { class: 'spdline slow' }, hasFast ? '🐢 상대가 더 빨라요. ⏩ 기술은 먼저 나가요!' : '🐢 상대가 더 빨라서 먼저 공격해요.');
+    return h('span', { class: 'spdline' }, '⚖️ 빠르기가 같아요. 누가 먼저일까?');
   }
 
   // ---------- B. 기 모으기 → 필살기 ----------
@@ -218,7 +236,9 @@ export default function battle(root, { go, S, app, params }) {
         const isMe = e.side === 'p';
         const att = isMe ? B.p[B.pi] : B.e[B.ei];
         const mv = MBB.MOVES[e.move];
-        await say(`${isMe ? '' : '상대 '}${name(att.id)}의 ${mv.n}!`, 600);
+        const jumped = e === events.find((x) => x.t === 'hit') && Bt.prio(e.move) > 0 && att.st.spe <= (isMe ? B.e[B.ei] : B.p[B.pi]).st.spe;
+        if (jumped) pop('⏩ 먼저!', 'super');
+        await say(`${isMe ? '' : '상대 '}${name(att.id)}의 ${mv.n}!${jumped ? ' (⏩ 선제 기술)' : ''}`, 600);
         anim(isMe ? meImg : foeImg, 'lunge', 300);
         // 이펙트가 날아가 맞는 순간에 결과가 나온다 (누른 순간이 아니라)
         const my = isMe ? B.my || {} : {};

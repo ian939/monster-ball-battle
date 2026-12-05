@@ -25,7 +25,7 @@ function move(id) {
   const m = read('move', id);
   let v = null;
   if (m && m.power && m.damage_class && m.damage_class.name !== 'status' && ko(m.names) && !BAN.has(m.name)) {
-    v = { id, key: m.name, n: ko(m.names), t: m.type.name, p: m.power, c: m.damage_class.name === 'physical' ? 'p' : 's' };
+    v = { id, key: m.name, n: ko(m.names), t: m.type.name, p: m.power, c: m.damage_class.name === 'physical' ? 'p' : 's', pr: m.priority || 0 };
   }
   moveCache.set(id, v);
   return v;
@@ -147,7 +147,7 @@ for (const id of ids) {
   } else {
     pick = withUnlock(pickMoves(types, learnset(p, id)));
   }
-  pick.list.forEach((m) => { moves[m.id] = { n: m.n, t: m.t, p: m.p, c: m.c }; });
+  pick.list.forEach((m) => { moves[m.id] = { n: m.n, t: m.t, p: m.p, c: m.c, ...(m.pr ? { pr: m.pr } : {}) }; }); // pr = 우선도 (선제 기술)
   const name = ko(s.names);
   if (!name) problems.push(`${id}: 한국어 이름 없음`);
   mons[id] = {

@@ -1,6 +1,6 @@
 // 화살표 입력판. 배틀 = hintMode: 가려진 채 바로 입력, 💡 힌트를 보면 위력 최대 1배 (2026-12-06)
 // 기술 수첩 연습 = 보기 → 가리기 → 입력.
-import { h, wait } from './ui.js?v=2026-12-06k';
+import { h, wait } from './ui.js?v=2026-12-06m';
 const MBB = window.MBB;
 const GLYPH = { U: '▲', D: '▼', L: '◀', R: '▶' };
 const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R' };
