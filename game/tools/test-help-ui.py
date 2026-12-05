@@ -61,6 +61,8 @@ with sync_playwright() as p:
             ok('뽑으러 가기' in page.locator('.result-wrap .tipbox').inner_text(), '강철·드래곤 대장 → 잘 듣는 포켓몬이 없으니 뽑기 팁')
         page.locator('.result-wrap .btn.ghost.big').click()  # 모험 지도
         page.wait_for_selector('.scene.adventure')
+        page.evaluate('(() => { MBB.Center.healAll(__T.S()); __T.save(); __T.go("adventure"); })()')  # 포켓몬 센터에서 치료한 셈
+        page.wait_for_selector('.scene.adventure')
     ok(page.locator('.oppcard .tipbox').count() == 1, '모험 화면에 "지난번엔 졌어요" 팁')
     shot(page, 'adv-tip')
     ok(page.evaluate('MBB.Tips.cheer(__T.S(), __adv.opp)'), '3번 지면 응원 모드')

@@ -1,19 +1,20 @@
 // 화면 전환 + 새 버전 감지 + 시험 손잡이
-import * as A from './audio.js?v=2026-12-06r';
-import { h, modal, toast, parentGate, bgStyle } from './ui.js?v=2026-12-06r';
-import home from './scenes/home.js?v=2026-12-06r';
-import catchScene from './scenes/catch.js?v=2026-12-06r';
-import dex from './scenes/dex.js?v=2026-12-06r';
-import parent from './scenes/parent.js?v=2026-12-06r';
-import battle from './scenes/battle.js?v=2026-12-06r';
-import adventure from './scenes/adventure.js?v=2026-12-06r';
-import team from './scenes/team.js?v=2026-12-06r';
-import ending from './scenes/ending.js?v=2026-12-06r';
-import quiz from './scenes/quiz.js?v=2026-12-06r';
-import help from './scenes/help.js?v=2026-12-06r';
+import * as A from './audio.js?v=2026-12-06s';
+import { h, modal, toast, parentGate, bgStyle } from './ui.js?v=2026-12-06s';
+import home from './scenes/home.js?v=2026-12-06s';
+import catchScene from './scenes/catch.js?v=2026-12-06s';
+import dex from './scenes/dex.js?v=2026-12-06s';
+import parent from './scenes/parent.js?v=2026-12-06s';
+import battle from './scenes/battle.js?v=2026-12-06s';
+import adventure from './scenes/adventure.js?v=2026-12-06s';
+import team from './scenes/team.js?v=2026-12-06s';
+import ending from './scenes/ending.js?v=2026-12-06s';
+import quiz from './scenes/quiz.js?v=2026-12-06s';
+import help from './scenes/help.js?v=2026-12-06s';
+import center from './scenes/center.js?v=2026-12-06s';
 
 const MBB = window.MBB;
-const scenes = { home, catch: catchScene, dex, parent, battle, adventure, team, ending, quiz, help };
+const scenes = { home, catch: catchScene, dex, parent, battle, adventure, team, ending, quiz, help, center };
 const root = document.getElementById('app');
 let unmount = null;
 let curName = '';
@@ -126,4 +127,7 @@ function showTimeUp(name, params) {
 }
 window.__timeUpTest = { tick: (n) => { playState().sec += n; }, check: () => timeUp() };
 
+// 날짜가 바뀌면 포켓몬 모두 회복 (포켓몬 센터 🌙)
+if (MBB.Center.dailyHeal(MBB.Store.get(), MBB.Store.today())) setTimeout(() => toast('🌙 하룻밤 푹 쉬었더니 포켓몬들이 모두 나았어요!', 2500), 600);
+MBB.Store.save();
 go('home');

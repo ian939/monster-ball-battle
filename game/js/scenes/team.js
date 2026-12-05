@@ -1,7 +1,7 @@
 // 내 포켓몬: 팀 꾸리기·사탕·진화·기술 수첩 (plan §8). params.back = { name, params } 돌아갈 곳
-import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-06r';
-import { runArrows, seqView } from '../arrowpad.js?v=2026-12-06r';
-import { evolveFlow } from './evolve.js?v=2026-12-06r';
+import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-06s';
+import { runArrows, seqView } from '../arrowpad.js?v=2026-12-06s';
+import { evolveFlow } from './evolve.js?v=2026-12-06s';
 const MBB = window.MBB;
 
 export default function team(root, { go, S, app, params }) {
@@ -20,7 +20,8 @@ export default function team(root, { go, S, app, params }) {
       const tag = i < 3 ? '체육관' : i < 4 ? '리그' : '마스터';
       return h('button', { class: `tslot ${id ? '' : 'empty'} ${i < 3 ? 't3' : i < 4 ? 't4' : 't6'}`, onclick: () => id && detail(id) },
         h('span', { class: 'tno' }, `${i + 1}`), h('span', { class: 'ttag' }, tag),
-        id ? [h('img', { src: spriteSrc(id, 'front'), alt: '' }), h('div', { class: 'tn' }, `${MBB.MONS[id].n}`), h('div', { class: 'tl' }, `Lv${S.mons[id].lv}`)] : h('div', { class: 'tn muted' }, '비어 있어요'));
+        id ? [h('img', { src: spriteSrc(id, 'front'), alt: '' }), h('div', { class: 'tn' }, `${MBB.MONS[id].n}`), h('div', { class: 'tl' }, `Lv${S.mons[id].lv}`),
+          h('div', { class: `t-hp ${MBB.Center.fainted(S, id) ? 'down' : ''}` }, h('i', { style: { width: `${(MBB.Center.hp(S, id) / MBB.Center.maxHp(S, id)) * 100}%` } }))] : h('div', { class: 'tn muted' }, '비어 있어요'));
     }));
     const st = fb.st;
     const sorter = { lv: (a, b) => S.mons[b].lv - S.mons[a].lv || a - b, no: (a, b) => a - b, g: (a, b) => MBB.MONS[b].g - MBB.MONS[a].g || S.mons[b].lv - S.mons[a].lv };

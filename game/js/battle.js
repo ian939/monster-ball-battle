@@ -11,9 +11,10 @@
       atk: o(1), def: o(2), spa: o(3), spd: o(4), spe: o(5),
     };
   }
-  function makeMon({ id, lv, hpMul = 1 }) {
+  // hp 를 주면 그 HP 로 시작 (포켓몬 센터: 배틀이 끝나도 HP 유지)
+  function makeMon({ id, lv, hpMul = 1, hp }) {
     const st = stats(id, lv, hpMul);
-    return { id, lv, st, hp: st.hp, max: st.hp, big: hpMul > 1 };
+    return { id, lv, st, hp: hp != null ? Math.max(1, Math.min(st.hp, hp)) : st.hp, max: st.hp, big: hpMul > 1 };
   }
 
   const eff = (moveId, defId) => MBB.typeMult(MBB.MOVES[moveId].t, MBB.MONS[defId].t);

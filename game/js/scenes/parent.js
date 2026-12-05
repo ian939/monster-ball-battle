@@ -1,6 +1,6 @@
 // 🔒 부모 모드 — 5탭: 기록 · 코인·보상 · 난이도·설정 · 놀이 시간 · 저장·초기화
 // 되돌릴 수 없는 일은 모두 글자를 직접 써야 실행 (typedConfirm)
-import { h, toast, typedConfirm } from '../ui.js?v=2026-12-06r';
+import { h, toast, typedConfirm } from '../ui.js?v=2026-12-06s';
 const MBB = window.MBB;
 
 const TABS = [['rec', '① 기록'], ['coin', '② 코인·보상'], ['set', '③ 난이도·설정'], ['time', '④ 놀이 시간'], ['data', '⑤ 저장·초기화']];
@@ -111,6 +111,7 @@ export default function parent(root, { go, S, app, params }) {
           try { Store.importCode(backup.value); location.reload(); } catch (e) { toast('백업 코드가 맞지 않아요'); }
         }), 'ghost')), backup),
       sec('가볍게 되돌리기 (바로 실행)', row(
+        btn('포켓몬 모두 치료', () => { MBB.Center.healAll(S); save('포켓몬을 모두 치료했어요'); }, 'ghost'),
         btn('뽑기 기계 새로 채우기', () => { S.machine = null; save('다음에 들어가면 새 기계로 채워요'); }, 'ghost'),
         btn('오늘 퀴즈 코인 판 수 0으로', () => { Q.dayRounds = 0; Q.day = today; save('오늘 코인 판 수를 0으로'); }, 'ghost'))),
       sec('퀴즈 실력 다시 알아보기 (과목별, "초기화" 입력)', row(...subjReset)),

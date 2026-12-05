@@ -1,5 +1,5 @@
 // 모험 지도: 체육관 길 → 월드 챔피언십 → 마스터즈 에이트 (plan §7)
-import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-06r';
+import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-06s';
 const MBB = window.MBB;
 
 export default function adventure(root, { go, S }) {
@@ -40,6 +40,7 @@ export default function adventure(root, { go, S }) {
   }
 
   const rec = Math.max(5, ace.lv - 1);
+  const sick = MBB.Center.hurt(S).some((id) => S.team.includes(id));
   // 이 상대에게 진 적이 있으면 팁 (js/tips.js)
   const lost = MBB.Tips.losses(S, opp);
   const tips = lost ? MBB.Tips.before(S, opp).slice(0, 2) : [];
@@ -63,7 +64,9 @@ export default function adventure(root, { go, S }) {
 
   root.append(h('div', { class: 'scene adventure', style: bgStyle('map', 0.62) },
     h('header', { class: 'top' }, h('button', { class: 'btn small ghost', onclick: () => go('home') }, '◀ 집'),
-      h('h1', {}, '모험'), h('div', { class: 'grow' }), h('button', { class: 'btn small ghost', onclick: () => go('team', { back: { name: 'adventure' } }) }, '내 포켓몬')),
+      h('h1', {}, '모험'), h('div', { class: 'grow' }),
+      h('button', { class: `btn small ${sick ? 'blue' : 'ghost'} pc-btn`, onclick: () => go('center', { back: { name: 'adventure' } }) }, '🏥 포켓몬 센터', sick ? h('i', { class: 'pc-badge' }, '!') : null),
+      h('button', { class: 'btn small ghost', onclick: () => go('team', { back: { name: 'adventure' } }) }, '내 포켓몬')),
     badges,
     h('div', { class: 'adv-body' }, h('div', { class: 'adv-main' }, h('h2', {}, title), sub, card), rankBox)));
   window.__adv = { opp, start: () => go('battle', { opp }), practice: () => go('battle', { opp: P.practiceOpponent(S, rng) }) };

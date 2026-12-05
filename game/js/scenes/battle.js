@@ -1,14 +1,18 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06r';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-06r';
-import { evolveFlow } from './evolve.js?v=2026-12-06r';
-import { VFX } from '../vfx.js?v=2026-12-06r';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06s';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-06s';
+import { evolveFlow } from './evolve.js?v=2026-12-06s';
+import { VFX } from '../vfx.js?v=2026-12-06s';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
   const { Battle: Bt, Growth: Gr, Arrows: A, Store, Progress: P } = MBB;
   const opp = params.opp;
-  const party = S.team.slice(0, opp.party).filter((id) => S.mons[id]);
+  // 체육관·리그는 지금 HP 로, 쓰러진 포켓몬은 빼고 (포켓몬 센터 js/center.js). 연습은 다치지 않음
+  const Ctr = MBB.Center;
+  const practice = opp.kind === 'practice';
+  const party = practice ? S.team.slice(0, opp.party).filter((id) => S.mons[id]) : Ctr.ready(S, opp.party);
+  const toCenter = () => go('center', { back: { name: 'battle', params } });
   const name = (id) => MBB.MONS[id].n;
   let B = null;
   let alive = true;
@@ -80,7 +84,7 @@ export default function battle(root, { go, S, app, params }) {
   // ---------- 팁 (js/tips.js) ----------
   const Tips = MBB.Tips;
   const lostBefore = Tips.losses(S, opp);
-  const tipAct = { practice: ['연습 배틀', () => go('battle', { opp: P.practiceOpponent(S, Store.rng('opp')) })], team: ['내 포켓몬', () => go('team', { back: { name: 'battle', params } })], catch: ['뽑으러 가기', () => go('catch')] };
+  const tipAct = { practice: ['연습 배틀', () => go('battle', { opp: P.practiceOpponent(S, Store.rng('opp')) })], team: ['내 포켓몬', () => go('team', { back: { name: 'battle', params } })], catch: ['뽑으러 가기', () => go('catch')], center: ['🏥 포켓몬 센터', toCenter] };
   const tipBox = (tips, withAct) => h('div', { class: 'tipbox' }, h('b', {}, '💡 이기는 팁'), tips.map((t) =>
     h('div', { class: 'tip' }, h('span', { class: 'tip-ic' }, t.ic), h('span', {}, t.text),
       withAct && t.act && tipAct[t.act] ? h('button', { class: 'btn small blue', onclick: () => { document.querySelectorAll('.result-wrap').forEach((x) => x.remove()); tipAct[t.act][1](); } }, tipAct[t.act][0]) : null)));
@@ -95,7 +99,10 @@ export default function battle(root, { go, S, app, params }) {
     ctl.replaceChildren(h('div', { class: 'intro' },
       h('div', { class: 'intro-l' },
         h('div', { class: 'label' }, `내 팀 (앞에서 ${opp.party}마리)`),
-        h('div', { class: 'lineup' }, party.map((id) => h('div', { class: 'lu' }, h('img', { src: spriteSrc(id, 'still'), alt: '' }), h('span', {}, `Lv${S.mons[id].lv}`)))),
+        h('div', { class: 'lineup' }, party.map((id) => h('div', { class: 'lu' }, h('img', { src: spriteSrc(id, 'still'), alt: '' }), h('span', {}, `Lv${S.mons[id].lv}`),
+          practice ? null : h('div', { class: 'lu-hp' }, h('i', { style: { width: `${(Ctr.hp(S, id) / Ctr.maxHp(S, id)) * 100}%` } }))))),
+        practice ? h('div', { class: 'pc-tip' }, '🏋️ 연습 배틀이라 다치지 않아요!')
+          : sickTeam() ? h('div', { class: 'pc-tip' }, '🏥 다친 포켓몬이 있어요. ', h('button', { class: 'btn small blue', onclick: toCenter }, '포켓몬 센터')) : null,
         h('div', { class: 'hint' }, `상대는 ${opp.team.length}마리! 마지막 포켓몬 `, ...MBB.MONS[ace].t.map(typeChip),
           good.length ? h('span', {}, ' 에는 ', ...good.slice(0, 4).map(typeChip), ' 기술이 잘 들어요') : null),
         opp.rule ? h('div', { class: 'rulebox' }, h('span', { class: 'rule-ic' }, opp.rule.ic), h('div', {}, h('b', {}, `관장 특수 규칙: ${opp.rule.n}`), h('div', {}, opp.rule.d))) : null,
@@ -110,7 +117,7 @@ export default function battle(root, { go, S, app, params }) {
   // ---------- 2. 시작 ----------
   async function start() {
     app.sfx('coin');
-    B = Bt.create({ player: party.map((id) => ({ id, lv: S.mons[id].lv })), enemy: opp.team, acc: opp.acc, ai: opp.ai, seed: `${S.seed}:b${S.stats.battles}:${Date.now() % 1e6}` });
+    B = Bt.create({ player: party.map((id) => ({ id, lv: S.mons[id].lv, hp: practice ? undefined : Ctr.hp(S, id) })), enemy: opp.team, acc: opp.acc, ai: opp.ai, seed: `${S.seed}:b${S.stats.battles}:${Date.now() % 1e6}` });
     root.firstChild.classList.remove('intro-mode');
     window.__battle = { B, opp, vfx, meImg, foeImg };
     if (opp.rule) field.append(h('div', { class: 'rulechip' }, `${opp.rule.ic} ${opp.rule.n}: ${opp.rule.d}`));
@@ -326,6 +333,7 @@ export default function battle(root, { go, S, app, params }) {
     const pr = opp.kind === 'practice' ? {} : win ? P.onWin(S, opp, rng) : P.onLose(S, opp, rng);
     if (B.arrows && B.arrows.n) S.stats.lastAcc = +(B.arrows.c / B.arrows.n).toFixed(2);
     Tips.record(S, opp, win);
+    Ctr.afterBattle(S, opp, party, B, win);
     Store.save();
     app.sfx(win ? 'fanfare' : 'miss');
     app.voice(...(win ? ['win', ...(pr.badge != null ? ['badge'] : []), ...(pr.promoted === 'master' ? ['masters'] : pr.promoted ? ['promo'] : [])] : ['lose']));
@@ -358,7 +366,8 @@ export default function battle(root, { go, S, app, params }) {
       h('div', { class: 'row' }, win
         ? h('button', { class: 'btn red big', onclick: () => finish(pr) }, '계속')
         : [h('button', { class: 'btn ghost big', onclick: () => finish(pr, 'map') }, '모험 지도'),
-           h('button', { class: 'btn red big', onclick: () => finish(pr, 'retry') }, '다시 도전!')])));
+           practice ? h('button', { class: 'btn red big', onclick: () => finish(pr, 'retry') }, '다시 도전!')
+             : h('button', { class: 'btn red big', onclick: () => finish(pr, 'center') }, '🏥 치료하고 다시 도전')])));
     document.body.append(wrap);
     window.__battle.result = { win, pr, next: () => wrap.querySelector('.btn.red').click() };
 
@@ -369,6 +378,7 @@ export default function battle(root, { go, S, app, params }) {
       Store.save();
       if (prr.champion) go('ending');
       else if (how === 'retry') go('battle', { opp });
+      else if (how === 'center') toCenter();
       else go('adventure');
     }
   }
@@ -382,7 +392,18 @@ export default function battle(root, { go, S, app, params }) {
     requestAnimationFrame(step);
   }
 
-  if (!party.length) { msg.textContent = '팀에 포켓몬이 없어요!'; return; }
+  // 팀(앞 opp.party 마리 중)에 다친·쓰러진 포켓몬이 있나
+  function sickTeam() { return S.team.slice(0, Math.max(opp.party, party.length)).some((id) => S.mons[id] && (S.mons[id].dmg || 0) > 0); }
+  if (!party.length) {
+    if (!S.team.length) { msg.textContent = '팀에 포켓몬이 없어요!'; return; }
+    // 모두 쓰러졌으면 센터로
+    msg.textContent = '포켓몬들이 모두 쓰러져서 싸울 수 없어요. 포켓몬 센터에서 치료해요!';
+    ctl.replaceChildren(h('div', { class: 'intro allfaint' }, h('div', { class: 'row' },
+      h('button', { class: 'btn ghost big', onclick: () => go('adventure') }, '모험 지도'),
+      h('button', { class: 'btn red big', onclick: toCenter }, '🏥 포켓몬 센터'))));
+    window.__battle = { allFainted: true, opp };
+    return () => { alive = false; vfx.destroy(); window.__battle = null; };
+  }
   intro();
   return () => { alive = false; vfx.destroy(); window.__battle = null; document.querySelectorAll('.result-wrap').forEach((x) => x.remove()); };
 }

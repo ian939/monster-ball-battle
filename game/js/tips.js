@@ -26,6 +26,8 @@
   function before(S, opp) {
     const out = [];
     const party = S.team.slice(0, opp.party).filter((id) => S.mons[id]);
+    // 0) 다친 포켓몬 → 포켓몬 센터
+    const sick = MBB.Center && opp.kind !== 'practice' && party.some((id) => (S.mons[id].dmg || 0) > 0);
     const ace = opp.team[opp.team.length - 1];
     const aceTypes = MBB.MONS[ace.id].t;
     const avg = party.length ? Math.round(party.reduce((a, id) => a + S.mons[id].lv, 0) / party.length) : 5;
@@ -52,6 +54,7 @@
     if (acc != null && acc < 0.6) out.push({ ic: '🎯', text: '화살표를 많이 놓쳤어요. 내 포켓몬 → 기술 수첩에서 화살표를 미리 외워 봐요!', act: 'team' });
     // 5) 늘 쓸 수 있는 기본 팁
     out.push({ ic: '👍', text: '👍 표시가 있는 기술이 2배로 세요. 👎 기술은 피해요!', act: null });
+    if (sick) out.unshift({ ic: '🏥', text: '포켓몬이 다쳤어요. 포켓몬 센터에서 치료하고 다시 도전해요!', act: 'center' });
     if (cheer(S, opp)) out.unshift({ ic: '📣', text: '응원 모드! 이번엔 화살표를 조금 더 오래 보여 줄게요.', act: null });
     return out.slice(0, 3);
   }
