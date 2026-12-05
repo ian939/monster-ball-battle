@@ -1,5 +1,5 @@
 // 🔒 어른 화면 (plan §10)
-import { h, toast } from '../ui.js?v=2026-12-05l';
+import { h, toast } from '../ui.js?v=2026-12-06c';
 const MBB = window.MBB;
 
 export default function parent(root, { go, S }) {

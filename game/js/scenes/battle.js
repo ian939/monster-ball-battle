@@ -1,8 +1,8 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-05l';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-05l';
-import { evolveFlow } from './evolve.js?v=2026-12-05l';
-import { VFX } from '../vfx.js?v=2026-12-05l';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06c';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-06c';
+import { evolveFlow } from './evolve.js?v=2026-12-06c';
+import { VFX } from '../vfx.js?v=2026-12-06c';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -120,28 +120,63 @@ export default function battle(root, { go, S, app, params }) {
   function menu() {
     if (!alive) return;
     const me = B.p[B.pi], foe = B.e[B.ei];
-    const tip = lostBefore || B.p.some((m) => m.hp <= 0) ? Tips.during(S, B) : null;
-    msg.replaceChildren(`${name(me.id)}, 무엇을 할까?`, tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
     const moves = Gr.movesAt(me.id, me.lv);
+    // D. 상성 퀴즈: 상대 포켓몬이 새로 나올 때 한 번, 👍 기술과 아닌 기술이 섞여 있을 때만
+    B.quizAsked = B.quizAsked || {};
+    const goods = moves.filter((m) => Bt.eff(m, foe.id) >= 2);
+    const quiz = !B.quizAsked[B.ei] && goods.length && goods.length < moves.length;
+    if (quiz) B.quizAsked[B.ei] = true;
+    const full = (B.gauge || 0) >= GAUGE_MAX;
+    const tip = !quiz && (lostBefore || B.p.some((m) => m.hp <= 0)) ? Tips.during(S, B) : null;
+    if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술은? 맞히면 1.2배!`);
+    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기 준비 완료! '), '어떤 기술이든 고르면 위력 2배!');
+    else msg.replaceChildren(`${name(me.id)}, 무엇을 할까?`, tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
     const btns = moves.map((mid) => {
       const mv = MBB.MOVES[mid];
       const e = Bt.eff(mid, foe.id);
       const star = A.stars(S.mastery[mid] || 0);
       const len = A.lengthFor(mv.p);
-      const b = h('button', { class: 'mvbtn', style: { '--mc': MBB.TYPES[mv.t].c }, onclick: () => doMove(mid, false) },
+      const b = h('button', { class: `mvbtn ${full ? 'finisher' : ''}`, style: { '--mc': MBB.TYPES[mv.t].c }, onclick: () => (quiz ? answerQuiz(mid) : doMove(mid, false)) },
         h('div', { class: 'mvn' }, mv.n, mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, ' ★') : null),
         h('div', { class: 'mvm' }, typeChip(mv.t), h('span', { class: 'dots' }, '▸'.repeat(len)), star ? h('span', { class: 'mst' }, '✦'.repeat(star)) : null),
-        e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null);
+        quiz ? h('span', { class: 'effb quizq' }, '?') : e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null,
+        full ? h('span', { class: 'fin-badge' }, '🔥 필살기') : null);
       const wrap = h('div', { class: 'mvwrap' }, b);
-      if (star >= 3) wrap.append(h('button', { class: 'blind', title: '안 보고 쓰기', onclick: () => doMove(mid, true) }, '🙈'));
+      if (star >= 3 && !quiz) wrap.append(h('button', { class: 'blind', title: '안 보고 쓰기', onclick: () => doMove(mid, true) }, '🙈'));
       return wrap;
     });
     const canSwap = Bt.alive(B.p).length > 1;
     ctl.replaceChildren(h('div', { class: 'menu' }, h('div', { class: 'mvgrid' }, btns),
       h('div', { class: 'side' },
-        h('button', { class: `btn ${canSwap ? 'ghost' : 'off'}`, onclick: () => canSwap && pickSwap(false) }, '🔁 교체'),
+        gaugeEl(),
+        h('button', { class: `btn ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
         opp.kind === 'practice' ? h('button', { class: 'btn ghost', onclick: () => go('adventure') }, '그만하기') : null)));
-    window.__battle.menu = { moves, pick: (i, blind) => doMove(moves[i], !!blind) };
+    window.__battle.menu = { moves, quiz: !!quiz, pick: (i, blind) => (quiz ? answerQuiz(moves[i]) : doMove(moves[i], !!blind)) };
+  }
+
+  // ---------- B. 기 모으기 → 필살기 ----------
+  const GAUGE_MAX = 3; // 완벽 입력 3번 (🙈 완벽은 2칸)
+  const gaugeEl = () => h('div', { class: `gauge ${(B.gauge || 0) >= GAUGE_MAX ? 'full' : ''}` }, h('small', {}, '필살기'),
+    h('div', { class: 'gpips' }, Array.from({ length: GAUGE_MAX }, (_, i) => h('i', { class: i < (B.gauge || 0) ? 'on' : '' }, '⚡'))));
+
+  // ---------- D. 상성 퀴즈 답 ----------
+  async function answerQuiz(mid) {
+    window.__battle.menu = null;
+    const foe = B.e[B.ei];
+    S.stats.typeQuiz = S.stats.typeQuiz || { c: 0, n: 0 };
+    S.stats.typeQuiz.n++;
+    if (Bt.eff(mid, foe.id) >= 2) {
+      S.stats.typeQuiz.c++;
+      B.quizBonus = true;
+      app.sfx('right'); app.voice('quizok');
+      pop('정답! 1.2배!', 'perfect');
+      await say(`정답! 👍 ${MBB.MOVES[mid].n} — 잘 들어요!`, 900);
+      return doMove(mid, false);
+    }
+    app.sfx('wrong');
+    const good = Gr.movesAt(B.p[B.pi].id, B.p[B.pi].lv).filter((m) => Bt.eff(m, foe.id) >= 2).map((m) => MBB.MOVES[m].n);
+    await say(`아쉬워요! 잘 듣는 기술은 ${good.join(', ')} 👍 이에요. 다시 골라 봐요!`, 1800);
+    menu();
   }
 
   async function doMove(mid, blind) {
@@ -164,8 +199,16 @@ export default function battle(root, { go, S, app, params }) {
       const after = A.stars(S.mastery[mid]);
       if (after > before) toast(`${mv.n} 숙련 ${'✦'.repeat(after)}!${after === 3 ? ' 이제 🙈 안 보고 쓰기를 할 수 있어요!' : ''}`, 2600);
     }
+    const fin = (B.gauge || 0) >= GAUGE_MAX;
+    const bonus = B.quizBonus ? 1.2 : 1;
+    B.quizBonus = false;
+    if (fin) B.gauge = 0;
+    else if (sc.perfect) B.gauge = Math.min(GAUGE_MAX, (B.gauge || 0) + (blind ? 2 : 1));
+    if (!fin && sc.perfect && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 필살기 준비 완료! 다음 공격은 2배!', 2200);
+    B.my = { perfect: sc.perfect, blind, fin, quiz: bonus > 1 };
+    window.__battle.gauge = B.gauge;
     ctl.replaceChildren();
-    await play(Bt.turn(B, { move: mid, mult: sc.mult }));
+    await play(Bt.turn(B, { move: mid, mult: sc.mult * bonus * (fin ? 2 : 1) }));
     next();
   }
 
@@ -179,15 +222,18 @@ export default function battle(root, { go, S, app, params }) {
         await say(`${isMe ? '' : '상대 '}${name(att.id)}의 ${mv.n}!`, 600);
         anim(isMe ? meImg : foeImg, 'lunge', 300);
         // 이펙트가 날아가 맞는 순간에 결과가 나온다 (누른 순간이 아니라)
+        const my = isMe ? B.my || {} : {};
+        if (my.fin) { pop('🔥 필살기!!', 'finisher'); app.voice('finisher'); await wait(500 * speed()); }
         const shot = vfx.attack(mv.t, isMe ? meImg : foeImg, isMe ? foeImg : meImg,
-          { strong: mv.p >= 90, perfect: isMe && e.mult >= 1.2, eff: e.eff });
+          { strong: mv.p >= 90 || my.fin, perfect: my.perfect || my.fin, eff: my.fin ? 2 : e.eff });
+        if (my.fin) setTimeout(() => vfx.attack(mv.t, meImg, foeImg, { strong: true, eff: 1 }), 120); // 두 겹으로 크게
         await shot.contact;
         app.sfx(e.eff >= 2 ? 'grab' : 'shake');
-        if (isMe && e.mult >= 1.2) { pop(e.mult >= 1.5 ? '🙈 완벽!' : '완벽!', 'perfect'); app.voice('perfect'); }
+        if (my.perfect && !my.fin) { pop(my.blind ? '🙈 완벽!' : '완벽!', 'perfect'); app.voice('perfect'); }
         if (e.eff > 0) anim(isMe ? foeImg : meImg, 'hurt', 400);
         setHp(isMe ? 'e' : 'p', e.hp, e.max);
         await wait(300 * speed());
-        if (e.eff >= 2) { pop('효과가 굉장해요!', 'super'); if (!(isMe && e.mult >= 1.2)) app.voice('super'); await say('효과가 굉장해요!', 800); }
+        if (e.eff >= 2) { pop('효과가 굉장해요!', 'super'); if (!my.perfect && !my.fin) app.voice('super'); await say('효과가 굉장해요!', 800); }
         else if (e.eff === 0) await say('효과가 없어요…', 800);
         else if (e.eff < 1) await say('별로 효과가 없어요…', 700);
         else await wait(350 * speed());

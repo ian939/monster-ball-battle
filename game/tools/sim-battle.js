@@ -7,6 +7,8 @@ const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/train
 const { Battle: Bt, Growth: Gr, Progress: P, Gacha: G } = MBB;
 const ACC = Number(process.argv[2] || 0.7);
 const PULL = Number(process.argv[3] || 0.6);
+const FIN = process.argv[4] !== 'off'; // 필살기·상성 퀴즈 켜기 (끄려면 4번째 인자 off)
+const QUIZ = FIN;
 const RUNS = 200;
 
 function bestMove(me, foe) {
@@ -27,7 +29,15 @@ function fight(S, opp, rng, seed) {
     }
     const me = B.p[B.pi], foe = B.e[B.ei];
     const mv = bestMove(me, foe);
-    Bt.turn(B, { move: mv, mult: MBB.Arrows.simulate(MBB.Arrows.lengthFor(MBB.MOVES[mv].p), ACC, rng) });
+    let mult = MBB.Arrows.simulate(MBB.Arrows.lengthFor(MBB.MOVES[mv].p), ACC, rng);
+    // B. 필살기: 완벽 3번 모이면 다음 공격 2배 (2026-12-06)
+    const fin = (B.gauge || 0) >= 3;
+    if (fin) B.gauge = 0; else if (mult >= 1.2) B.gauge = (B.gauge || 0) + 1;
+    // D. 상성 퀴즈: 새 상대마다 한 번, 👍 와 아닌 기술이 섞여 있으면 70% 로 맞혀 1.2배
+    B.asked = B.asked || {};
+    const ms = Gr.movesAt(me.id, me.lv), goods = ms.filter((m) => Bt.eff(m, foe.id) >= 2);
+    if (QUIZ && !B.asked[B.ei] && goods.length && goods.length < ms.length) { B.asked[B.ei] = 1; if (rng() < 0.7 && Bt.eff(mv, foe.id) >= 2) mult *= 1.2; }
+    Bt.turn(B, { move: mv, mult: mult * (fin && FIN ? 2 : 1) });
   }
   // 참가 포켓몬 id 는 배틀 시작 때 것으로 (진화하면 S.team 이 바뀐다)
   const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx].id, exp: s.exp }));

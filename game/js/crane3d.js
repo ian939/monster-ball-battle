@@ -1,7 +1,7 @@
 // 3D 인형뽑기 (plan §5). 볼 더미 = cannon-es 물리, 집게 = 스크립트 연출, 그림 = three.js 저해상도 + 툰 셰이딩 (도트 느낌).
 // 집게는 좌우(x)·앞뒤(z) 로 움직이고 내려간다. 7살이 깊이를 맞출 수 있게 바로 아래 조준점·그림자·위에서 본 지도를 같이 그린다.
-import * as THREE from '../vendor/three.module.min.js?v=2026-12-05l';
-import * as CANNON from '../vendor/cannon-es.js?v=2026-12-05l';
+import * as THREE from '../vendor/three.module.min.js?v=2026-12-06c';
+import * as CANNON from '../vendor/cannon-es.js?v=2026-12-06c';
 const MBB = window.MBB;
 
 export const W = 480, H = 360; // 내부 해상도 (정수배로 키워 보여 줌)
@@ -255,6 +255,21 @@ export class Crane3D {
       i += n;
     }
     this.settle(360);
+    this.sinkHeavy(keepOnTop.length === 0);
+  }
+  // 쌓다가 위로 밀려 올라간 마스터·하이퍼볼을 바닥층 몬스터볼과 자리 바꿈 → 늘 맨 아래 (처음 채울 때만)
+  sinkHeavy(all) {
+    if (!all) return;
+    const bodies = this.bodies();
+    for (const heavy of bodies.filter((b) => (b.kind === 'master' || b.kind === 'hyper') && b.position.y > R + 0.3)) {
+      const low = bodies.filter((b) => b.kind === 'monster' && b.position.y < R + 0.2).sort((a, b) => a.position.y - b.position.y)[0];
+      if (!low) break;
+      [heavy.kind, low.kind] = [low.kind, heavy.kind];
+      for (const b of [heavy, low]) {
+        b.mass = 1 + MBB.Gacha.BALLS[b.kind].w * 0.2; b.updateMassProperties();
+        this.meshes.get(b).material = this.ballMat[b.kind];
+      }
+    }
   }
   loadSnap(snap) {
     snap.forEach((s) => this.makeBall(s.k, s.x, s.y + 0.01, s.z));
