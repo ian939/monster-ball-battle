@@ -1,7 +1,7 @@
 // 내 포켓몬: 팀 꾸리기·사탕·진화·기술 수첩 (plan §8). params.back = { name, params } 돌아갈 곳
-import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast } from '../ui.js?v=2026-12-06g';
-import { runArrows, seqView } from '../arrowpad.js?v=2026-12-06g';
-import { evolveFlow } from './evolve.js?v=2026-12-06g';
+import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-06i';
+import { runArrows, seqView } from '../arrowpad.js?v=2026-12-06i';
+import { evolveFlow } from './evolve.js?v=2026-12-06i';
 const MBB = window.MBB;
 
 export default function team(root, { go, S, app, params }) {
@@ -10,6 +10,8 @@ export default function team(root, { go, S, app, params }) {
   const teamBox = h('div', { class: 'tslots' });
   const grid = h('div', { class: 'mgrid' });
   const candyEl = h('span', { class: 'pill' });
+  const countEl = h('span', { class: 'fcount' });
+  const fb = filterBar('team', () => draw(), { evo: true, sorts: [['lv', '레벨순'], ['no', '번호순'], ['g', '등급순']] });
 
   function draw() {
     candyEl.textContent = `🍬 사탕 ${S.candy}`;
@@ -20,7 +22,10 @@ export default function team(root, { go, S, app, params }) {
         h('span', { class: 'tno' }, `${i + 1}`), h('span', { class: 'ttag' }, tag),
         id ? [h('img', { src: spriteSrc(id, 'front'), alt: '' }), h('div', { class: 'tn' }, `${MBB.MONS[id].n}`), h('div', { class: 'tl' }, `Lv${S.mons[id].lv}`)] : h('div', { class: 'tn muted' }, '비어 있어요'));
     }));
-    const ids = Object.keys(S.mons).map(Number).sort((a, b) => S.mons[b].lv - S.mons[a].lv || a - b);
+    const st = fb.st;
+    const sorter = { lv: (a, b) => S.mons[b].lv - S.mons[a].lv || a - b, no: (a, b) => a - b, g: (a, b) => MBB.MONS[b].g - MBB.MONS[a].g || S.mons[b].lv - S.mons[a].lv };
+    const ids = Object.keys(S.mons).map(Number).filter((id) => passFilter(st, id) && (!st.evo || Gr.evoOptions(id, S.mons[id]).length)).sort(sorter[st.sort]);
+    countEl.textContent = `${ids.length}마리`;
     grid.replaceChildren(...ids.map((id) => h('button', { class: `mcell ${S.team.includes(id) ? 'in' : ''}`, onclick: () => detail(id) },
       h('img', { src: spriteSrc(id, 'still'), alt: '', loading: 'lazy' }), h('span', { class: 'ml' }, `Lv${S.mons[id].lv}`),
       Gr.evoOptions(id, S.mons[id]).length ? h('span', { class: 'evob' }, '✨') : null)));
@@ -88,7 +93,7 @@ export default function team(root, { go, S, app, params }) {
   root.append(h('div', { class: 'scene team', style: bgStyle('lab', 0.72) },
     h('header', { class: 'top' }, h('button', { class: 'btn small ghost', onclick: () => go(back.name, back.params) }, back.name === 'battle' ? '◀ 배틀로' : '◀ 집'),
       h('h1', {}, '내 포켓몬'), h('div', { class: 'muted grow' }, '앞의 3마리는 체육관, 4마리는 리그, 6마리는 마스터즈에 나가요'), candyEl),
-    h('div', { class: 'team-body' }, teamBox, grid)));
+    h('div', { class: 'team-body' }, teamBox, h('div', { class: 'tright' }, h('div', { class: 'frow' }, fb.el, countEl), grid))));
   draw();
   window.__team = { detail };
 }

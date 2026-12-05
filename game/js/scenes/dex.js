@@ -1,17 +1,21 @@
 // 도감 (plan §8)
-import { h, bgStyle, sprite, stars, typeChip, modal, GRADE_COL } from '../ui.js?v=2026-12-06g';
+import { h, bgStyle, sprite, stars, typeChip, modal, GRADE_COL, filterBar, passFilter } from '../ui.js?v=2026-12-06i';
 const MBB = window.MBB;
 
 export default function dex(root, { go, S }) {
   const ids = Object.keys(MBB.MONS).map(Number).filter((id) => !MBB.MONS[id].x);
   const seen = ids.filter((id) => S.dex[id]).length;
-  let onlySeen = seen > 0;
   const grid = h('div', { class: 'dex-grid' });
-  const toggle = h('button', { class: 'btn small ghost', onclick: () => { onlySeen = !onlySeen; draw(); } });
+  const countEl = h('span', { class: 'fcount' });
+  const fb = filterBar('dex', () => draw(), { seen: true });
+  if (!seen) fb.st.seen = false;
 
   function draw() {
-    toggle.textContent = onlySeen ? '모두 보기' : '만난 것만';
-    grid.replaceChildren(...ids.filter((id) => !onlySeen || S.dex[id]).map((id) => {
+    const st = fb.st;
+    const list = ids.filter((id) => (!st.seen || S.dex[id]) && passFilter(st, id));
+    const got = list.filter((id) => S.dex[id]).length;
+    countEl.textContent = st.seen ? `${list.length}마리` : `${got} / ${list.length}`;
+    grid.replaceChildren(...(list.length ? list : []).map((id) => {
       const m = MBB.MONS[id];
       const d = S.dex[id];
       return h('button', { class: `dex-cell ${d ? 'seen' : ''}`, style: d ? { borderBottomColor: GRADE_COL[m.g] } : null, onclick: () => d && detail(id) },
@@ -39,7 +43,8 @@ export default function dex(root, { go, S }) {
 
   root.append(h('div', { class: 'scene dex', style: bgStyle('lab', 0.72) },
     h('header', { class: 'top' }, h('button', { class: 'btn small ghost', onclick: () => go('home') }, '◀ 집'),
-      h('h1', {}, '도감'), h('div', { class: 'dex-count' }, `만난 포켓몬 ${seen} / ${ids.length}`), toggle),
+      h('h1', {}, '도감'), h('div', { class: 'dex-count' }, `만난 포켓몬 ${seen} / ${ids.length}`)),
+    h('div', { class: 'frow' }, fb.el, countEl),
     grid));
   draw();
 }

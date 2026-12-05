@@ -1,16 +1,16 @@
 // 화면 전환 + 새 버전 감지 + 시험 손잡이
-import * as A from './audio.js?v=2026-12-06g';
-import { h, modal, toast, parentGate, bgStyle } from './ui.js?v=2026-12-06g';
-import home from './scenes/home.js?v=2026-12-06g';
-import catchScene from './scenes/catch.js?v=2026-12-06g';
-import dex from './scenes/dex.js?v=2026-12-06g';
-import parent from './scenes/parent.js?v=2026-12-06g';
-import battle from './scenes/battle.js?v=2026-12-06g';
-import adventure from './scenes/adventure.js?v=2026-12-06g';
-import team from './scenes/team.js?v=2026-12-06g';
-import ending from './scenes/ending.js?v=2026-12-06g';
-import quiz from './scenes/quiz.js?v=2026-12-06g';
-import help from './scenes/help.js?v=2026-12-06g';
+import * as A from './audio.js?v=2026-12-06i';
+import { h, modal, toast, parentGate, bgStyle } from './ui.js?v=2026-12-06i';
+import home from './scenes/home.js?v=2026-12-06i';
+import catchScene from './scenes/catch.js?v=2026-12-06i';
+import dex from './scenes/dex.js?v=2026-12-06i';
+import parent from './scenes/parent.js?v=2026-12-06i';
+import battle from './scenes/battle.js?v=2026-12-06i';
+import adventure from './scenes/adventure.js?v=2026-12-06i';
+import team from './scenes/team.js?v=2026-12-06i';
+import ending from './scenes/ending.js?v=2026-12-06i';
+import quiz from './scenes/quiz.js?v=2026-12-06i';
+import help from './scenes/help.js?v=2026-12-06i';
 
 const MBB = window.MBB;
 const scenes = { home, catch: catchScene, dex, parent, battle, adventure, team, ending, quiz, help };

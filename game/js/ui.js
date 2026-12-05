@@ -135,3 +135,37 @@ export function typedConfirm(title, desc, word, onOk) {
   });
   window.__confirm = { input };
 }
+
+// ---------- 필터 줄 (도감·내 포켓몬) — 등급·타입·정렬 (2026-12-06) ----------
+const FILTERS = {}; // 화면마다 고른 값을 기억 (나갔다 와도 그대로)
+// opts: { seen: true → 만난 것만/모두, evo: true → ✨ 진화 가능, sorts: [[값, 이름], ...] }
+export function filterBar(key, onChange, opts = {}) {
+  const st = (FILTERS[key] = FILTERS[key] || { g: 0, t: '', seen: !!opts.seen, evo: false, sort: opts.sorts ? opts.sorts[0][0] : null });
+  const el = h('div', { class: 'fbar' });
+  const fire = () => { draw(); onChange(st); };
+  const chip = (on, label, fn, style, cls = '') => h('button', { class: `fchip ${cls} ${on ? 'on' : ''}`, style, onclick: fn }, label);
+  function pickType() {
+    if (st.t) { st.t = ''; fire(); return; }
+    const close = modal({
+      cls: 'type-pick', title: '어떤 타입을 볼까요?',
+      body: h('div', { class: 'tgrid' }, Object.keys(MBB.TYPES).map((t) =>
+        h('button', { class: 'tbtn', style: { background: MBB.TYPES[t].c }, onclick: () => { st.t = t; close(); fire(); } }, MBB.TYPES[t].n))),
+      buttons: [{ label: '닫기', cls: 'ghost' }],
+    });
+  }
+  function draw() {
+    el.replaceChildren(...[
+      ...[0, 1, 2, 3, 4, 5].map((g) => chip(st.g === g, g ? '★'.repeat(g) : '전체', () => { st.g = g; fire(); }, g ? { '--fc': GRADE_COL[g] } : null, g ? 'fstar' : '')),
+      chip(!!st.t, st.t ? `${MBB.TYPES[st.t].n} ✕` : '타입 ▾', pickType, st.t ? { '--fc': MBB.TYPES[st.t].c } : null, 'ftype'),
+      opts.seen ? chip(st.seen, st.seen ? '만난 것만' : '모두', () => { st.seen = !st.seen; fire(); }, null, 'fseen') : null,
+      opts.evo ? chip(st.evo, '✨ 진화 가능', () => { st.evo = !st.evo; fire(); }, null, 'fevo') : null,
+      opts.sorts ? h('span', { class: 'fsorts' }, opts.sorts.map(([v, n]) => chip(st.sort === v, n, () => { st.sort = v; fire(); }, null, 'fsort'))) : null,
+    ].filter(Boolean)); // null 을 넘기면 "null" 글자가 찍힌다
+  }
+  draw();
+  return { el, st };
+}
+export function passFilter(st, id) {
+  const m = MBB.MONS[id];
+  return (!st.g || m.g === st.g) && (!st.t || m.t.includes(st.t));
+}
