@@ -1,16 +1,16 @@
 // 화면 전환 + 새 버전 감지 + 시험 손잡이
-import * as A from './audio.js?v=2026-12-06i';
-import { h, modal, toast, parentGate, bgStyle } from './ui.js?v=2026-12-06i';
-import home from './scenes/home.js?v=2026-12-06i';
-import catchScene from './scenes/catch.js?v=2026-12-06i';
-import dex from './scenes/dex.js?v=2026-12-06i';
-import parent from './scenes/parent.js?v=2026-12-06i';
-import battle from './scenes/battle.js?v=2026-12-06i';
-import adventure from './scenes/adventure.js?v=2026-12-06i';
-import team from './scenes/team.js?v=2026-12-06i';
-import ending from './scenes/ending.js?v=2026-12-06i';
-import quiz from './scenes/quiz.js?v=2026-12-06i';
-import help from './scenes/help.js?v=2026-12-06i';
+import * as A from './audio.js?v=2026-12-06k';
+import { h, modal, toast, parentGate, bgStyle } from './ui.js?v=2026-12-06k';
+import home from './scenes/home.js?v=2026-12-06k';
+import catchScene from './scenes/catch.js?v=2026-12-06k';
+import dex from './scenes/dex.js?v=2026-12-06k';
+import parent from './scenes/parent.js?v=2026-12-06k';
+import battle from './scenes/battle.js?v=2026-12-06k';
+import adventure from './scenes/adventure.js?v=2026-12-06k';
+import team from './scenes/team.js?v=2026-12-06k';
+import ending from './scenes/ending.js?v=2026-12-06k';
+import quiz from './scenes/quiz.js?v=2026-12-06k';
+import help from './scenes/help.js?v=2026-12-06k';
 
 const MBB = window.MBB;
 const scenes = { home, catch: catchScene, dex, parent, battle, adventure, team, ending, quiz, help };
@@ -21,6 +21,7 @@ let curName = '';
 const app = {
   sfx: (k) => A.sfx(k),
   setMuted: (m) => A.setMuted(m),
+  play: (list, gap = 300) => A.play(list, { gap }), // 소리 파일 여러 개를 차례로
   // 미리 녹음한 음성 (tools/gen-voice.py). 여러 개면 차례로
   voice: (...keys) => A.play(keys.map((k) => (typeof k === 'number' ? `assets/voice/mon/${k}.mp3` : `assets/voice/line/${k}.mp3`))),
   toast,

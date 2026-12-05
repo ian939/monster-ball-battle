@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06i';
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06k';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -122,26 +122,38 @@ export default function quiz(root, { go, S, app }) {
     const s = Qz.SUBJ[q.subj];
     const picEl = q.svg ? h('div', { class: 'qz-svg', html: q.svg }) : q.pic ? h('div', { class: `qz-pic ${[...q.pic].length > 6 ? 'many' : ''}` }, q.pic) : null;
     const long = q.choices.some((c) => [...c].length > 7);
+    // 영어는 소리로 같이 읽어 준다 (tools/gen-quiz-voice.py → MBB.QVOICE) — 2026-12-06 사용자 요청
+    const qv = q.subj === 'english' && MBB.QVOICE ? MBB.QVOICE[q.id] : null;
+    const vf = (f) => `assets/voice/quiz/${f}`;
+    const sayChoice = (c) => qv && qv.c && qv.c[c] ? qv.c[c].map(vf) : null;
     const opts = h('div', { class: `qz-opts ${long ? 'one' : ''} n${q.choices.length}` }, q.choices.map((c, i) =>
-      h('button', { class: `qz-opt ${q.choiceSvg ? 'pic' : ''}`, onclick: () => choose(i) }, q.choiceSvg ? h('span', { html: q.choiceSvg[i] }) : c)));
+      h('div', { class: 'qz-ow' },
+        h('button', { class: `qz-opt ${q.choiceSvg ? 'pic' : ''} ${sayChoice(c) ? 'has-say' : ''}`, onclick: () => choose(i) }, q.choiceSvg ? h('span', { html: q.choiceSvg[i] }) : c),
+        sayChoice(c) ? h('button', { class: 'qz-say', 'aria-label': '듣기', onclick: () => app.play(sayChoice(c)) }, '🔊') : null)));
     const fb = h('div', { class: 'qz-fb' });
     const got = session.mode === 'play' ? h('span', { class: 'qz-got' }, `⭐ ${session.stamps}`) : null;
     body.replaceChildren(h('div', { class: 'qz-q', style: { '--sc': s.c } },
       h('div', { class: 'qz-head' }, h('span', { class: 'qz-tag' }, label), h('div', { class: 'qz-prog' }, h('i', { style: { width: `${progress * 100}%` } })), got),
       // 패드 가로 화면 한 장에 다 들어가게: 왼쪽 = 질문·그림, 오른쪽 = 보기·피드백 (스크롤 없이)
-      h('div', { class: `qz-card qz-left ${picEl ? '' : 'nopic'}` }, h('div', { class: `qz-text ${q.prompt.length > 30 ? 'long' : ''}` }, q.prompt), picEl),
+      h('div', { class: `qz-card qz-left ${picEl ? '' : 'nopic'}` },
+        qv ? h('button', { class: 'qz-sayq', onclick: () => speak() }, '🔊 다시 듣기') : null,
+        h('div', { class: `qz-text ${q.prompt.length > 30 ? 'long' : ''}` }, q.prompt), picEl),
       h('div', { class: 'qz-right' }, opts,
         session.mode === 'test' ? h('button', { class: 'btn big ghost qz-dunno', onclick: () => choose(-1) }, '🤔 모르겠어요') : null,
         fb)));
     session.opts = opts; session.fb = fb;
-    window.__quiz = { q, choose, mode: session.mode };
+    // 질문 → 보기 차례로 (화면에 보이는 순서)
+    function speak() { if (!qv) return; app.play([...qv.p.map(vf), ...q.choices.flatMap((c) => sayChoice(c) || [])], 350); }
+    session.sayAnswer = () => { const f = sayChoice(q.choices[q.answer]); if (f) setTimeout(() => app.play(f), 500); };
+    if (qv) setTimeout(speak, 250);
+    window.__quiz = { q, choose, mode: session.mode, voice: qv };
   }
 
   async function choose(i) {
     if (session.answered) return;
     session.answered = true;
     const q = session.q;
-    const btns = [...session.opts.children];
+    const btns = [...session.opts.querySelectorAll('.qz-opt')];
     btns.forEach((b) => (b.disabled = true));
     if (session.mode === 'test') {
       if (i >= 0) btns[i].classList.add('picked');
@@ -165,6 +177,7 @@ export default function quiz(root, { go, S, app }) {
     });
     app.sfx(r.ok ? 'right' : 'wrong');
     if (r.ok) app.sfx('star');
+    session.sayAnswer(); // 영어면 정답 단어를 한 번 더
     const gotEl = session.opts.parentNode.querySelector('.qz-got');
     if (gotEl) gotEl.textContent = `⭐ ${session.stamps}`;
     const ans = q.choiceSvg ? '⭕ 표시한 그림' : `"${q.choices[q.answer]}"`;

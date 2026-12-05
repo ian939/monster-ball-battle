@@ -414,3 +414,12 @@
 .tbtn { min-height: 56px; font: inherit; font-size: 18px; font-weight: 700; color: #fff; border: 3px solid var(--edge); text-shadow: 1px 1px 0 rgba(0,0,0,.5); }
 .tright { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .tright .mgrid { flex: 1; }
+/* 영어 소리 (2026-12-06) — 🔊 는 모서리에 (글자를 덮지 않게) */
+.qz-ow { position: relative; display: flex; min-width: 0; }
+.qz-ow .qz-opt { flex: 1; min-width: 0; }
+.qz-opt.has-say { padding-left: 52px; }
+.qz-say { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; font-size: 22px; background: rgba(0,0,0,.25); border: 2px solid var(--edge); }
+.qz-left { position: relative; }
+.qz-sayq { position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 4px 10px; font: inherit; font-size: 16px; font-weight: 700; color: #2a2440; background: var(--yellow); border: 3px solid var(--edge); z-index: 2; }
+.qz-left .qz-text { padding-right: 0; }
+.qz-left:has(.qz-sayq) .qz-text { margin-top: 44px; }
