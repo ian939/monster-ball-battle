@@ -18,6 +18,8 @@ ok(A.score(['U', 'D', 'L'], ['U', 'D', 'L']).mult === 1.2, '완벽 ×1.2');
 ok(A.score(['U', 'D', 'L'], ['U', 'D', 'L'], true).mult === 1.5, '안 보고 완벽 ×1.5');
 ok(Math.abs(A.score(['U', 'D', 'L', 'R'], ['U', 'U', 'L', 'R']).mult - 0.75) < 1e-9, '4개 중 3개 = 0.75');
 ok(A.score(['U', 'D', 'L'], []).mult === 0.2, '하나도 못 맞히면 0.2');
+ok(A.score(['U', 'D', 'L'], ['U', 'D', 'L'], false, true).mult === 1, '힌트 보고 완벽 = 1배 (2026-12-06)');
+ok(A.score(['U', 'D', 'L', 'R'], ['U', 'D', 'L', 'U'], false, true).mult === 0.75, '힌트 보고 4개 중 3개 = 0.75');
 ok(A.stars(2) === 0 && A.stars(3) === 1 && A.stars(10) === 2 && A.stars(25) === 3, '숙련 ★');
 ok(A.showTime(5, 'gymA', 0) > A.showTime(5, 'master', 0) && A.showTime(5, 'gymA', 3) < A.showTime(5, 'gymA', 0), '보기 시간');
 console.log('예: 10만볼트', A.seqFor(85).map((d) => A.SYM[d]).join(''), '· 몸통박치기', A.seqFor(33).map((d) => A.SYM[d]).join(''));
@@ -50,8 +52,9 @@ console.log('예: 10만볼트', A.seqFor(85).map((d) => A.SYM[d]).join(''), '· 
   ok(Bt.expShares(l).every((s) => s.exp >= 0), '져도 경험치 (반)');
   // 교체는 한 차례를 쓴다
   const B = Bt.create({ player: [{ id: 25, lv: 10 }, { id: 4, lv: 10 }], enemy: [{ id: 16, lv: 10 }], seed: 's' });
+  const hp0 = B.p[1].hp;
   const ev = Bt.turn(B, { swap: 1 });
-  ok(ev[0].t === 'swap' && ev.some((e) => e.t === 'hit' && e.side === 'e'), '교체하면 상대만 공격');
+  ok(ev.length === 1 && ev[0].t === 'swap' && B.p[1].hp === hp0 && B.pi === 1, '교체하면 상대가 공격하지 않음 (2026-12-06)');
 }
 
 // ---------- 성장 ----------

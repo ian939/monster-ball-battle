@@ -1,5 +1,5 @@
 // 처음 화면 (볼 연구소)
-import { h, bgStyle, sprite, resources, longPress, modal, ballImg } from '../ui.js?v=2026-12-06c';
+import { h, bgStyle, sprite, resources, modal, ballImg, parentGate } from '../ui.js?v=2026-12-06g';
 const MBB = window.MBB;
 
 export default function home(root, { go, S, app }) {
@@ -9,8 +9,7 @@ export default function home(root, { go, S, app }) {
       h('div', { class: 'card-ic' }, icon), h('div', { class: 'card-t' }, title), h('div', { class: 'card-s' }, sub));
 
   const balls = h('div', { class: 'ballrow' }, ['monster', 'super', 'hyper', 'master'].map((k) => ballImg(k)));
-  const lock = h('button', { class: 'lock-btn', title: '어른 화면 (길게 누르기)' }, '🔒');
-  longPress(lock, 1500, () => parentGate(go));
+  const lock = h('button', { class: 'btn small ghost parent-btn', onclick: () => parentGate(() => go('parent')) }, '🔒 부모');
 
   const team = h('div', { class: 'team' },
     S.team.length ? S.team.map((id) => h('div', { class: 'team-mon' }, sprite(id, 'front'),
@@ -57,18 +56,3 @@ function starter(S, go) {
   modal({ title: '볼 연구소에 온 걸 환영해요!', body, buttons: [{ label: '뽑으러 가기!', cls: 'red', onClick: (c) => { c(); go('catch'); } }] });
 }
 
-// 어른 확인: 두 자리 곱셈
-function parentGate(go) {
-  const a = 12 + Math.floor(Math.random() * 8), b = 3 + Math.floor(Math.random() * 6);
-  const input = h('input', { type: 'number', inputmode: 'numeric', class: 'gate-in' });
-  const close = modal({
-    title: '어른 확인', body: h('div', {}, h('p', {}, `${a} × ${b} = ?`), input),
-    buttons: [{ label: '취소', cls: 'ghost' }, {
-      label: '확인', onClick: (c) => {
-        if (Number(input.value) === a * b) { c(); go('parent'); } else { input.value = ''; input.placeholder = '다시'; }
-      },
-    }],
-  });
-  setTimeout(() => input.focus(), 50);
-  return close;
-}

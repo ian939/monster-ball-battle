@@ -103,3 +103,35 @@ export function resources(S) {
     t.free ? h('span', { class: 'pill' }, '🎟', String(t.free)) : null,
     t.gold ? h('span', { class: 'pill gold' }, '✨', String(t.gold)) : null);
 }
+
+// 부모 확인: 두 자리 곱셈 (아이가 혼자 못 들어오게). 맞히면 onPass()
+export function parentGate(onPass) {
+  const a = 12 + Math.floor(Math.random() * 8), b = 3 + Math.floor(Math.random() * 6);
+  const input = h('input', { type: 'number', inputmode: 'numeric', class: 'gate-in' });
+  const close = modal({
+    title: '🔒 부모 확인', body: h('div', {}, h('p', {}, `${a} × ${b} = ?`), input),
+    buttons: [{ label: '취소', cls: 'ghost' }, {
+      label: '확인', onClick: (c) => {
+        if (Number(input.value) === a * b) { c(); onPass(); } else { input.value = ''; input.placeholder = '다시'; }
+      },
+    }],
+  });
+  window.__gate = { answer: a * b, input };
+  setTimeout(() => input.focus(), 50);
+  return close;
+}
+
+// 되돌릴 수 없는 일: 글자를 직접 써야 실행 (전역 규칙)
+export function typedConfirm(title, desc, word, onOk) {
+  const input = h('input', { class: 'reset-in', placeholder: word });
+  modal({
+    title, body: h('div', {}, h('p', {}, desc), h('p', {}, `실행하려면 "${word}" 라고 써 주세요.`), input),
+    buttons: [{ label: '취소', cls: 'ghost' }, {
+      label: '실행', cls: 'red', onClick: (c) => {
+        if (input.value.trim() !== word) { input.value = ''; input.placeholder = `"${word}" 라고 써 주세요`; return; }
+        c(); onOk();
+      },
+    }],
+  });
+  window.__confirm = { input };
+}

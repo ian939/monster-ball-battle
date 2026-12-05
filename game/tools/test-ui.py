@@ -130,7 +130,7 @@ with sync_playwright() as p:
     ok(page.evaluate('__T.S().coins') == before, '빈 바닥이면 코인 돌려줌')
 
     # 어른 화면
-    page.evaluate('__T.go("parent")')
+    page.evaluate('__T.go("parent", { tab: "coin" })')
     page.wait_for_selector('.scene.parent')
     shot(page, '10-parent')
     page.click('text=코인 +10')

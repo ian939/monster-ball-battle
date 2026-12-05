@@ -39,6 +39,16 @@ with sync_playwright() as p:
     page.wait_for_function('window.__battle.menu && !__battle.menu.quiz', timeout=15000)
     ok(page.locator('.mvbtn .effb.good').count() >= 1, '틀리면 정답 알려 주고 표시 있는 메뉴로 (차례 안 씀)')
     ok(page.evaluate('__T.S().stats.typeQuiz.n') == 1 and page.evaluate('__T.S().stats.typeQuiz.c') == 0, '퀴즈 기록 (1문제 0정답)')
+    # 바로 쓰기: 가려진 채 바로 입력, 💡 힌트를 보면 완벽이어도 1배
+    page.evaluate(f'setTimeout(() => __battle.menu.pick({wrong}), 0)')
+    page.wait_for_function('window.__arrows && document.querySelector(".dpad.on")', timeout=15000)
+    ok(page.locator('.tile.hidden').count() == page.evaluate('__arrows.seq.length') and page.locator('.hintbtn').count() == 1, '기술을 고르면 가려진 채 바로 입력 + 💡 힌트 버튼')
+    shot(page, 'hint-ready')
+    page.evaluate('__arrows.hint()')
+    page.wait_for_function('window.__arrows && !__arrows.hint && document.querySelector(".dpad.on")', timeout=15000)
+    page.evaluate('(() => { const a = __arrows; a.seq.forEach((d) => a.press(d)); })()')
+    page.wait_for_function('__battle.B.my', timeout=10000)
+    ok(page.evaluate('__battle.B.my.perfect && !__battle.B.my.blind') and page.evaluate('__battle.B.gauge') == 1, '힌트 보고 완벽 = 1배, 게이지 1칸')
     # 두 번째 상대에서 맞히기: 첫 상대를 쓰러뜨릴 때까지 👍 기술 + 완벽 입력
     hp0 = None
     for _ in range(12):

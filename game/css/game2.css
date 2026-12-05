@@ -373,3 +373,32 @@
 .gpips i.on { filter: none; }
 .gauge.full { border-color: var(--yellow); animation: finglow .6s steps(2) infinite; } .gauge.full small { color: var(--yellow); }
 .pop.finisher { font-size: 64px; color: #ff7a1a; top: 20%; }
+/* 부모 모드 */
+.parent-btn { min-height: 48px; }
+.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+.pgrid section:nth-child(3), .pgrid section:nth-child(4), .pgrid section:nth-child(5) { grid-column: 1 / -1; }
+.pcol { display: flex; flex-direction: column; gap: 10px; }
+.parent-body p { margin: 2px 0; font-size: 17px; }
+.ptable { border-collapse: collapse; width: 100%; font-size: 16px; }
+.ptable th, .ptable td { border: 2px solid var(--edge); padding: 4px 8px; text-align: left; }
+.ptable th { color: var(--yellow); background: var(--bg2); }
+/* 놀이 시간 끝 */
+.scene.timeup { align-items: center; justify-content: center; }
+.tu-card { background: var(--panel); border: 4px solid var(--edge); box-shadow: 0 8px 0 var(--edge); padding: 28px 36px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 640px; }
+.tu-moon { font-size: 96px; animation: bob 1.2s steps(2) infinite; }
+.tu-card h1 { font-size: 34px; color: var(--yellow); } .tu-card p { font-size: 22px; margin: 0; }
+/* 바로 쓰기 + 💡 힌트 (2026-12-06) */
+.arow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hintbtn { min-height: 52px; font-size: 18px; } .hintbtn.off { opacity: .35; }
+/* 배틀 조작 칸이 화면 높이에 맞게 (2026-12-06 — iPad 에서 십자 버튼이 대화창 밖으로 넘쳤음)
+   아래 칸 높이 ≈ 화면 42% − 대화 줄·여백 92px. 그 안에 십자 버튼 3줄 / 화살표 칸이 들어가게 */
+.scene.battle { --ctlh: calc(var(--vh) * 0.42 - 96px); }
+.dpad { --dk: clamp(44px, calc((var(--ctlh) - 8px) / 3), 86px); grid-template-columns: repeat(3, var(--dk)); grid-template-rows: repeat(3, var(--dk)); gap: 4px; flex: none; }
+.dk { font-size: calc(var(--dk) * 0.4); }
+.tile { --tl: clamp(44px, calc(var(--ctlh) * 0.34), 76px); width: var(--tl); height: var(--tl); font-size: calc(var(--tl) * 0.52); }
+.aleft { gap: clamp(4px, 1vh, 10px); min-width: 0; }
+.alabel { font-size: clamp(13px, 2vh, 18px); }
+.anote { font-size: clamp(15px, 2.6vh, 22px); }
+.hintbtn { min-height: 44px; font-size: clamp(14px, 2.2vh, 18px); padding: 4px 12px; }
+.arrows { overflow: hidden; height: 100%; }
+.bmsg { font-size: clamp(16px, 2.8vh, 22px); min-height: 0; padding: 6px 12px; }

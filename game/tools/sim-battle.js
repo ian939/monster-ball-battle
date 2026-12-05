@@ -9,6 +9,7 @@ const ACC = Number(process.argv[2] || 0.7);
 const PULL = Number(process.argv[3] || 0.6);
 const FIN = process.argv[4] !== 'off'; // 필살기·상성 퀴즈 켜기 (끄려면 4번째 인자 off)
 const QUIZ = FIN;
+const HINT = Number(process.argv[5] || 0.6); // 힌트를 보는 비율
 const RUNS = 200;
 
 function bestMove(me, foe) {
@@ -29,10 +30,14 @@ function fight(S, opp, rng, seed) {
     }
     const me = B.p[B.pi], foe = B.e[B.ei];
     const mv = bestMove(me, foe);
-    let mult = MBB.Arrows.simulate(MBB.Arrows.lengthFor(MBB.MOVES[mv].p), ACC, rng);
+    // 아이 모델 (2026-12-06 바로 쓰기): HINT 확률로 힌트를 봄(완벽 1배), 아니면 외운 기술을 바로(정확도 +0.05, 완벽 1.5배)
+    const len = MBB.Arrows.lengthFor(MBB.MOVES[mv].p);
+    const useHint = rng() < HINT;
+    let mult = MBB.Arrows.simulate(len, useHint ? ACC : Math.min(0.98, ACC + 0.05), rng);
+    if (mult >= 1.2) mult = useHint ? 1 : 1.5;
     // B. 필살기: 완벽 3번 모이면 다음 공격 2배 (2026-12-06)
     const fin = (B.gauge || 0) >= 3;
-    if (fin) B.gauge = 0; else if (mult >= 1.2) B.gauge = (B.gauge || 0) + 1;
+    if (fin) B.gauge = 0; else if (mult >= 1.5) B.gauge = (B.gauge || 0) + 2; else if (mult === 1 && useHint) B.gauge = (B.gauge || 0) + 1;
     // D. 상성 퀴즈: 새 상대마다 한 번, 👍 와 아닌 기술이 섞여 있으면 70% 로 맞혀 1.2배
     B.asked = B.asked || {};
     const ms = Gr.movesAt(me.id, me.lv), goods = ms.filter((m) => Bt.eff(m, foe.id) >= 2);

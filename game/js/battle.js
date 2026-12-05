@@ -89,16 +89,18 @@
   // action: { move, mult } 또는 { swap: i }
   function turn(B, action) {
     if (B.over || B.needSwap) return [];
-    B.turnNo++;
     const ev = [];
-    const eMove = enemyMove(B);
-    const eMult = enemyMult(B, eMove);
+    // 교체는 차례를 쓰지 않는다 — 상대가 공격하지 않음 (2026-12-06 사용자 결정)
     if (action.swap != null) {
       B.pi = action.swap;
       B.used.add(action.swap);
       ev.push({ t: 'swap', side: 'p', idx: action.swap });
-      hit(B, 'e', eMove, eMult, ev);
-    } else {
+      return ev;
+    }
+    B.turnNo++;
+    const eMove = enemyMove(B);
+    const eMult = enemyMult(B, eMove);
+    {
       const P = B.p[B.pi], E = B.e[B.ei];
       const pFirst = P.st.spe > E.st.spe || (P.st.spe === E.st.spe && B.rng() < 0.5);
       if (pFirst) { hit(B, 'p', action.move, action.mult, ev); hit(B, 'e', eMove, eMult, ev); }

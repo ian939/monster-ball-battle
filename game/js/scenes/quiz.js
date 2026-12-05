@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06c';
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06g';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -192,6 +192,9 @@ export default function quiz(root, { go, S, app }) {
     const lv = session.lv;
     const res = Qz.roundEnd(Q, single, lv, c, r.length, perDay(), today);
     S.coins += res.coins;
+    Q.history = Q.history || [];
+    Q.history.unshift({ d: today, subj: single || 'mix', lv: lv || 0, c, n: r.length, coins: res.coins, practice: res.practice });
+    Q.history.length = Math.min(Q.history.length, 60);
     Store.save();
     showRes(true);
     const ratio = r.length ? c / r.length : 0;

@@ -1,8 +1,8 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06c';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-06c';
-import { evolveFlow } from './evolve.js?v=2026-12-06c';
-import { VFX } from '../vfx.js?v=2026-12-06c';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06g';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-06g';
+import { evolveFlow } from './evolve.js?v=2026-12-06g';
+import { VFX } from '../vfx.js?v=2026-12-06g';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -142,7 +142,6 @@ export default function battle(root, { go, S, app, params }) {
         quiz ? h('span', { class: 'effb quizq' }, '?') : e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null,
         full ? h('span', { class: 'fin-badge' }, '🔥 필살기') : null);
       const wrap = h('div', { class: 'mvwrap' }, b);
-      if (star >= 3 && !quiz) wrap.append(h('button', { class: 'blind', title: '안 보고 쓰기', onclick: () => doMove(mid, true) }, '🙈'));
       return wrap;
     });
     const canSwap = Bt.alive(B.p).length > 1;
@@ -155,7 +154,7 @@ export default function battle(root, { go, S, app, params }) {
   }
 
   // ---------- B. 기 모으기 → 필살기 ----------
-  const GAUGE_MAX = 3; // 완벽 입력 3번 (🙈 완벽은 2칸)
+  const GAUGE_MAX = 3; // 힌트 없이 완벽 = 2칸, 힌트 보고 완벽 = 1칸
   const gaugeEl = () => h('div', { class: `gauge ${(B.gauge || 0) >= GAUGE_MAX ? 'full' : ''}` }, h('small', {}, '필살기'),
     h('div', { class: 'gpips' }, Array.from({ length: GAUGE_MAX }, (_, i) => h('i', { class: i < (B.gauge || 0) ? 'on' : '' }, '⚡'))));
 
@@ -184,10 +183,10 @@ export default function battle(root, { go, S, app, params }) {
     const mv = MBB.MOVES[mid];
     const len = A.lengthFor(mv.p);
     const star = A.stars(S.mastery[mid] || 0);
-    msg.textContent = blind ? `${mv.n}! 외운 대로 눌러요!` : `${mv.n}! 화살표를 잘 보고 외워요!`;
+    msg.textContent = `${mv.n}! 외운 화살표를 바로 눌러요. 모르면 💡 힌트!`;
     const sc = await runArrows(ctl, {
       seq: A.seqFor(mid), showSec: A.showTime(len, opp.stage, star, (S.settings.showMul || 1) * (Tips.cheer(S, opp) ? Tips.CHEER_MUL : 1)), inputSec: A.inputTime(len),
-      blind, sequential: opp.stage === 'master', sfx: app.sfx, label: mv.n,
+      hintMode: true, sequential: opp.stage === 'master', sfx: app.sfx, label: mv.n,
     });
     if (!alive) return;
     B.arrows = B.arrows || { c: 0, n: 0 };
@@ -197,15 +196,15 @@ export default function battle(root, { go, S, app, params }) {
       S.mastery[mid] = (S.mastery[mid] || 0) + 1;
       S.stats.perfect++;
       const after = A.stars(S.mastery[mid]);
-      if (after > before) toast(`${mv.n} 숙련 ${'✦'.repeat(after)}!${after === 3 ? ' 이제 🙈 안 보고 쓰기를 할 수 있어요!' : ''}`, 2600);
+      if (after > before) toast(`${mv.n} 숙련 ${'✦'.repeat(after)}! 힌트가 더 짧아도 돼요.`, 2600);
     }
     const fin = (B.gauge || 0) >= GAUGE_MAX;
     const bonus = B.quizBonus ? 1.2 : 1;
     B.quizBonus = false;
     if (fin) B.gauge = 0;
-    else if (sc.perfect) B.gauge = Math.min(GAUGE_MAX, (B.gauge || 0) + (blind ? 2 : 1));
+    else if (sc.perfect) B.gauge = Math.min(GAUGE_MAX, (B.gauge || 0) + (sc.hint ? 1 : 2)); // 힌트 없이 완벽 = 2칸
     if (!fin && sc.perfect && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 필살기 준비 완료! 다음 공격은 2배!', 2200);
-    B.my = { perfect: sc.perfect, blind, fin, quiz: bonus > 1 };
+    B.my = { perfect: sc.perfect, blind: sc.perfect && !sc.hint, fin, quiz: bonus > 1 };
     window.__battle.gauge = B.gauge;
     ctl.replaceChildren();
     await play(Bt.turn(B, { move: mid, mult: sc.mult * bonus * (fin ? 2 : 1) }));
@@ -229,7 +228,7 @@ export default function battle(root, { go, S, app, params }) {
         if (my.fin) setTimeout(() => vfx.attack(mv.t, meImg, foeImg, { strong: true, eff: 1 }), 120); // 두 겹으로 크게
         await shot.contact;
         app.sfx(e.eff >= 2 ? 'grab' : 'shake');
-        if (my.perfect && !my.fin) { pop(my.blind ? '🙈 완벽!' : '완벽!', 'perfect'); app.voice('perfect'); }
+        if (my.perfect && !my.fin) { pop(my.blind ? '🔥 안 보고 완벽!' : '완벽!', 'perfect'); app.voice('perfect'); }
         if (e.eff > 0) anim(isMe ? foeImg : meImg, 'hurt', 400);
         setHp(isMe ? 'e' : 'p', e.hp, e.max);
         await wait(300 * speed());

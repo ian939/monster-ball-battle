@@ -24,11 +24,13 @@
   }
 
   // 맞은 칸 수 → 위력 배수 (바닥 0.2, 완벽 1.2, 안 보고 완벽 1.5)
-  function score(seq, input, blind) {
+  // blind = 안 보고 바로 (완벽 1.5), hint = 힌트를 봄 (최대 1배 — 2026-12-06 사용자 결정), 둘 다 아니면 보고 외우기 (완벽 1.2, 기술 수첩 연습)
+  function score(seq, input, blind, hint) {
     let c = 0;
     seq.forEach((d, i) => { if (input[i] === d) c++; });
     const perfect = c === seq.length;
-    return { correct: c, len: seq.length, perfect, mult: perfect ? (blind ? 1.5 : 1.2) : Math.max(0.2, c / seq.length) };
+    const top = hint ? 1 : blind ? 1.5 : 1.2;
+    return { correct: c, len: seq.length, perfect, hint: !!hint, mult: perfect ? top : Math.max(0.2, Math.min(1, c / seq.length)) };
   }
 
   // 숙련도: 완벽 성공 3·10·25번 → ★1·2·3
