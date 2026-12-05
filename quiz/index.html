@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fff4dc">
+<title>퀴즈 모험</title>
+<script src="js/lock.js"></script>
+<style>
+/* ---------- 패드 터치 잠금 (pad-input-lock) ---------- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; -webkit-text-size-adjust: 100%;
+  touch-action: pan-x pan-y; overscroll-behavior: none;
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+}
+input, textarea, [contenteditable] {
+  -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; touch-action: auto;
+}
+:focus { outline: none; }
+@media (hover: none) { :focus-visible { outline: none; } }
+
+/* ---------- 색 ---------- */
+:root {
+  --bg: #fff4dc; --card: #ffffff; --ink: #2b2b3a; --soft: #77778a; --line: #eadfc8;
+  --good: #20b26b; --good-bg: #e2f8ec; --bad: #ef5a5a; --bad-bg: #ffe9e6;
+  --coin: #f5b400; --accent: #ff7a59;
+  --kor: #ff7a59; --math: #3d8bfd; --eng: #20b26b; --sci: #9b5de5;
+}
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+#app {
+  height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+#app::-webkit-scrollbar { display: none; }
+.wrap { max-width: 760px; margin: 0 auto; }
+
+button {
+  font: inherit; color: inherit; border: 0; cursor: pointer; min-height: 56px; min-width: 56px;
+  border-radius: 20px; transition: transform .08s;
+}
+button:active { transform: scale(.96); }
+button:disabled { cursor: default; }
+.btn { background: var(--accent); color: #fff; font-size: 24px; font-weight: 800; padding: 14px 28px; box-shadow: 0 5px 0 rgba(0,0,0,.15); }
+.btn.big { font-size: 30px; padding: 20px 36px; width: 100%; }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.btn.blue { background: var(--math); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row > .btn { flex: 1 1 200px; }
+
+/* ---------- 위쪽 띠 ---------- */
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.top .who { font-size: 26px; font-weight: 800; flex: 1; }
+.coin { display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 8px 18px; font-size: 26px; font-weight: 900; box-shadow: 0 4px 0 var(--line); }
+.coin.pop { animation: pop .5s; }
+@keyframes pop { 40% { transform: scale(1.35); } }
+.icon-btn { background: #fff; font-size: 26px; box-shadow: 0 4px 0 var(--line); padding: 0 14px; }
+
+/* ---------- 처음 화면 ---------- */
+.hero { text-align: center; margin: 8px 0 22px; }
+.hero h1 { font-size: 40px; margin: 0 0 6px; }
+.hero p { font-size: 22px; margin: 0; color: var(--soft); }
+.subjects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
+.subj { background: var(--card); border-radius: 26px; padding: 18px 14px; text-align: center; box-shadow: 0 6px 0 var(--line); border-top: 10px solid var(--c); }
+.subj .ic { font-size: 40px; font-weight: 900; color: var(--c); line-height: 1.1; min-height: 46px; }
+.subj .nm { font-size: 28px; font-weight: 800; margin: 4px 0; }
+.subj .lv { font-size: 20px; color: var(--soft); }
+.stars { font-size: 20px; letter-spacing: 2px; }
+.ver { text-align: center; color: #b9ad94; font-size: 14px; margin-top: 26px; }
+.update-bar { background: #fff; border-radius: 18px; padding: 10px; margin-bottom: 14px; text-align: center; }
+
+/* ---------- 문제 화면 ---------- */
+.qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.tagpill { background: var(--c); color: #fff; font-weight: 800; font-size: 20px; padding: 8px 16px; border-radius: 999px; }
+.progress { flex: 1; height: 16px; background: #fff; border-radius: 999px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--c); border-radius: 999px; transition: width .3s; }
+.qcard { background: var(--card); border-radius: 28px; padding: 22px 20px; box-shadow: 0 6px 0 var(--line); text-align: center; margin-bottom: 16px; }
+.qtext { font-size: 30px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+.qtext.long { font-size: 25px; }
+.qtext.eq { font-size: 56px; letter-spacing: 2px; }
+.qpic { font-size: 64px; line-height: 1.25; margin-top: 10px; word-break: break-all; }
+.qpic.many { font-size: 44px; }
+.clock { width: 200px; height: 200px; margin-top: 8px; }
+.geo { display: block; width: min(320px, 86%); max-height: 260px; height: auto; margin: 10px auto 0; }
+.geo.sm { width: 150px; }
+.opt.picopt { padding: 8px; }
+.opt.picopt .geo { width: 100%; max-width: 130px; margin: 0 auto; }
+.opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.opts.one { grid-template-columns: 1fr; }
+.opts.three { grid-template-columns: repeat(3, 1fr); }
+.opt {
+  position: relative; background: var(--card); font-size: 34px; font-weight: 800; padding: 16px 12px;
+  min-height: 88px; box-shadow: 0 6px 0 var(--line); word-break: keep-all; line-height: 1.3;
+}
+.opts.one .opt { font-size: 26px; min-height: 76px; }
+.opt.emoji { font-size: 40px; word-break: break-all; }
+.opt.right { background: var(--good-bg); box-shadow: 0 6px 0 var(--good); }
+.opt.wrong { background: var(--bad-bg); box-shadow: 0 6px 0 var(--bad); }
+.opt.dim { opacity: .45; }
+/* 레벨 테스트: 맞았는지 대신 '골랐어요'만 */
+.opt.picked, .dunno.picked { background: #e6efff; box-shadow: 0 6px 0 var(--math); }
+.dunno { margin-top: 16px; font-size: 24px; }
+
+/* 과목 카드의 레벨 점, 레벨 고르기 */
+.lvdots { display: flex; justify-content: center; gap: 6px; margin: 4px 0 2px; }
+.ld { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 900; }
+.ld.done { background: var(--good); color: #fff; }
+.ld.open { background: var(--c); color: #fff; }
+.ld.lock { background: var(--bg); font-size: 14px; }
+.lvlist2 { display: grid; gap: 14px; margin-bottom: 18px; }
+.lvbtn { background: #fff; text-align: left; padding: 18px 22px; box-shadow: 0 6px 0 var(--line); border-left: 12px solid var(--c); display: flex; flex-direction: column; gap: 4px; }
+.lvbtn .lvnum { font-size: 32px; font-weight: 900; }
+.lvbtn .lvsub { font-size: 19px; color: var(--soft); word-break: keep-all; }
+.lvbtn.cleared { background: var(--good-bg); }
+.lvbtn.locked { opacity: .55; }
+/* 표시는 내용 위가 아니라 모서리에, 크기는 부모 기준 */
+.opt .mark { position: absolute; top: 6%; right: 3%; font-size: 24px; line-height: 1; }
+
+.fb { margin-top: 18px; border-radius: 26px; padding: 18px 20px; text-align: left; animation: up .25s; }
+@keyframes up { from { transform: translateY(16px); opacity: 0; } }
+.fb.ok { background: var(--good-bg); }
+.fb.no { background: var(--bad-bg); }
+.fb .t { font-size: 30px; font-weight: 900; margin-bottom: 6px; }
+.fb .ex { font-size: 22px; line-height: 1.5; word-break: keep-all; }
+.fb .btn { margin-top: 14px; width: 100%; }
+
+/* ---------- 결과·레벨 ---------- */
+.center { text-align: center; }
+.result-card { background: #fff; border-radius: 30px; padding: 26px 20px; box-shadow: 0 6px 0 var(--line); text-align: center; margin-bottom: 18px; }
+.result-card .bigicon { font-size: 90px; line-height: 1.1; }
+.result-card h2 { font-size: 34px; margin: 10px 0 6px; }
+.result-card p { font-size: 22px; margin: 6px 0; color: var(--soft); word-break: keep-all; }
+.dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.dots span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: #fff; font-weight: 900; }
+.dots .o { background: var(--good); } .dots .x { background: var(--bad); }
+.lvlist { display: grid; gap: 10px; margin: 14px 0; text-align: left; }
+.lvlist div { background: var(--bg); border-radius: 18px; padding: 12px 16px; font-size: 22px; font-weight: 700; }
+.burst { animation: burst .7s; }
+@keyframes burst { 0% { transform: scale(.4) rotate(-15deg); } 60% { transform: scale(1.15) rotate(5deg); } }
+
+/* ---------- 부모 화면 ---------- */
+.parent h2 { font-size: 26px; margin: 22px 0 10px; }
+.pcard { background: #fff; border-radius: 22px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 4px 0 var(--line); font-size: 18px; line-height: 1.55; }
+.pcard .h { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
+.pcard .h .grow { flex: 1; }
+.pcard .goal { color: var(--soft); margin: 4px 0 8px; }
+.pcard .small { font-size: 16px; color: var(--soft); }
+.pcard .btn { font-size: 18px; padding: 8px 16px; min-height: 48px; }
+.pcard .row > .btn.spend { flex: 0 0 auto; min-width: 64px; }
+.bar { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 4px 0; }
+.bar i { display: block; height: 100%; background: var(--c, var(--accent)); }
+.parent input[type=text] { font: inherit; font-size: 22px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--line); width: 100%; max-width: 320px; min-height: 52px; }
+.parent table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.parent td { padding: 6px 4px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+.weak { display: inline-block; background: var(--bad-bg); border-radius: 999px; padding: 4px 12px; margin: 3px; font-size: 16px; }
+.strong { display: inline-block; background: var(--good-bg); border-radius: 999px; padding: 4px 12px; margin: 3px; font-size: 16px; }
+
+@media (max-width: 520px) {
+  .qtext { font-size: 24px; } .qtext.long { font-size: 21px; } .qtext.eq { font-size: 44px; }
+  .opt { font-size: 28px; } .opts.one .opt { font-size: 22px; }
+  .hero h1 { font-size: 32px; }
+  .subj .nm { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+  /* 배포할 때마다 올린다 — 화면 맨 아래에 보이고, 새 버전 감지에 쓴다 */
+  window.APP_VERSION = '2026-12-05e';
+  ['js/bank/kor.js', 'js/bank/eng.js', 'js/bank/sci.js', 'js/geo.js', 'js/questions.js', 'js/app.js'].forEach(function (src) {
+    document.write('<script src="' + src + '?v=' + window.APP_VERSION + '"><\/script>');
+  });
+</script>
+</body>
+</html>

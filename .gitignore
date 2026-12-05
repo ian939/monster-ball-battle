@@ -1,0 +1,6 @@
+game/tools/cache/
+game/assets/art-src/
+game/tools/shots/
+node_modules/
+*.log
+game/tools/*-log.txt

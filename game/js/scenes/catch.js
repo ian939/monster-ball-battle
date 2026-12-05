@@ -1,0 +1,165 @@
+// 인형뽑기 화면 — 3D 기계 (plan §5). 좌우·앞뒤로 옮기고 잡기
+import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-05i';
+import { showOpen } from './open.js?v=2026-12-05i';
+import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-05i';
+const MBB = window.MBB;
+const G = MBB.Gacha;
+
+export default function catchScene(root, { go, S, app }) {
+  const Store = MBB.Store;
+  const cv = h('canvas', { class: 'crane-cv' });
+  // 오락실 배경 (CSS 변수 url 은 css/ 기준으로 풀려서 404 → 요소에 직접)
+  const cvWrap = h('div', { class: 'crane-wrap', style: bgStyle('arcade') }, cv);
+  const msg = h('div', { class: 'bubble' });
+  const resBox = h('div', { class: 'res-slot' });
+  const timer = h('div', { class: 'timer' }, h('i'));
+  const startBox = h('div', { class: 'start-box' });
+  const map = h('canvas', { class: 'minimap', width: 200, height: 120 });
+  const btn = (d, t) => h('button', { class: `pad-btn pb-${d}`, 'aria-label': d }, t);
+  const pads = { L: btn('L', '◀'), R: btn('R', '▶'), U: btn('U', '▲'), D: btn('D', '▼') };
+  const grabBtn = h('button', { class: 'btn red grab' }, '잡기!');
+  const shardBox = h('div', { class: 'shards' });
+  const ctrl = h('div', { class: 'ctrl hide' },
+    h('div', { class: 'cross' }, pads.U, pads.L, pads.R, pads.D), grabBtn);
+
+  const panel = h('aside', { class: 'panel' },
+    h('div', { class: 'panel-top' }, h('button', { class: 'btn small ghost back', onclick: () => go('home') }, '◀ 집'), resBox),
+    msg, h('div', { class: 'mapbox' }, h('span', { class: 'label' }, '위에서 본 모습'), map), startBox, timer, ctrl, shardBox);
+  root.append(h('div', { class: `scene catch ${S.settings.hand === 'left' ? 'lefty' : ''}` }, cvWrap, panel));
+
+  let pay = null; // 이번 판에 낸 것 (빈 바닥이면 돌려줌)
+  let crane = null;
+  const say = (t) => (msg.textContent = t);
+  const refresh = () => {
+    resBox.replaceChildren(resources(S));
+    shardBox.replaceChildren(h('span', { class: 'label' }, '별조각'),
+      ...Array.from({ length: G.SHARDS_FOR_GOLD }, (_, i) => h('span', { class: `shard-dot ${i < S.shards ? 'on' : ''}` }, '★')));
+    const busy = crane && crane.state !== 'idle';
+    startBox.replaceChildren();
+    ctrl.classList.toggle('hide', !busy);
+    startBox.classList.toggle('hide', busy);
+    if (busy) return;
+    const goldNext = S.shards >= G.SHARDS_FOR_GOLD;
+    if (S.tickets.gold) startBox.append(h('button', { class: 'btn gold big', onclick: () => begin('goldTicket') }, '✨ 황금집게권 쓰기'));
+    if (S.tickets.free) startBox.append(h('button', { class: 'btn red big', onclick: () => begin('free') }, `🎟 무료권 쓰기${goldNext ? ' ✨' : ''}`));
+    const can = S.coins >= G.PRICE;
+    startBox.append(h('button', { class: `btn big ${can ? 'blue' : 'off'}`, onclick: () => (can ? begin('coin') : say('코인이 모자라요. 퀴즈를 풀면 코인을 받아요!')) },
+      h('i', { class: 'ic-coin' }), ` ${G.PRICE}개 넣고 시작${goldNext ? ' ✨' : ''}`));
+  };
+
+  function begin(kind) {
+    app.sfx('coin');
+    let gold = false;
+    if (kind === 'goldTicket') { S.tickets.gold--; gold = true; }
+    else if (kind === 'free') S.tickets.free--;
+    else S.coins -= G.PRICE;
+    let usedShards = false;
+    if (!gold && S.shards >= G.SHARDS_FOR_GOLD) { S.shards = 0; gold = true; usedShards = true; }
+    pay = { kind, usedShards };
+    Store.save();
+    crane.start(gold);
+    if (gold) app.voice('gold');
+    say(gold ? '✨ 황금 집게! 이번엔 꼭 잡혀요!' : '◀ ▶ 는 옆으로, ▲ ▼ 는 앞뒤로! 빨간 점이 볼 위에 오면 잡기!');
+    refresh();
+  }
+  function refund() {
+    if (!pay) return;
+    if (pay.kind === 'goldTicket') S.tickets.gold++;
+    else if (pay.kind === 'free') S.tickets.free++;
+    else S.coins += G.PRICE;
+    if (pay.usedShards) S.shards = G.SHARDS_FOR_GOLD;
+  }
+  function milestone(ms) {
+    const t = ms.reward.gold ? `✨ 황금집게권 ${ms.reward.gold}장` : `🎟 무료권 ${ms.reward.free}장`;
+    app.toast(`📖 도감 ${ms.milestone}마리 달성! 선물: ${t}`, 3000);
+    refresh();
+  }
+
+  let lastSt = '';
+  crane = new Crane3D(cv, {
+    balls: S.machine,
+    diff: S.settings.craneDiff,
+    minimap: map,
+    onState(st) {
+      if (st.st === 'move') timer.firstChild.style.width = `${(st.t / MOVE_TIME) * 100}%`;
+      if (st.st !== lastSt) {
+        if (st.st === 'drop') { app.sfx('drop'); timer.firstChild.style.width = '0%'; ctrl.classList.add('hide'); say('내려간다…!'); }
+        if (st.st === 'close') app.sfx('grab');
+        if (st.st === 'carry' && crane.carry) say('잡았다! 조심조심…');
+        lastSt = st.st;
+      }
+    },
+    onResult(kind) {
+      pay = null;
+      const r = G.open(kind, S.dex, Store.rng('open'));
+      const ms = Store.addMon(r.id, kind);
+      if (r.candy) S.candy += r.candy;
+      Store.save();
+      say(`${G.BALLS[kind].n}을 뽑았어요!`);
+      showOpen(r, app, { again: () => { refresh(); if (ms) milestone(ms); }, dex: () => go('dex') });
+      refresh();
+    },
+    onMiss(info) {
+      if (info.empty) {
+        refund();
+        say('아무것도 안 잡혔어요. 다시 해 봐요! (돌려줬어요)');
+      } else {
+        S.shards = Math.min(G.SHARDS_FOR_GOLD, S.shards + 1);
+        app.sfx('miss');
+        const full = S.shards >= G.SHARDS_FOR_GOLD;
+        say((info.slip ? '앗, 옮기다 떨어졌어요!' : '아깝다! 거의 잡았는데!') +
+          (full ? ' ⭐ 별조각 5개! 다음 판은 황금 집게예요!' : ' 별조각을 하나 받았어요.'));
+      }
+      pay = null;
+      Store.save();
+      refresh();
+    },
+    onSettled(snap) {
+      S.machine = snap;
+      if (crane.refillIfLow()) { S.machine = crane.snapshot(); say('새 볼이 들어왔어요!'); }
+      Store.save();
+    },
+  });
+  if (!S.machine || !S.machine.length || S.machine[0].z === undefined) { S.machine = crane.snapshot(); Store.save(); }
+
+  // 조작: 누르고 있는 방향들을 모아 x·z 로
+  const held = new Set();
+  const apply = () => crane.setDir((held.has('R') ? 1 : 0) - (held.has('L') ? 1 : 0), (held.has('D') ? 1 : 0) - (held.has('U') ? 1 : 0));
+  const stops = Object.entries(pads).map(([d, el]) => hold(el, () => { held.add(d); apply(); }, () => { held.delete(d); apply(); }));
+  grabBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); crane.grab(); });
+  const KEYS = { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'U', ArrowDown: 'D' };
+  const key = (e) => {
+    const d = KEYS[e.key];
+    if (d) { e.preventDefault(); if (e.type === 'keydown') held.add(d); else held.delete(d); apply(); return; }
+    if (e.type === 'keydown' && !e.repeat && (e.key === ' ' || e.key === 'Enter')) crane.grab();
+  };
+  window.addEventListener('keydown', key);
+  window.addEventListener('keyup', key);
+
+  // 내부 해상도를 화면에 맞춰 정한다 → 늘 2배·3배 정수배 (픽셀이 고르게)
+  const fit = () => {
+    const r = cvWrap.getBoundingClientRect();
+    const s = r.width >= 1500 ? 3 : 2;
+    const w = Math.max(160, Math.floor(r.width / s)), hh = Math.max(120, Math.floor(r.height / s));
+    crane.resize(w, hh);
+    cv.style.width = `${w * s}px`;
+    cv.style.height = `${hh * s}px`;
+  };
+  const ro = new ResizeObserver(fit);
+  ro.observe(cvWrap);
+
+  say(`코인 ${G.PRICE}개로 한 판! 마스터볼은 맨 아래 숨어 있어요.`);
+  refresh();
+  window.__crane = crane; // 시험용
+
+  return () => {
+    if (crane.state === 'move') refund();
+    S.machine = crane.snapshot();
+    Store.save();
+    crane.destroy();
+    ro.disconnect();
+    stops.forEach((f) => f());
+    window.removeEventListener('keydown', key);
+    window.removeEventListener('keyup', key);
+  };
+}

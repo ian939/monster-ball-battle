@@ -1,0 +1,231 @@
+// 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
+// 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-05i';
+const MBB = window.MBB;
+
+const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
+const CHEER = ['괜찮아요!', '아깝다!', '다음엔 맞힐 수 있어요!'];
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+
+export default function quiz(root, { go, S, app }) {
+  const Qz = MBB.Quiz, Store = MBB.Store;
+  const Q = Qz.state(S);
+  const rng = Store.rng('quiz');
+  const perDay = () => (S.settings.quizRounds == null ? Qz.ROUNDS_PER_DAY : S.settings.quizRounds);
+  const today = Store.today();
+  try { if (Qz.importOld(S, localStorage.getItem('quiz-adventure-v2'))) app.toast('퀴즈 모험에서 푼 실력을 가져왔어요!', 2500); } catch (e) { /* 없음 */ }
+  Store.save();
+
+  const body = h('main', { class: 'qz-body' });
+  const resBox = h('div', {});
+  const top = h('header', { class: 'top' }, h('button', { class: 'btn small ghost', onclick: () => (session ? quit() : go('home')) }, '◀ 집'),
+    h('h1', {}, '✏️ 퀴즈'), h('div', { class: 'grow' }), resBox);
+  root.append(h('div', { class: 'scene quiz', style: bgStyle('lab', 0.78) }, top, body));
+  // 코인은 고르기·결과 화면에서만 보인다
+  const showRes = (on) => resBox.replaceChildren(...(on ? [resources(S)] : []));
+  let session = null;
+
+  const dots = (k) => h('span', { class: 'lvdots' }, [1, 2, 3].map((lv) => {
+    const sb = Q.subj[k];
+    return h('i', { class: sb.cleared[lv] ? 'done' : lv <= sb.open ? 'open' : '' }, ['', '①', '②', '③'][lv]);
+  }));
+  const left = () => Qz.roundsLeft(Q, perDay(), today);
+
+  // ---------- 1. 과목 고르기 ----------
+  function menu() {
+    session = null;
+    showRes(true);
+    const anyBase = Qz.KEYS.some((k) => Q.subj[k].base);
+    const l = left();
+    body.replaceChildren(
+      h('div', { class: 'qz-subjs' }, Qz.KEYS.map((k) => {
+        const s = Qz.SUBJ[k], sb = Q.subj[k];
+        return h('button', { class: 'qz-subj', style: { '--sc': s.c }, onclick: () => (sb.base ? levels(k) : testIntro([k])) },
+          h('span', { class: 'qz-stampn' }, `⭐ ${Q.stamps[k] || 0}`),
+          h('div', { class: 'qz-ic' }, s.ic), h('div', { class: 'qz-n' }, s.n),
+          sb.base ? dots(k) : h('div', { class: 'qz-s' }, '🔍 실력 알아보기'));
+      })),
+      h('div', { class: 'row qz-row' },
+        anyBase ? h('button', { class: 'btn big blue', onclick: () => start('mix', null) }, '🌈 골고루 퀴즈') : null,
+        h('button', { class: 'btn big gold', onclick: stampBoard }, '⭐ 스탬프판'),
+        !Qz.KEYS.every((k) => Q.subj[k].base) ? h('button', { class: 'btn big ghost', onclick: () => testIntro(Qz.KEYS.filter((k) => !Q.subj[k].base)) }, '🔍 남은 과목 알아보기') : null),
+      h('div', { class: 'qz-note' },
+        h('div', {}, '10문제를 끝까지 풀면 코인을 받아요: 10개 🪙4 · 8~9개 🪙3 · 6~7개 🪙2 · 그 밖 🪙1 · 레벨 처음 통과 🪙+3'),
+        h('div', { class: 'qz-left' }, l === Infinity ? '오늘은 판 제한이 없어요' : l > 0 ? `오늘 코인 받는 판이 ${l}번 남았어요` : '오늘 코인 판은 다 했어요! 지금부터는 연습판 (⭐ 스탬프는 계속 모여요)')));
+  }
+
+  // ---------- 스탬프판 ----------
+  function stampBoard() {
+    showRes(false);
+    body.replaceChildren(h('div', { class: 'qz-board' },
+      h('h2', {}, '⭐ 스탬프판'),
+      h('p', { class: 'muted' }, `맞히면 ⭐ 하나, 틀렸던 문제를 다시 맞히면 ⭐ 하나 더! ${Qz.BOARD}칸을 채우면 한 장 완성이에요.`),
+      ...Qz.KEYS.map((k) => {
+        const s = Qz.SUBJ[k], b = Qz.board(Q, k);
+        return h('div', { class: 'qz-brow', style: { '--sc': s.c } },
+          h('div', { class: 'qz-bname' }, h('b', {}, `${s.ic} ${s.n}`), h('span', {}, `완성 ${b.boards}장`), b.boards ? h('span', { class: 'qz-medals' }, '🏅'.repeat(Math.min(b.boards, 6))) : null),
+          h('div', { class: 'qz-slots' }, Array.from({ length: Qz.BOARD }, (_, i) => h('i', { class: i < b.cur ? 'on' : '' }, i < b.cur ? '⭐' : ''))));
+      }),
+      h('button', { class: 'btn big ghost', onclick: menu }, '돌아가기')));
+    window.__quiz = { board: true };
+  }
+
+  // ---------- 2. 레벨 고르기 ----------
+  function levels(k) {
+    const s = Qz.SUBJ[k], sb = Q.subj[k];
+    body.replaceChildren(h('div', { class: 'qz-levels', style: { '--sc': s.c } },
+      h('h2', {}, `${s.ic} ${s.n}`),
+      h('div', { class: 'qz-lvrow' }, [1, 2, 3].map((lv) => {
+        const open = lv <= sb.open;
+        return h('button', { class: `qz-lv ${open ? '' : 'locked'} ${sb.cleared[lv] ? 'done' : ''}`, onclick: () => open && start(k, lv) },
+          h('b', {}, `레벨 ${lv}`), h('span', {}, sb.cleared[lv] ? '⭐ 통과!' : open ? `최고 ${sb.best[lv] || 0}/10` : '🔒'));
+      })),
+      sb.cleared[3] ? h('button', { class: 'btn big gold', onclick: () => testIntro([k], Math.min(5, sb.base + 2)) }, '🔍 실력 다시 알아보기 (더 어려운 문제!)') : null,
+      h('button', { class: 'btn big ghost', onclick: menu }, '과목 고르기')));
+  }
+
+  // ---------- 3. 실력 알아보기 ----------
+  function testIntro(keys, startStage) {
+    showRes(false);
+    body.replaceChildren(h('div', { class: 'qz-card center' },
+      h('div', { class: 'qz-big' }, '🔍'), h('h2', {}, `${keys.map((k) => Qz.SUBJ[k].n).join(', ')} 실력 알아보기`),
+      h('p', {}, '정답은 알려 주지 않아요. 아는 만큼만 풀면 돼요.'),
+      h('p', {}, '모르는 문제는 🤔 모르겠어요 를 눌러요. 그래야 딱 맞는 문제가 나와요!'),
+      h('div', { class: 'row' }, h('button', { class: 'btn big red', onclick: () => { session = { mode: 'test', keys: keys.slice(), k: keys[0], st: Qz.newStair(startStage), startStage }; ask(); } }, '시작!'),
+        h('button', { class: 'btn big ghost', onclick: menu }, '나중에'))));
+  }
+
+  // ---------- 4. 퀴즈 한 판 ----------
+  function start(which, lv) {
+    session = { mode: 'play', which, lv, idx: 0, results: [], stamps: 0, pool: which === 'mix' ? Qz.KEYS.filter((k) => Q.subj[k].base) : [which] };
+    ask();
+  }
+
+  function ask() {
+    showRes(false);
+    let q, label, progress;
+    if (session.mode === 'test') {
+      q = Qz.question({ ...Q, wrong: [] }, session.k, session.st.stage, rng, session.q && session.q.id);
+      Q.seen[q.id] = (Q.seen[q.id] || 0) + 1;
+      label = `${Qz.SUBJ[session.k].n} 실력 확인`;
+      progress = Math.min(0.95, session.st.asked / 10);
+    } else {
+      if (session.idx >= Qz.ROUND) return end();
+      const k = session.which === 'mix' ? session.pool[session.idx % session.pool.length] : session.which;
+      const lv = session.lv || Q.subj[k].open;
+      q = Qz.question(Q, k, Qz.stageOf(Q, k, lv), rng, session.q && session.q.id);
+      label = `${Qz.SUBJ[k].n} 레벨 ${lv}${q.review ? ' · 다시 도전' : ''}`;
+      progress = session.idx / Qz.ROUND;
+    }
+    session.q = q;
+    session.answered = false;
+    const s = Qz.SUBJ[q.subj];
+    const picEl = q.svg ? h('div', { class: 'qz-svg', html: q.svg }) : q.pic ? h('div', { class: `qz-pic ${[...q.pic].length > 6 ? 'many' : ''}` }, q.pic) : null;
+    const long = q.choices.some((c) => [...c].length > 7);
+    const opts = h('div', { class: `qz-opts ${long ? 'one' : ''} n${q.choices.length}` }, q.choices.map((c, i) =>
+      h('button', { class: `qz-opt ${q.choiceSvg ? 'pic' : ''}`, onclick: () => choose(i) }, q.choiceSvg ? h('span', { html: q.choiceSvg[i] }) : c)));
+    const fb = h('div', { class: 'qz-fb' });
+    const got = session.mode === 'play' ? h('span', { class: 'qz-got' }, `⭐ ${session.stamps}`) : null;
+    body.replaceChildren(h('div', { class: 'qz-q', style: { '--sc': s.c } },
+      h('div', { class: 'qz-head' }, h('span', { class: 'qz-tag' }, label), h('div', { class: 'qz-prog' }, h('i', { style: { width: `${progress * 100}%` } })), got),
+      h('div', { class: 'qz-card' }, h('div', { class: `qz-text ${q.prompt.length > 30 ? 'long' : ''}` }, q.prompt), picEl),
+      opts,
+      session.mode === 'test' ? h('button', { class: 'btn big ghost qz-dunno', onclick: () => choose(-1) }, '🤔 모르겠어요') : null,
+      fb));
+    session.opts = opts; session.fb = fb;
+    window.__quiz = { q, choose, mode: session.mode };
+  }
+
+  async function choose(i) {
+    if (session.answered) return;
+    session.answered = true;
+    const q = session.q;
+    const btns = [...session.opts.children];
+    btns.forEach((b) => (b.disabled = true));
+    if (session.mode === 'test') {
+      if (i >= 0) btns[i].classList.add('picked');
+      app.sfx('tap');
+      await wait(350);
+      const r = Qz.stairAnswer(session.st, i === q.answer);
+      if (!r.done) return ask();
+      Qz.place(Q, session.k, r.place, today);
+      Store.save();
+      session.keys.shift();
+      return placed();
+    }
+    const r = Qz.answer(Q, q, i);
+    session.stamps += r.stamps;
+    session.results.push(r.ok);
+    Store.save();
+    btns.forEach((b, j) => {
+      if (j === q.answer) { b.classList.add('right'); b.append(h('b', { class: 'qz-mark' }, '⭕')); }
+      else if (j === i) { b.classList.add('wrong'); b.append(h('b', { class: 'qz-mark' }, '❌')); }
+      else b.classList.add('dim');
+    });
+    app.sfx(r.ok ? 'right' : 'wrong');
+    if (r.ok) app.sfx('star');
+    const gotEl = session.opts.parentNode.querySelector('.qz-got');
+    if (gotEl) gotEl.textContent = `⭐ ${session.stamps}`;
+    const ans = q.choiceSvg ? '⭕ 표시한 그림' : `"${q.choices[q.answer]}"`;
+    session.fb.replaceChildren(h('div', { class: `qz-fbbox ${r.ok ? 'ok' : 'no'}` },
+      h('div', { class: 'qz-fbt' }, r.ok ? (r.review ? '다시 도전 성공! ⭐⭐' : `${pickOne(PRAISE)} ⭐`) : `${pickOne(CHEER)} 정답은 ${ans}`),
+      h('div', { class: 'qz-ex' }, q.explain),
+      h('button', { class: 'btn big', onclick: () => { session.idx++; ask(); } }, session.idx + 1 >= Qz.ROUND ? '결과 보기 ▶' : '다음 ▶')));
+    window.__quiz.next = () => { session.idx++; ask(); };
+  }
+
+  function placed() {
+    const more = session.keys.length > 0;
+    body.replaceChildren(h('div', { class: 'qz-card center' },
+      h('div', { class: 'qz-big' }, '🎒'), h('h2', {}, `${Qz.SUBJ[session.k].n} 끝! 끝까지 잘 풀었어요.`),
+      h('p', {}, '이제 딱 맞는 레벨 1부터 시작해요. 10문제를 끝까지 풀면 🪙 코인을 받아요!'),
+      h('div', { class: 'row' },
+        more ? h('button', { class: 'btn big red', onclick: () => { session.k = session.keys[0]; session.st = Qz.newStair(session.startStage); session.q = null; ask(); } }, `다음: ${Qz.SUBJ[session.keys[0]].n} ▶`) : null,
+        h('button', { class: `btn big ${more ? 'ghost' : 'blue'}`, onclick: menu }, more ? '쉬었다 할래요' : '퀴즈 하러 가기 ▶'))));
+    window.__quiz = { placed: true };
+  }
+
+  function end() {
+    const r = session.results, c = r.filter(Boolean).length;
+    const single = session.which !== 'mix' ? session.which : null;
+    const lv = session.lv;
+    const res = Qz.roundEnd(Q, single, lv, c, r.length, perDay(), today);
+    S.coins += res.coins;
+    Store.save();
+    showRes(true);
+    const ratio = r.length ? c / r.length : 0;
+    app.sfx(res.coins ? 'coin' : 'star');
+    setTimeout(() => app.sfx(ratio >= 0.7 ? 'fanfare' : 'star'), 250);
+    const icon = ratio >= 0.9 ? '🏆' : ratio >= 0.7 ? '🌟' : ratio >= 0.4 ? '😊' : '💪';
+    const msg = ratio >= 0.9 ? '거의 다 맞혔어요! 대단해요!' : ratio >= 0.7 ? '아주 잘했어요!' : ratio >= 0.4 ? '잘하고 있어요. 틀린 문제는 다음에 또 나와요!' : '어려웠지요? 조금씩 하면 쑥쑥 늘어요!';
+    const plays = Math.floor(S.coins / MBB.Gacha.PRICE);
+    const l = left();
+    body.replaceChildren(h('div', { class: 'qz-card center' },
+      h('div', { class: 'qz-big' }, icon), h('h2', {}, `${r.length}문제 중 ${c}개 맞혔어요!`),
+      h('div', { class: 'qz-dots' }, r.map((x) => h('span', { class: x ? 'o' : 'x' }, x ? '○' : '×'))),
+      h('p', {}, msg, ` 스탬프 ⭐ ${session.stamps}개를 모았어요.`),
+      res.cleared ? h('div', { class: 'qz-clear' }, res.all3 ? `🏆 레벨 3까지 모두 통과! 🪙+${Qz.CLEAR_COINS}` : `🎉 레벨 ${lv} 통과! 레벨 ${res.opened}이 열렸어요! 🪙+${Qz.CLEAR_COINS}`) : null,
+      single && lv && !res.cleared && !Q.subj[single].cleared[lv] ? h('p', {}, `${Qz.CLEAR}개 맞히면 레벨 ${lv} 통과예요. 조금만 더!`) : null,
+      h('p', { class: 'qz-earn' }, res.practice ? '오늘은 연습판이었어요 (코인 판은 내일 다시!)' : `이번 판 코인 🪙 ${res.coins}개`, ` · 지금 뽑기 ${plays}번 할 수 있어요`),
+      h('p', { class: 'muted' }, l === Infinity ? '' : l > 0 ? `오늘 코인 받는 판 ${l}번 남았어요` : '오늘 코인 판은 다 했어요'),
+      h('div', { class: 'row' },
+        res.opened ? h('button', { class: 'btn big blue', onclick: () => start(single, res.opened) }, `레벨 ${res.opened} 도전! ▶`) : null,
+        h('button', { class: 'btn big ghost', onclick: () => start(session.which, lv) }, '한 판 더!'),
+        h('button', { class: `btn big ${plays ? 'red' : 'off'}`, onclick: () => go('catch') }, '🎰 뽑으러 가기'))));
+    window.__quiz = { end: { c, coins: res.coins, practice: res.practice, stamps: session.stamps, res } };
+    session.done = true;
+  }
+
+  function quit() {
+    // 중간에 그만두면 코인 없음 (10문제를 끝까지 풀어야 코인)
+    if (session && !session.done && session.mode === 'play' && session.results.length) {
+      body.replaceChildren(h('div', { class: 'qz-card center' }, h('h2', {}, '그만할까요?'), h('p', {}, '10문제를 끝까지 풀어야 코인을 받아요. ⭐ 스탬프는 그대로 남아요.'),
+        h('div', { class: 'row' }, h('button', { class: 'btn big blue', onclick: () => ask() }, '계속 풀래요'), h('button', { class: 'btn big ghost', onclick: menu }, '그만할래요'))));
+      return;
+    }
+    menu();
+  }
+
+  menu();
+  return () => { window.__quiz = null; };
+}

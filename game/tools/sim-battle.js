@@ -1,0 +1,95 @@
+// 밸런스: 아이 한 명이 처음부터 챔피언까지 가는 과정을 흉내 낸다.
+//   node tools/sim-battle.js [화살표정확도=0.7] [판마다뽑기=0.6]
+// 목표 (plan §14): 관장 첫 도전 승률 50~80%, 챔피언까지 배틀 60~110판 안팎.
+'use strict';
+const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js',
+  'js/arrows.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
+const { Battle: Bt, Growth: Gr, Progress: P, Gacha: G } = MBB;
+const ACC = Number(process.argv[2] || 0.7);
+const PULL = Number(process.argv[3] || 0.6);
+const RUNS = 200;
+
+function bestMove(me, foe) {
+  const ms = Gr.movesAt(me.id, me.lv);
+  const v = (m) => MBB.MOVES[m].p * Bt.eff(m, foe.id) * (MBB.MONS[me.id].t.includes(MBB.MOVES[m].t) ? 1.5 : 1) * (MBB.MOVES[m].c === 'p' ? me.st.atk : me.st.spa);
+  return ms.slice().sort((a, b) => v(b) - v(a))[0];
+}
+function fight(S, opp, rng, seed) {
+  const party = S.team.slice(0, opp.party).map((id) => ({ id, lv: S.mons[id].lv }));
+  const B = Bt.create({ player: party, enemy: opp.team, acc: opp.acc, ai: opp.ai, seed });
+  let g = 0;
+  while (!B.over && g++ < 400) {
+    if (B.needSwap) {
+      // 상대에게 가장 잘 듣는 포켓몬으로
+      const al = Bt.alive(B.p);
+      Bt.swapAfterFaint(B, al[0]);
+      continue;
+    }
+    const me = B.p[B.pi], foe = B.e[B.ei];
+    const mv = bestMove(me, foe);
+    Bt.turn(B, { move: mv, mult: MBB.Arrows.simulate(MBB.Arrows.lengthFor(MBB.MOVES[mv].p), ACC, rng) });
+  }
+  // 참가 포켓몬 id 는 배틀 시작 때 것으로 (진화하면 S.team 이 바뀐다)
+  const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx].id, exp: s.exp }));
+  for (const s of shares) Gr.addExp(s.id, S.mons[s.id], s.exp);
+  for (const s of shares) {
+    const ev = S.mons[s.id] ? Gr.evoOptions(s.id, S.mons[s.id]) : [];
+    if (ev.length) Gr.evolve(S, s.id, ev[0].to);
+  }
+  return B.over;
+}
+function pull(S, rng) {
+  const r = rng();
+  const kind = r < 0.6 ? 'monster' : r < 0.9 ? 'super' : r < 0.99 ? 'hyper' : 'master';
+  const o = G.open(kind, S.dex, rng);
+  S.dex[o.id] = 1;
+  if (!S.mons[o.id]) S.mons[o.id] = { lv: Math.max(5, P.teamAvg(S) - 2), exp: 0 };
+  else S.candy += o.candy;
+}
+const power = (S, id) => S.mons[id].lv * 10 + MBB.MONS[id].s.reduce((a, b) => a + b, 0) / 10;
+function pickTeam(S) {
+  S.team = Object.keys(S.mons).map(Number).sort((a, b) => power(S, b) - power(S, a)).slice(0, 6);
+  // 사탕은 팀 앞쪽에 고루
+  while (S.candy >= 5) { const id = S.team[S.candy % Math.min(3, S.team.length)]; Gr.feedCandy(S, id, 5); }
+}
+
+const firstTry = {}, lvAt = {}, battlesTo = {};
+let totals = [];
+for (let run = 0; run < RUNS; run++) {
+  const rng = MBB.rng('sim' + run);
+  const S = { mons: { 25: { lv: 5, exp: 0 } }, team: [25], dex: { 25: 1 }, candy: 0, tickets: { free: 0, gold: 0 } };
+  for (let i = 0; i < 3; i++) pull(S, rng);
+  let battles = 0, retry = false;
+  const tried = new Set();
+  while (P.phase(S) !== 'champion' && battles < 600) {
+    if (rng() < PULL) pull(S, rng);
+    pickTeam(S);
+    let opp;
+    if (retry) { opp = P.practiceOpponent(S, rng); retry = false; }
+    else if (P.phase(S) === 'gym') opp = P.gymOpponent(S.prog.badges, S.prog.gymStep);
+    else opp = P.leagueOpponent(S, rng);
+    battles++;
+    const key = opp.kind === 'leader' ? `관장${opp.gym + 1}` : opp.kind === 'promo' ? `승급 ${opp.n}` : opp.kind === 'master' ? `${opp.round} ${opp.n}` : null;
+    if (key && !tried.has(key)) {
+      tried.add(key);
+      (lvAt[key] = lvAt[key] || []).push(P.teamAvg(S));
+      (battlesTo[key] = battlesTo[key] || []).push(battles);
+    }
+    const res = fight(S, opp, rng, `r${run}b${battles}`);
+    if (key && (firstTry[key] = firstTry[key] || { n: 0, w: 0 }) && tried.has(key) && !firstTry[key][`done${run}`]) {
+      firstTry[key][`done${run}`] = 1; firstTry[key].n++; if (res === 'win') firstTry[key].w++;
+    }
+    if (opp.kind === 'practice') continue;
+    if (res === 'win') P.onWin(S, opp, rng); else { P.onLose(S, opp, rng); retry = true; }
+  }
+  totals.push(battles);
+}
+const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(0);
+console.log(`화살표 정확도 ${ACC}, 판마다 뽑기 ${PULL}, ${RUNS}번`);
+console.log('상대'.padEnd(12), '첫 도전 승률', ' 팀 평균Lv', ' 몇 번째 배틀');
+for (const k of Object.keys(firstTry)) {
+  const f = firstTry[k];
+  console.log(k.padEnd(12), `${((f.w / f.n) * 100).toFixed(0)}%`.padStart(8), avg(lvAt[k]).padStart(10), avg(battlesTo[k]).padStart(12));
+}
+totals.sort((a, b) => a - b);
+console.log(`챔피언까지 배틀 수: 평균 ${avg(totals)}, 중앙 ${totals[RUNS >> 1]}, 90% ${totals[Math.floor(RUNS * 0.9)]}, 못 끝냄 ${totals.filter((t) => t >= 600).length}`);

@@ -1,0 +1,105 @@
+// 화면 공용 도우미
+const MBB = window.MBB;
+
+export function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'style' && typeof v === 'object') {
+      // --변수 는 Object.assign 으로 안 들어간다 → setProperty
+      for (const [sk, sv] of Object.entries(v)) if (sk.startsWith('--')) el.style.setProperty(sk, sv); else el.style[sk] = sv;
+    }
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'html') el.innerHTML = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+  return el;
+}
+
+// 그림 경로. still = 정지 그림(도감), front/back = 움직이는 도트 (리그 상대 전용은 정지 그림뿐)
+export function spriteSrc(id, kind = 'front') {
+  const m = MBB.MONS[id];
+  if (m && m.x) return `assets/sprites/${id}${kind === 'back' ? '-b' : ''}.png`;
+  if (kind === 'still') return `assets/sprites/${id}.png`;
+  return `assets/sprites/${id}${kind === 'back' ? '-b' : ''}.gif`;
+}
+// 도트 배경 (tools/pixelize.py 가 만든 assets/bg/<name>.png). 없으면 빈 스타일 → 원래 배경 그대로
+export const hasArt = (name) => (MBB.ART || []).includes(name);
+export function bgStyle(name, dim = 0) {
+  if (!hasArt(name)) return {};
+  const shade = `linear-gradient(rgba(14,12,32,${dim}), rgba(14,12,32,${dim}))`;
+  return { backgroundImage: `${dim ? shade + ', ' : ''}url(assets/bg/${name}.png)`, backgroundSize: 'cover', backgroundPosition: 'center', imageRendering: 'pixelated' };
+}
+export const sprite = (id, kind, cls = 'spr') => h('img', { class: cls, src: spriteSrc(id, kind), alt: '', draggable: 'false' });
+
+export const GRADE_COL = ['', '#9aa0b8', '#4cc36a', '#4a90ff', '#b05cff', '#ffc233'];
+export const GRADE_NAME = ['', '흔해요', '드물어요', '귀해요', '영웅', '전설'];
+export function stars(g) {
+  return h('span', { class: 'stars', style: { color: GRADE_COL[g] } }, '★'.repeat(g));
+}
+export function typeChip(t) {
+  const T = MBB.TYPES[t];
+  return h('span', { class: 'chip', style: { background: T.c } }, T.n);
+}
+export function ballImg(kind, cls = 'ball-img') {
+  return h('img', { class: cls, src: MBB.BallArt.url(kind, 32), alt: '', draggable: 'false' });
+}
+
+// 누르고 있는 동안 (◀ ▶)
+export function hold(el, onDown, onUp) {
+  let on = false;
+  const up = () => { if (on) { on = false; el.classList.remove('down'); onUp(); } };
+  el.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    on = true;
+    el.classList.add('down');
+    try { el.setPointerCapture(e.pointerId); } catch (_) { /* 시험 환경 */ }
+    onDown();
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'].forEach((ev) => el.addEventListener(ev, up));
+  return up;
+}
+
+// 길게 누르기 (부모 화면 들어가기)
+export function longPress(el, ms, fn) {
+  let t = null;
+  const cancel = () => { clearTimeout(t); el.classList.remove('pressing'); };
+  el.addEventListener('pointerdown', () => { el.classList.add('pressing'); t = setTimeout(() => { cancel(); fn(); }, ms); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => el.addEventListener(ev, cancel));
+}
+
+// 가운데 창. buttons: [{label, cls, onClick(close)}]
+export function modal({ title, body, buttons = [], cls = '' }) {
+  const box = h('div', { class: `modal ${cls}` });
+  const wrap = h('div', { class: 'modal-wrap' }, box);
+  const close = () => wrap.remove();
+  if (title) box.append(h('h2', {}, title));
+  if (body) box.append(body.nodeType ? body : h('p', {}, body));
+  if (buttons.length) {
+    box.append(h('div', { class: 'row' }, buttons.map((b) =>
+      h('button', { class: `btn ${b.cls || ''}`, onclick: () => (b.onClick ? b.onClick(close) : close()) }, b.label))));
+  }
+  document.body.append(wrap);
+  return close;
+}
+
+export function toast(msg, ms = 1800) {
+  const t = h('div', { class: 'toast' }, msg);
+  document.body.append(t);
+  setTimeout(() => t.classList.add('out'), ms);
+  setTimeout(() => t.remove(), ms + 400);
+}
+
+export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// 위쪽 자원 띠 (코인·별조각·뽑기권)
+export function resources(S) {
+  const t = S.tickets;
+  return h('div', { class: 'res' },
+    h('span', { class: 'pill coin', title: '코인' }, h('i', { class: 'ic-coin' }), String(S.coins)),
+    h('span', { class: 'pill shard', title: '별조각' }, '⭐', `${S.shards}/${MBB.Gacha.SHARDS_FOR_GOLD}`),
+    t.free ? h('span', { class: 'pill' }, '🎟', String(t.free)) : null,
+    t.gold ? h('span', { class: 'pill gold' }, '✨', String(t.gold)) : null);
+}

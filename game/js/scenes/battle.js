@@ -1,0 +1,295 @@
+// 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-05i';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-05i';
+import { evolveFlow } from './evolve.js?v=2026-12-05i';
+import { VFX } from '../vfx.js?v=2026-12-05i';
+const MBB = window.MBB;
+
+export default function battle(root, { go, S, app, params }) {
+  const { Battle: Bt, Growth: Gr, Arrows: A, Store, Progress: P } = MBB;
+  const opp = params.opp;
+  const party = S.team.slice(0, opp.party).filter((id) => S.mons[id]);
+  const name = (id) => MBB.MONS[id].n;
+  let B = null;
+  let alive = true;
+
+  // ---------- 화면 뼈대 ----------
+  const tc = opp.bg === 'stadium' ? '#c8a040' : (MBB.TYPES[opp.bg] || MBB.TYPES.normal).c;
+  const foeImg = h('img', { class: 'bspr foe', alt: '' });
+  const meImg = h('img', { class: 'bspr me', alt: '' });
+  const trainerImg = h('img', { class: 'trainer-img', src: `assets/trainers/${opp.sprite}.png`, alt: '' });
+  const foeBox = h('div', { class: 'hpbox foe-box hide' });
+  const meBox = h('div', { class: 'hpbox me-box hide' });
+  const fx = h('div', { class: 'fx' });
+  // 배경: 결승 → final, 리그 → stadium, 체육관(제자 포함) → gym-<타입>, 나머지 → field
+  const art = opp.final ? 'final' : opp.bg === 'stadium' ? 'stadium' : MBB.GYMS.some((g) => g.type === opp.bg) ? `gym-${opp.bg}` : 'field';
+  const field = h('div', { class: `field ${opp.bg === 'stadium' ? 'stadium' : ''}`, style: { '--tc': tc, ...bgStyle(art) } },
+    h('div', { class: 'plat plat-foe' }), h('div', { class: 'plat plat-me' }), trainerImg, foeImg, meImg, foeBox, meBox, fx);
+  const msg = h('div', { class: 'bmsg' });
+  const ctl = h('div', { class: 'bctl' });
+  root.append(h('div', { class: 'scene battle' }, field, h('div', { class: 'dock' }, msg, ctl)));
+  const vfx = new VFX(field); // 도트 이펙트 (js/vfx.js)
+
+  const say = async (t, ms = 900) => { msg.textContent = t; await wait(ms * speed()); };
+  const balls = (side) => h('div', { class: 'pballs' }, side.map((m) => h('i', { class: m.hp > 0 ? 'on' : '' })));
+
+  function drawBox(side) {
+    const isMe = side === 'p';
+    const m = isMe ? B.p[B.pi] : B.e[B.ei];
+    const box = isMe ? meBox : foeBox;
+    const pct = (m.hp / m.max) * 100;
+    box.classList.remove('hide');
+    box.replaceChildren(...[
+      h('div', { class: 'hpn' }, h('b', {}, name(m.id)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null),
+      h('div', { class: 'hpbar' }, h('span', {}, 'HP'), h('div', { class: 'hpt' }, h('i', { style: { width: `${pct}%` }, class: pct > 50 ? 'g' : pct > 20 ? 'y' : 'r' }))),
+      isMe ? h('div', { class: 'hpnum' }, `${m.hp} / ${m.max}`) : null,
+      balls(isMe ? B.p : B.e)].filter(Boolean));
+  }
+  function setHp(side, hp, max) {
+    const box = side === 'p' ? meBox : foeBox;
+    const i = box.querySelector('.hpt i');
+    const pct = (hp / max) * 100;
+    i.style.width = `${pct}%`;
+    i.className = pct > 50 ? 'g' : pct > 20 ? 'y' : 'r';
+    const num = box.querySelector('.hpnum');
+    if (num) num.textContent = `${hp} / ${max}`;
+  }
+  function showMon(side) {
+    const isMe = side === 'p';
+    const m = isMe ? B.p[B.pi] : B.e[B.ei];
+    const img = isMe ? meImg : foeImg;
+    img.src = spriteSrc(m.id, isMe ? 'back' : 'front');
+    img.className = `bspr ${isMe ? 'me' : 'foe'} appear${m.big ? ' big' : ''}`;
+    drawBox(side);
+  }
+  function anim(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); return wait(ms * speed()); }
+  function pop(text, cls) {
+    const p = h('div', { class: `pop ${cls || ''}` }, text);
+    fx.append(p);
+    setTimeout(() => p.remove(), 1400);
+  }
+
+  // ---------- 1. 소개 ----------
+  function intro() {
+    trainerImg.classList.remove('hide');
+    msg.textContent = `${opp.n}: "${opp.hi}"`;
+    const ace = opp.team[opp.team.length - 1].id;
+    const good = Object.keys(MBB.TYPES).filter((t) => MBB.typeMult(t, MBB.MONS[ace].t) >= 2);
+    ctl.replaceChildren(h('div', { class: 'intro' },
+      h('div', { class: 'intro-l' },
+        h('div', { class: 'label' }, `내 팀 (앞에서 ${opp.party}마리)`),
+        h('div', { class: 'lineup' }, party.map((id) => h('div', { class: 'lu' }, h('img', { src: spriteSrc(id, 'still'), alt: '' }), h('span', {}, `Lv${S.mons[id].lv}`)))),
+        h('div', { class: 'hint' }, `상대는 ${opp.team.length}마리! 마지막 포켓몬 `, ...MBB.MONS[ace].t.map(typeChip),
+          good.length ? h('span', {}, ' 에는 ', ...good.slice(0, 4).map(typeChip), ' 기술이 잘 들어요') : null)),
+      h('div', { class: 'intro-r' },
+        h('button', { class: 'btn ghost', onclick: () => go('team', { back: { name: 'battle', params } }) }, '팀 바꾸기'),
+        opp.kind === 'practice' ? h('button', { class: 'btn ghost', onclick: () => go('adventure') }, '그만하기') : null,
+        h('button', { class: 'btn red big start', onclick: start }, '배틀 시작!'))));
+  }
+
+  // ---------- 2. 시작 ----------
+  async function start() {
+    app.sfx('coin');
+    B = Bt.create({ player: party.map((id) => ({ id, lv: S.mons[id].lv })), enemy: opp.team, acc: opp.acc, ai: opp.ai, seed: `${S.seed}:b${S.stats.battles}:${Date.now() % 1e6}` });
+    window.__battle = { B, opp, vfx, meImg, foeImg };
+    ctl.replaceChildren();
+    trainerImg.classList.add('leave');
+    await wait(500 * speed());
+    trainerImg.classList.add('hide');
+    showMon('e');
+    app.sfx('pop');
+    await say(`상대: 가라, ${name(B.e[0].id)}!`);
+    showMon('p');
+    app.sfx('pop');
+    await say(`가랏, ${name(B.p[0].id)}!`);
+    menu();
+  }
+
+  // ---------- 3. 기술 고르기 ----------
+  function menu() {
+    if (!alive) return;
+    const me = B.p[B.pi], foe = B.e[B.ei];
+    msg.textContent = `${name(me.id)}, 무엇을 할까?`;
+    const moves = Gr.movesAt(me.id, me.lv);
+    const btns = moves.map((mid) => {
+      const mv = MBB.MOVES[mid];
+      const e = Bt.eff(mid, foe.id);
+      const star = A.stars(S.mastery[mid] || 0);
+      const len = A.lengthFor(mv.p);
+      const b = h('button', { class: 'mvbtn', style: { '--mc': MBB.TYPES[mv.t].c }, onclick: () => doMove(mid, false) },
+        h('div', { class: 'mvn' }, mv.n, mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, ' ★') : null),
+        h('div', { class: 'mvm' }, typeChip(mv.t), h('span', { class: 'dots' }, '▸'.repeat(len)), star ? h('span', { class: 'mst' }, '✦'.repeat(star)) : null),
+        e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null);
+      const wrap = h('div', { class: 'mvwrap' }, b);
+      if (star >= 3) wrap.append(h('button', { class: 'blind', title: '안 보고 쓰기', onclick: () => doMove(mid, true) }, '🙈'));
+      return wrap;
+    });
+    const canSwap = Bt.alive(B.p).length > 1;
+    ctl.replaceChildren(h('div', { class: 'menu' }, h('div', { class: 'mvgrid' }, btns),
+      h('div', { class: 'side' },
+        h('button', { class: `btn ${canSwap ? 'ghost' : 'off'}`, onclick: () => canSwap && pickSwap(false) }, '🔁 교체'),
+        opp.kind === 'practice' ? h('button', { class: 'btn ghost', onclick: () => go('adventure') }, '그만하기') : null)));
+    window.__battle.menu = { moves, pick: (i, blind) => doMove(moves[i], !!blind) };
+  }
+
+  async function doMove(mid, blind) {
+    window.__battle.menu = null;
+    const mv = MBB.MOVES[mid];
+    const len = A.lengthFor(mv.p);
+    const star = A.stars(S.mastery[mid] || 0);
+    msg.textContent = blind ? `${mv.n}! 외운 대로 눌러요!` : `${mv.n}! 화살표를 잘 보고 외워요!`;
+    const sc = await runArrows(ctl, {
+      seq: A.seqFor(mid), showSec: A.showTime(len, opp.stage, star, S.settings.showMul || 1), inputSec: A.inputTime(len),
+      blind, sequential: opp.stage === 'master', sfx: app.sfx, label: mv.n,
+    });
+    if (!alive) return;
+    if (sc.perfect) {
+      const before = A.stars(S.mastery[mid] || 0);
+      S.mastery[mid] = (S.mastery[mid] || 0) + 1;
+      S.stats.perfect++;
+      const after = A.stars(S.mastery[mid]);
+      if (after > before) toast(`${mv.n} 숙련 ${'✦'.repeat(after)}!${after === 3 ? ' 이제 🙈 안 보고 쓰기를 할 수 있어요!' : ''}`, 2600);
+    }
+    ctl.replaceChildren();
+    await play(Bt.turn(B, { move: mid, mult: sc.mult }));
+    next();
+  }
+
+  async function play(events) {
+    for (const e of events) {
+      if (!alive) return;
+      if (e.t === 'hit') {
+        const isMe = e.side === 'p';
+        const att = isMe ? B.p[B.pi] : B.e[B.ei];
+        const mv = MBB.MOVES[e.move];
+        await say(`${isMe ? '' : '상대 '}${name(att.id)}의 ${mv.n}!`, 600);
+        anim(isMe ? meImg : foeImg, 'lunge', 300);
+        // 이펙트가 날아가 맞는 순간에 결과가 나온다 (누른 순간이 아니라)
+        const shot = vfx.attack(mv.t, isMe ? meImg : foeImg, isMe ? foeImg : meImg,
+          { strong: mv.p >= 90, perfect: isMe && e.mult >= 1.2, eff: e.eff });
+        await shot.contact;
+        app.sfx(e.eff >= 2 ? 'grab' : 'shake');
+        if (isMe && e.mult >= 1.2) { pop(e.mult >= 1.5 ? '🙈 완벽!' : '완벽!', 'perfect'); app.voice('perfect'); }
+        if (e.eff > 0) anim(isMe ? foeImg : meImg, 'hurt', 400);
+        setHp(isMe ? 'e' : 'p', e.hp, e.max);
+        await wait(300 * speed());
+        if (e.eff >= 2) { pop('효과가 굉장해요!', 'super'); if (!(isMe && e.mult >= 1.2)) app.voice('super'); await say('효과가 굉장해요!', 800); }
+        else if (e.eff === 0) await say('효과가 없어요…', 800);
+        else if (e.eff < 1) await say('별로 효과가 없어요…', 700);
+        else await wait(350 * speed());
+      } else if (e.t === 'faint') {
+        const isMe = e.side === 'p';
+        const m = isMe ? B.p[e.idx] : B.e[e.idx];
+        app.sfx('miss');
+        await anim(isMe ? meImg : foeImg, 'faint', 600);
+        drawBox(isMe ? 'p' : 'e');
+        await say(`${isMe ? '' : '상대 '}${name(m.id)}, 쓰러졌어요!`);
+      } else if (e.t === 'send') {
+        showMon('e');
+        app.sfx('pop');
+        await say(`상대: 가라, ${name(B.e[e.idx].id)}!`);
+      } else if (e.t === 'swap') {
+        showMon('p');
+        app.sfx('pop');
+        await say(`가랏, ${name(B.p[e.idx].id)}!`);
+      } else if (e.t === 'needSwap') {
+        const i = await pickSwap(true);
+        await play(Bt.swapAfterFaint(B, i));
+      }
+    }
+  }
+
+  function next() {
+    if (!alive) return;
+    if (B.over) result(B.over === 'win');
+    else menu();
+  }
+
+  // 교체 고르기. forced = 쓰러져서 꼭 골라야 함
+  function pickSwap(forced) {
+    return new Promise((res) => {
+      msg.textContent = forced ? '다음 포켓몬을 골라요!' : '누구로 바꿀까?';
+      const list = B.p.map((m, i) => h('button', {
+        class: `swapbtn ${m.hp <= 0 || i === B.pi ? 'off' : ''}`,
+        onclick: async () => {
+          if (m.hp <= 0 || i === B.pi) return;
+          if (forced) { res(i); return; }
+          ctl.replaceChildren();
+          await play(Bt.turn(B, { swap: i }));
+          next();
+          res(i);
+        },
+      }, h('img', { src: spriteSrc(m.id, 'still'), alt: '' }), h('div', {}, h('b', {}, name(m.id)), h('div', {}, `Lv${m.lv} · HP ${m.hp}/${m.max}`))));
+      ctl.replaceChildren(h('div', { class: 'swaps' }, list, forced ? null : h('button', { class: 'btn ghost', onclick: () => menu() }, '취소')));
+      window.__battle.swap = (i) => list[i].click();
+    });
+  }
+
+  // ---------- 5. 결과 ----------
+  async function result(win) {
+    window.__battle.menu = null;
+    const rng = Store.rng('prog');
+    S.stats.battles++;
+    if (win) S.stats.wins++;
+    const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx], exp: s.exp }));
+    const rows = shares.filter((s) => S.mons[s.id]).map((s) => ({ ...s, r: Gr.addExp(s.id, S.mons[s.id], s.exp) }));
+    const pr = opp.kind === 'practice' ? {} : win ? P.onWin(S, opp, rng) : P.onLose(S, opp, rng);
+    Store.save();
+    app.sfx(win ? 'fanfare' : 'miss');
+    app.voice(...(win ? ['win', ...(pr.badge != null ? ['badge'] : []), ...(pr.promoted === 'master' ? ['masters'] : pr.promoted ? ['promo'] : [])] : ['lose']));
+
+    const blocks = [];
+    if (pr.badge != null) {
+      const g = MBB.GYMS[pr.badge];
+      blocks.push(h('div', { class: 'got-badge' }, h('div', { class: 'badge big', style: { '--tc': MBB.TYPES[g.type].c } }, g.badge.ic), h('div', {}, `${g.badge.n}를 받았어요!`)));
+    }
+    if (pr.rankFrom != null && pr.rankTo !== pr.rankFrom) {
+      const num = h('b', { class: 'ranknum' }, `${pr.rankFrom}위`);
+      blocks.push(h('div', { class: 'rankchg' }, '세계 순위 ', num, pr.rankTo < pr.rankFrom ? ' ⬆' : ' ⬇'));
+      countRank(num, pr.rankFrom, pr.rankTo);
+    }
+    if (pr.promoted) blocks.push(h('div', { class: 'promo' }, pr.promoted === 'master' ? '🏆 마스터즈 에이트에 들어갔어요!' : `🎉 ${MBB.LEAGUE[pr.promoted].n}로 올라갔어요!`));
+    if (pr.leagueOpen) blocks.push(h('div', { class: 'promo' }, '🏟 배지 8개! 월드 챔피언십에 나갈 수 있어요!'));
+    if (pr.rewards && pr.rewards.length) blocks.push(h('div', { class: 'rewards' }, '선물: ', pr.rewards.join(', ')));
+
+    const wrap = h('div', { class: `result-wrap ${win ? 'win' : 'lose'}` }, h('div', { class: 'result' },
+      h('h2', {}, win ? '이겼다!' : '아쉬워요…'),
+      h('div', { class: 'res-tr' }, h('img', { src: `assets/trainers/${opp.sprite}.png`, alt: '' }),
+        h('p', {}, win ? `${opp.n}: "${opp.bye}"` : '괜찮아요! 연습하고 레벨을 올리면 이길 수 있어요.')),
+      h('div', { class: 'exprows' }, rows.map((x) => h('div', { class: 'exprow' },
+        h('img', { src: spriteSrc(x.id, 'still'), alt: '' }),
+        h('div', {}, h('b', {}, name(x.id)), ` +${x.exp} 경험치`,
+          x.r.up ? h('span', { class: 'lvup' }, ` Lv${x.r.fromLv} → Lv${x.r.toLv}!`) : null,
+          ...x.r.newMoves.map((m) => h('div', { class: 'newmv' }, `새 기술: ${MBB.MOVES[m].n}!`)))))),
+      ...blocks,
+      h('div', { class: 'row' }, win
+        ? h('button', { class: 'btn red big', onclick: () => finish(pr) }, '계속')
+        : [h('button', { class: 'btn ghost big', onclick: () => finish(pr, 'map') }, '모험 지도'),
+           h('button', { class: 'btn red big', onclick: () => finish(pr, 'retry') }, '다시 도전!')])));
+    document.body.append(wrap);
+    window.__battle.result = { win, pr, next: () => wrap.querySelector('.btn.red').click() };
+
+    async function finish(prr, how) {
+      wrap.remove();
+      // 진화 (참가한 포켓몬)
+      for (const x of rows) if (S.mons[x.id]) await evolveFlow(S, x.id, app);
+      Store.save();
+      if (prr.champion) go('ending');
+      else if (how === 'retry') go('battle', { opp });
+      else go('adventure');
+    }
+  }
+  function countRank(el, from, to) {
+    const t0 = performance.now(), dur = 1500 * speed();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = `${Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))}위`;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  if (!party.length) { msg.textContent = '팀에 포켓몬이 없어요!'; return; }
+  intro();
+  return () => { alive = false; vfx.destroy(); window.__battle = null; document.querySelectorAll('.result-wrap').forEach((x) => x.remove()); };
+}
