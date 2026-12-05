@@ -1,8 +1,8 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06m';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-06m';
-import { evolveFlow } from './evolve.js?v=2026-12-06m';
-import { VFX } from '../vfx.js?v=2026-12-06m';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06p';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-06p';
+import { evolveFlow } from './evolve.js?v=2026-12-06p';
+import { VFX } from '../vfx.js?v=2026-12-06p';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -87,6 +87,7 @@ export default function battle(root, { go, S, app, params }) {
 
   // ---------- 1. 소개 ----------
   function intro() {
+    root.firstChild.classList.add('intro-mode'); // 소개 땐 아래 칸을 넓게 (팁·규칙이 잘리지 않게)
     trainerImg.classList.remove('hide');
     msg.textContent = `${opp.n}: "${opp.hi}"`;
     const ace = opp.team[opp.team.length - 1].id;
@@ -97,7 +98,8 @@ export default function battle(root, { go, S, app, params }) {
         h('div', { class: 'lineup' }, party.map((id) => h('div', { class: 'lu' }, h('img', { src: spriteSrc(id, 'still'), alt: '' }), h('span', {}, `Lv${S.mons[id].lv}`)))),
         h('div', { class: 'hint' }, `상대는 ${opp.team.length}마리! 마지막 포켓몬 `, ...MBB.MONS[ace].t.map(typeChip),
           good.length ? h('span', {}, ' 에는 ', ...good.slice(0, 4).map(typeChip), ' 기술이 잘 들어요') : null),
-        lostBefore ? tipBox(Tips.before(S, opp).slice(0, 2), false) : null),
+        opp.rule ? h('div', { class: 'rulebox' }, h('span', { class: 'rule-ic' }, opp.rule.ic), h('div', {}, h('b', {}, `관장 특수 규칙: ${opp.rule.n}`), h('div', {}, opp.rule.d))) : null,
+        lostBefore ? tipBox(Tips.before(S, opp).slice(0, opp.rule ? 1 : 2), false) : null),
       h('div', { class: 'intro-r' },
         h('button', { class: 'btn ghost', onclick: () => go('help', { tab: 'battle', back: { name: 'battle', params } }) }, '❓ 배틀 방법'),
         h('button', { class: 'btn ghost', onclick: () => go('team', { back: { name: 'battle', params } }) }, '팀 바꾸기'),
@@ -109,7 +111,9 @@ export default function battle(root, { go, S, app, params }) {
   async function start() {
     app.sfx('coin');
     B = Bt.create({ player: party.map((id) => ({ id, lv: S.mons[id].lv })), enemy: opp.team, acc: opp.acc, ai: opp.ai, seed: `${S.seed}:b${S.stats.battles}:${Date.now() % 1e6}` });
+    root.firstChild.classList.remove('intro-mode');
     window.__battle = { B, opp, vfx, meImg, foeImg };
+    if (opp.rule) field.append(h('div', { class: 'rulechip' }, `${opp.rule.ic} ${opp.rule.n}: ${opp.rule.d}`));
     ctl.replaceChildren();
     trainerImg.classList.add('leave');
     await wait(500 * speed());
@@ -202,10 +206,17 @@ export default function battle(root, { go, S, app, params }) {
     const len = A.lengthFor(mv.p);
     const star = A.stars(S.mastery[mid] || 0);
     msg.textContent = `${mv.n}! 외운 화살표를 바로 눌러요. 모르면 💡 힌트!`;
+    // 관장 특수 규칙 (C) — 관장전에만
+    const rk = opp.rule ? opp.rule.k : null;
+    let seq = A.seqFor(mid);
+    if (rk === 'heavy') { const last = seq[seq.length - 1]; seq = seq.concat(A.DIRS.filter((d) => d !== last)[mid % 3]); } // 🪨 하나 더 길게
+    const showMul = (S.settings.showMul || 1) * (Tips.cheer(S, opp) ? Tips.CHEER_MUL : 1) * (rk === 'dark' ? 0.5 : rk === 'storm' ? 0.6 : 1);
     const sc = await runArrows(ctl, {
-      seq: A.seqFor(mid), showSec: A.showTime(len, opp.stage, star, (S.settings.showMul || 1) * (Tips.cheer(S, opp) ? Tips.CHEER_MUL : 1)), inputSec: A.inputTime(len),
-      hintMode: true, sequential: opp.stage === 'master', sfx: app.sfx, label: mv.n,
+      seq, showSec: A.showTime(seq.length, opp.stage, star, showMul), inputSec: A.inputTime(seq.length) * (rk === 'hot' ? 0.6 : 1),
+      hintMode: true, sequential: opp.stage === 'master' || rk === 'wave' || rk === 'storm', mask: rk === 'trick' ? mid % seq.length : null, hintFree: rk === 'calm',
+      sfx: app.sfx, label: mv.n,
     });
+    if (rk === 'focus' && sc.perfect && !sc.hint) sc.mult = 1.8; // 👊 기합 한 방
     if (!alive) return;
     B.arrows = B.arrows || { c: 0, n: 0 };
     B.arrows.c += sc.correct; B.arrows.n += sc.len;

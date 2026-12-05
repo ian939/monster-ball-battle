@@ -59,6 +59,33 @@
     if (!isTextField(e.target)) e.preventDefault();
   });
 
+  /* --- (몬스터볼 뽑기 배틀 추가, 2026-12-06) 빈 곳 두 번 두드려 확대 막기 ---
+   * iPad 사파리가 touch-action 을 놓쳐 배경·필드를 두 번 두드리면 확대된다는 보고.
+   * 버튼·입력칸은 빼고 막는다 → 십자 버튼·잡기 버튼 연타는 그대로 된다 (위 주의 사항 지킴). */
+  const TAPPABLE = 'button, a, input, textarea, select, label, [contenteditable], .dk, .pad-btn, .grab, canvas';
+  let lastTap = 0;
+  document.addEventListener('touchend', (e) => {
+    const now = Date.now();
+    const t = e.target && e.target.closest ? e.target.closest(TAPPABLE) : null;
+    if (!t && now - lastTap < 320) e.preventDefault();
+    lastTap = now;
+  }, { passive: false });
+
+  /* --- 그래도 확대되면 바로 원래 크기로 (viewport 를 다시 써서 iOS 가 배율을 1로 되돌리게) --- */
+  const vv = window.visualViewport;
+  if (vv) {
+    let fixing = false;
+    vv.addEventListener('resize', () => {
+      if (fixing || vv.scale <= 1.01) return;
+      const meta = document.querySelector('meta[name=viewport]');
+      if (!meta) return;
+      fixing = true;
+      const c = meta.getAttribute('content');
+      meta.setAttribute('content', c.replace(/maximum-scale=[^,]*/, 'maximum-scale=1.0001'));
+      setTimeout(() => { meta.setAttribute('content', c); fixing = false; }, 60);
+    });
+  }
+
   /* --- 키보드나 트랙패드가 붙어 있을 때의 확대 --- */
   document.addEventListener('wheel', (e) => {
     if (e.ctrlKey) e.preventDefault();

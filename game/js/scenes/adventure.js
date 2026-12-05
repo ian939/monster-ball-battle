@@ -1,5 +1,5 @@
 // 모험 지도: 체육관 길 → 월드 챔피언십 → 마스터즈 에이트 (plan §7)
-import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-06m';
+import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-06p';
 const MBB = window.MBB;
 
 export default function adventure(root, { go, S }) {
@@ -47,6 +47,7 @@ export default function adventure(root, { go, S }) {
     h('img', { class: 'opp-tr', src: `assets/trainers/${opp.sprite}.png`, alt: '' }),
     h('div', { class: 'opp-info' },
       h('div', { class: 'opp-n' }, opp.n),
+      opp.rule ? h('div', { class: 'rulechip-adv' }, `${opp.rule.ic} 특수 규칙: ${opp.rule.n} — ${opp.rule.d}`) : null,
       h('div', { class: 'opp-mons' }, opp.team.map((t) => h('img', { src: spriteSrc(t.id, 'still'), alt: '', class: 'silh' }))),
       h('div', { class: `rec ${avg >= rec ? 'ok' : 'low'}` }, `추천 Lv${rec} · 내 팀 Lv${avg}`, avg >= rec ? ' 👍' : ' — 연습 배틀로 레벨을 올려도 좋아요'),
       h('div', { class: 'row' },

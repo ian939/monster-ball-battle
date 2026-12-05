@@ -30,7 +30,7 @@
       return { kind: 'pupil', gym: i, n: g.pupil.n, sprite: g.pupil.sprite, team: team(g.pupil.team, g.lv - 4),
         acc: [acc[0] - 0.05, acc[1] - 0.05], ai: 1, stage, party: 3, hi: `${g.n} 관장님을 만나려면 나부터 이겨야 해!`, bye: '관장님은 훨씬 세다구!', bg: g.type };
     }
-    return { kind: 'leader', gym: i, n: `관장 ${g.n}`, sprite: g.sprite, team: team(g.team, g.lv), acc, ai, stage, party: 3, hi: g.hi, bye: g.bye, bg: g.type };
+    return { kind: 'leader', gym: i, n: `관장 ${g.n}`, sprite: g.sprite, team: team(g.team, g.lv), acc, ai, stage, party: 3, hi: g.hi, bye: g.bye, bg: g.type, rule: g.rule || null };
   }
 
   // 아무 트레이너 (연습·리그 일반 상대)
