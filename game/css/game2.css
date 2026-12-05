@@ -292,7 +292,7 @@
 .qz-subj { position: relative; }
 .qz-stampn { position: absolute; top: 6px; right: 8px; font-size: 16px; background: rgba(0,0,0,.35); padding: 2px 8px; }
 .qz-got { font-size: 20px; font-weight: 700; color: var(--yellow); background: var(--edge); padding: 4px 10px; border: 3px solid #3a3566; }
-.qz-left { margin-top: 4px; color: var(--ink); }
+.qz-dayleft { margin-top: 4px; color: var(--ink); }
 .qz-board { display: flex; flex-direction: column; gap: 12px; }
 .qz-board h2 { font-size: 32px; color: var(--yellow); text-shadow: 3px 3px 0 var(--edge); }
 .qz-brow { display: flex; gap: 12px; align-items: center; background: var(--bg2); border: 4px solid var(--edge); border-left: 12px solid var(--sc); padding: 8px 12px; }
@@ -301,3 +301,63 @@
 .qz-slots { flex: 1; display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; }
 .qz-slots i { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 18px; background: rgba(255,255,255,.06); border: 2px dashed #3a3566; }
 .qz-slots i.on { background: var(--sc); border: 2px solid var(--edge); }
+/* 퀴즈 문제: 패드 가로 화면 한 장에 (2026-12-05 — 도형 문제가 아래로 잘려 내려야 보였음) */
+.scene.quiz .qz-body:has(.qz-q) { overflow: hidden; }
+.qz-q { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+.qz-head { grid-column: 1 / -1; }
+.qz-left { min-height: 0; overflow: hidden; justify-content: center; }
+.qz-left .qz-text { font-size: clamp(22px, 3.6vh, 32px); }
+.qz-left .qz-text.long { font-size: clamp(19px, 3vh, 26px); }
+.qz-left .qz-pic { font-size: clamp(48px, 11vh, 88px); }
+.qz-left .qz-pic.many { font-size: clamp(30px, 6vh, 52px); }
+.qz-left .qz-svg svg { max-height: min(46vh, 320px); width: auto; max-width: 100%; height: auto; }
+.qz-left .qz-svg .clock { height: min(40vh, 230px); width: auto; }
+.qz-right { min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.qz-right .qz-opts { grid-template-columns: 1fr; }
+.qz-right .qz-opts.n4, .qz-right .qz-opts:has(.pic) { grid-template-columns: 1fr 1fr; }
+.qz-right .qz-opt { min-height: clamp(56px, 9vh, 80px); font-size: clamp(22px, 3.6vh, 30px); }
+.qz-right .qz-opt.pic svg { max-height: 17vh; width: auto; max-width: 100%; }
+.qz-right .qz-fbbox { padding: 8px 12px; gap: 4px; font-size: 17px; }
+.qz-right .qz-fbt { font-size: 22px; }
+.qz-right .qz-fbbox .btn.big { min-height: 52px; }
+.qz-right .qz-dunno { align-self: stretch; }
+/* 그림은 남은 칸에 맞춰 줄고, 질문 글자는 줄지 않는다 (가운데 정렬로 넘치면 위가 잘려 질문이 사라졌음) */
+.qz-left { justify-content: flex-start; }
+.qz-left .qz-text { flex: none; }
+.qz-left .qz-svg, .qz-left .qz-pic { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.qz-left .qz-svg svg, .qz-left .qz-svg .clock, .qz-left .qz-svg .geo, .qz-left .qz-svg .geo.sm { width: auto !important; height: 100% !important; max-width: 100%; max-height: 100%; margin: 0; }
+.qz-right .qz-opt.pic span { display: flex; justify-content: center; height: 100%; }
+.qz-right .qz-opt.pic svg { width: auto !important; height: min(17vh, 120px) !important; max-width: 100%; margin: 0; }
+/* 이기는 팁 (js/tips.js) */
+.tipbox { display: flex; flex-direction: column; gap: 6px; background: #2a3a1e; border: 3px solid #6ab04c; padding: 8px 12px; font-size: 16px; }
+.tipbox > b { color: #c8f5a0; font-size: 17px; }
+.tip { display: flex; align-items: center; gap: 8px; line-height: 1.4; }
+.tip .btn.small { margin-left: auto; flex: none; min-height: 44px; font-size: 16px; }
+.tip-ic { font-size: 20px; flex: none; }
+.tipline { color: #2f7a3a; font-size: 18px; font-weight: 700; }
+.intro-l .tipbox { font-size: 15px; padding: 6px 10px; }
+/* 게임 방법 */
+.help-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.help-body { flex: 1; min-height: 0; overflow: hidden; display: flex; }
+.help-body > * { flex: 1; min-height: 0; }
+.hflow { display: flex; align-items: stretch; gap: 8px; }
+.hstep { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; background: var(--panel); border: 4px solid var(--edge); padding: 14px 10px; justify-content: center; }
+.hstep-ic { font-size: 64px; } .hstep b { font-size: 26px; } .hstep p { font-size: 18px; margin: 0; line-height: 1.5; }
+.harrow { display: flex; align-items: center; font-size: 30px; color: var(--yellow); }
+.hgrid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
+.hcard { background: var(--panel); border: 4px solid var(--edge); padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.hcard h3 { font-size: 22px; color: var(--yellow); } .hcard p { margin: 0; font-size: clamp(15px, 2.3vh, 18px); line-height: 1.45; }
+.hdot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--edge); vertical-align: -3px; }
+.hodds { display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 4px solid var(--edge); padding: 12px; }
+.hodds table { border-collapse: collapse; width: 100%; font-size: clamp(15px, 2.4vh, 19px); }
+.hodds th, .hodds td { border: 2px solid var(--edge); padding: 6px; text-align: center; }
+.hodds th { background: var(--bg2); color: var(--yellow); } .hodds td.zero { color: #5a5680; }
+.hball { display: flex; align-items: center; gap: 6px; justify-content: flex-start; } .hball-img { width: 36px; height: 36px; }
+.hodds p { margin: 0; font-size: 16px; }
+.htypes { display: flex; flex-direction: column; gap: 10px; }
+.htri { background: var(--panel); border: 4px solid var(--edge); padding: 8px; text-align: center; }
+.htri-t { font-size: 20px; color: var(--yellow); } .htri-row { display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 26px; }
+.hbig { font-size: clamp(36px, 7vh, 54px); } .htri p { margin: 0; font-size: 17px; }
+.hpairs { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hpair { display: flex; align-items: center; gap: 6px; background: var(--bg2); border: 3px solid var(--edge); padding: 4px 8px; font-size: 16px; }
+.hpair .hic { font-size: 26px; } .hpair b { color: var(--yellow); } .hpair small { margin-left: auto; color: #8af0a0; }

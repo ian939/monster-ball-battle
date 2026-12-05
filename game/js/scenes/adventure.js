@@ -1,5 +1,5 @@
 // 모험 지도: 체육관 길 → 월드 챔피언십 → 마스터즈 에이트 (plan §7)
-import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-05j';
+import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-05l';
 const MBB = window.MBB;
 
 export default function adventure(root, { go, S }) {
@@ -40,6 +40,9 @@ export default function adventure(root, { go, S }) {
   }
 
   const rec = Math.max(5, ace.lv - 1);
+  // 이 상대에게 진 적이 있으면 팁 (js/tips.js)
+  const lost = MBB.Tips.losses(S, opp);
+  const tips = lost ? MBB.Tips.before(S, opp).slice(0, 2) : [];
   const card = h('div', { class: 'oppcard' },
     h('img', { class: 'opp-tr', src: `assets/trainers/${opp.sprite}.png`, alt: '' }),
     h('div', { class: 'opp-info' },
@@ -48,7 +51,8 @@ export default function adventure(root, { go, S }) {
       h('div', { class: `rec ${avg >= rec ? 'ok' : 'low'}` }, `추천 Lv${rec} · 내 팀 Lv${avg}`, avg >= rec ? ' 👍' : ' — 연습 배틀로 레벨을 올려도 좋아요'),
       h('div', { class: 'row' },
         h('button', { class: 'btn red big', onclick: () => go('battle', { opp }) }, '도전!'),
-        h('button', { class: 'btn ghost', onclick: () => go('battle', { opp: P.practiceOpponent(S, rng) }) }, '연습 배틀'))));
+        h('button', { class: 'btn ghost', onclick: () => go('battle', { opp: P.practiceOpponent(S, rng) }) }, '연습 배틀')),
+      tips.length ? h('div', { class: 'tipbox' }, h('b', {}, `💡 지난번엔 졌어요 (${lost}번). 이렇게 해 봐요!`), tips.map((t) => h('div', { class: 'tip' }, h('span', { class: 'tip-ic' }, t.ic), h('span', {}, t.text)))) : null));
 
   const rankBox = ph === 'gym' ? null : h('div', { class: 'rankbox' },
     h('div', { class: 'myrank' }, h('small', {}, '세계 순위'), h('b', {}, `${p.league.rank}위`)),

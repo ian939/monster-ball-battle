@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-05j';
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-05l';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -51,7 +51,7 @@ export default function quiz(root, { go, S, app }) {
         !Qz.KEYS.every((k) => Q.subj[k].base) ? h('button', { class: 'btn big ghost', onclick: () => testIntro(Qz.KEYS.filter((k) => !Q.subj[k].base)) }, '🔍 남은 과목 알아보기') : null),
       h('div', { class: 'qz-note' },
         h('div', {}, '10문제를 끝까지 풀면 코인을 받아요: 10개 🪙4 · 8~9개 🪙3 · 6~7개 🪙2 · 그 밖 🪙1 · 레벨 처음 통과 🪙+3'),
-        h('div', { class: 'qz-left' }, l === Infinity ? '오늘은 판 제한이 없어요' : l > 0 ? `오늘 코인 받는 판이 ${l}번 남았어요` : '오늘 코인 판은 다 했어요! 지금부터는 연습판 (⭐ 스탬프는 계속 모여요)')));
+        h('div', { class: 'qz-dayleft' }, l === Infinity ? '오늘은 판 제한이 없어요' : l > 0 ? `오늘 코인 받는 판이 ${l}번 남았어요` : '오늘 코인 판은 다 했어요! 지금부터는 연습판 (⭐ 스탬프는 계속 모여요)')));
   }
 
   // ---------- 스탬프판 ----------
@@ -128,10 +128,11 @@ export default function quiz(root, { go, S, app }) {
     const got = session.mode === 'play' ? h('span', { class: 'qz-got' }, `⭐ ${session.stamps}`) : null;
     body.replaceChildren(h('div', { class: 'qz-q', style: { '--sc': s.c } },
       h('div', { class: 'qz-head' }, h('span', { class: 'qz-tag' }, label), h('div', { class: 'qz-prog' }, h('i', { style: { width: `${progress * 100}%` } })), got),
-      h('div', { class: 'qz-card' }, h('div', { class: `qz-text ${q.prompt.length > 30 ? 'long' : ''}` }, q.prompt), picEl),
-      opts,
-      session.mode === 'test' ? h('button', { class: 'btn big ghost qz-dunno', onclick: () => choose(-1) }, '🤔 모르겠어요') : null,
-      fb));
+      // 패드 가로 화면 한 장에 다 들어가게: 왼쪽 = 질문·그림, 오른쪽 = 보기·피드백 (스크롤 없이)
+      h('div', { class: `qz-card qz-left ${picEl ? '' : 'nopic'}` }, h('div', { class: `qz-text ${q.prompt.length > 30 ? 'long' : ''}` }, q.prompt), picEl),
+      h('div', { class: 'qz-right' }, opts,
+        session.mode === 'test' ? h('button', { class: 'btn big ghost qz-dunno', onclick: () => choose(-1) }, '🤔 모르겠어요') : null,
+        fb)));
     session.opts = opts; session.fb = fb;
     window.__quiz = { q, choose, mode: session.mode };
   }

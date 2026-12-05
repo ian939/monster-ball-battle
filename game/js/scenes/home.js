@@ -1,5 +1,5 @@
 // 처음 화면 (볼 연구소)
-import { h, bgStyle, sprite, resources, longPress, modal, ballImg } from '../ui.js?v=2026-12-05j';
+import { h, bgStyle, sprite, resources, longPress, modal, ballImg } from '../ui.js?v=2026-12-05l';
 const MBB = window.MBB;
 
 export default function home(root, { go, S, app }) {
@@ -31,7 +31,7 @@ export default function home(root, { go, S, app }) {
       card('c-team', '🎒', '내 포켓몬', `🍬 사탕 ${S.candy}`, () => go('team')),
       card('c-quiz', '✏️', '퀴즈', '풀면 코인!', () => go('quiz'))),
     h('section', { class: 'team-box' }, h('div', { class: 'label' }, '내 팀'), team),
-    h('footer', { class: 'foot' }, h('span', { class: 'ver' }, `v${window.APP_VERSION}`), updBtn, lock)));
+    h('footer', { class: 'foot' }, h('span', { class: 'ver' }, `v${window.APP_VERSION}`), h('button', { class: 'btn small gold', onclick: () => go('help') }, '❓ 게임 방법'), updBtn, lock)));
 
   if (!S.starter) setTimeout(() => starter(S, go), 300);
 }

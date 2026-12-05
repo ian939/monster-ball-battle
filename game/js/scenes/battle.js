@@ -1,8 +1,8 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-05j';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-05j';
-import { evolveFlow } from './evolve.js?v=2026-12-05j';
-import { VFX } from '../vfx.js?v=2026-12-05j';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-05l';
+import { runArrows, speed } from '../arrowpad.js?v=2026-12-05l';
+import { evolveFlow } from './evolve.js?v=2026-12-05l';
+import { VFX } from '../vfx.js?v=2026-12-05l';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -69,6 +69,14 @@ export default function battle(root, { go, S, app, params }) {
     setTimeout(() => p.remove(), 1400);
   }
 
+  // ---------- 팁 (js/tips.js) ----------
+  const Tips = MBB.Tips;
+  const lostBefore = Tips.losses(S, opp);
+  const tipAct = { practice: ['연습 배틀', () => go('battle', { opp: P.practiceOpponent(S, Store.rng('opp')) })], team: ['내 포켓몬', () => go('team', { back: { name: 'battle', params } })], catch: ['뽑으러 가기', () => go('catch')] };
+  const tipBox = (tips, withAct) => h('div', { class: 'tipbox' }, h('b', {}, '💡 이기는 팁'), tips.map((t) =>
+    h('div', { class: 'tip' }, h('span', { class: 'tip-ic' }, t.ic), h('span', {}, t.text),
+      withAct && t.act && tipAct[t.act] ? h('button', { class: 'btn small blue', onclick: () => { document.querySelectorAll('.result-wrap').forEach((x) => x.remove()); tipAct[t.act][1](); } }, tipAct[t.act][0]) : null)));
+
   // ---------- 1. 소개 ----------
   function intro() {
     trainerImg.classList.remove('hide');
@@ -80,8 +88,10 @@ export default function battle(root, { go, S, app, params }) {
         h('div', { class: 'label' }, `내 팀 (앞에서 ${opp.party}마리)`),
         h('div', { class: 'lineup' }, party.map((id) => h('div', { class: 'lu' }, h('img', { src: spriteSrc(id, 'still'), alt: '' }), h('span', {}, `Lv${S.mons[id].lv}`)))),
         h('div', { class: 'hint' }, `상대는 ${opp.team.length}마리! 마지막 포켓몬 `, ...MBB.MONS[ace].t.map(typeChip),
-          good.length ? h('span', {}, ' 에는 ', ...good.slice(0, 4).map(typeChip), ' 기술이 잘 들어요') : null)),
+          good.length ? h('span', {}, ' 에는 ', ...good.slice(0, 4).map(typeChip), ' 기술이 잘 들어요') : null),
+        lostBefore ? tipBox(Tips.before(S, opp).slice(0, 2), false) : null),
       h('div', { class: 'intro-r' },
+        h('button', { class: 'btn ghost', onclick: () => go('help', { tab: 'battle', back: { name: 'battle', params } }) }, '❓ 배틀 방법'),
         h('button', { class: 'btn ghost', onclick: () => go('team', { back: { name: 'battle', params } }) }, '팀 바꾸기'),
         opp.kind === 'practice' ? h('button', { class: 'btn ghost', onclick: () => go('adventure') }, '그만하기') : null,
         h('button', { class: 'btn red big start', onclick: start }, '배틀 시작!'))));
@@ -102,6 +112,7 @@ export default function battle(root, { go, S, app, params }) {
     showMon('p');
     app.sfx('pop');
     await say(`가랏, ${name(B.p[0].id)}!`);
+    if (Tips.cheer(S, opp)) await say('📣 응원 모드! 화살표를 조금 더 오래 보여 줄게요.', 1200);
     menu();
   }
 
@@ -109,7 +120,8 @@ export default function battle(root, { go, S, app, params }) {
   function menu() {
     if (!alive) return;
     const me = B.p[B.pi], foe = B.e[B.ei];
-    msg.textContent = `${name(me.id)}, 무엇을 할까?`;
+    const tip = lostBefore || B.p.some((m) => m.hp <= 0) ? Tips.during(S, B) : null;
+    msg.replaceChildren(`${name(me.id)}, 무엇을 할까?`, tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
     const moves = Gr.movesAt(me.id, me.lv);
     const btns = moves.map((mid) => {
       const mv = MBB.MOVES[mid];
@@ -139,10 +151,12 @@ export default function battle(root, { go, S, app, params }) {
     const star = A.stars(S.mastery[mid] || 0);
     msg.textContent = blind ? `${mv.n}! 외운 대로 눌러요!` : `${mv.n}! 화살표를 잘 보고 외워요!`;
     const sc = await runArrows(ctl, {
-      seq: A.seqFor(mid), showSec: A.showTime(len, opp.stage, star, S.settings.showMul || 1), inputSec: A.inputTime(len),
+      seq: A.seqFor(mid), showSec: A.showTime(len, opp.stage, star, (S.settings.showMul || 1) * (Tips.cheer(S, opp) ? Tips.CHEER_MUL : 1)), inputSec: A.inputTime(len),
       blind, sequential: opp.stage === 'master', sfx: app.sfx, label: mv.n,
     });
     if (!alive) return;
+    B.arrows = B.arrows || { c: 0, n: 0 };
+    B.arrows.c += sc.correct; B.arrows.n += sc.len;
     if (sc.perfect) {
       const before = A.stars(S.mastery[mid] || 0);
       S.mastery[mid] = (S.mastery[mid] || 0) + 1;
@@ -234,6 +248,8 @@ export default function battle(root, { go, S, app, params }) {
     const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx], exp: s.exp }));
     const rows = shares.filter((s) => S.mons[s.id]).map((s) => ({ ...s, r: Gr.addExp(s.id, S.mons[s.id], s.exp) }));
     const pr = opp.kind === 'practice' ? {} : win ? P.onWin(S, opp, rng) : P.onLose(S, opp, rng);
+    if (B.arrows && B.arrows.n) S.stats.lastAcc = +(B.arrows.c / B.arrows.n).toFixed(2);
+    Tips.record(S, opp, win);
     Store.save();
     app.sfx(win ? 'fanfare' : 'miss');
     app.voice(...(win ? ['win', ...(pr.badge != null ? ['badge'] : []), ...(pr.promoted === 'master' ? ['masters'] : pr.promoted ? ['promo'] : [])] : ['lose']));
@@ -255,7 +271,8 @@ export default function battle(root, { go, S, app, params }) {
     const wrap = h('div', { class: `result-wrap ${win ? 'win' : 'lose'}` }, h('div', { class: 'result' },
       h('h2', {}, win ? '이겼다!' : '아쉬워요…'),
       h('div', { class: 'res-tr' }, h('img', { src: `assets/trainers/${opp.sprite}.png`, alt: '' }),
-        h('p', {}, win ? `${opp.n}: "${opp.bye}"` : '괜찮아요! 연습하고 레벨을 올리면 이길 수 있어요.')),
+        h('p', {}, win ? `${opp.n}: "${opp.bye}"` : '괜찮아요! 아래 팁을 보고 다시 해 봐요.')),
+      win ? null : tipBox(Tips.before(S, opp), true),
       h('div', { class: 'exprows' }, rows.map((x) => h('div', { class: 'exprow' },
         h('img', { src: spriteSrc(x.id, 'still'), alt: '' }),
         h('div', {}, h('b', {}, name(x.id)), ` +${x.exp} 경험치`,

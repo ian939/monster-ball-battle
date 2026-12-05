@@ -1,7 +1,7 @@
 // 인형뽑기 화면 — 3D 기계 (plan §5). 좌우·앞뒤로 옮기고 잡기
-import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-05j';
-import { showOpen } from './open.js?v=2026-12-05j';
-import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-05j';
+import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-05l';
+import { showOpen } from './open.js?v=2026-12-05l';
+import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-05l';
 const MBB = window.MBB;
 const G = MBB.Gacha;
 
@@ -23,7 +23,7 @@ export default function catchScene(root, { go, S, app }) {
     h('div', { class: 'cross' }, pads.U, pads.L, pads.R, pads.D), grabBtn);
 
   const panel = h('aside', { class: 'panel' },
-    h('div', { class: 'panel-top' }, h('button', { class: 'btn small ghost back', onclick: () => go('home') }, '◀ 집'), resBox),
+    h('div', { class: 'panel-top' }, h('button', { class: 'btn small ghost back', onclick: () => go('home') }, '◀ 집'), h('button', { class: 'btn small gold', onclick: () => go('help', { tab: 'crane', back: { name: 'catch' } }) }, '❓'), resBox),
     msg, h('div', { class: 'mapbox' }, h('span', { class: 'label' }, '위에서 본 모습 · 어두운 볼은 위가 막혀 못 들어요'), map), startBox, timer, ctrl, shardBox);
   root.append(h('div', { class: `scene catch ${S.settings.hand === 'left' ? 'lefty' : ''}` }, cvWrap, panel));
 

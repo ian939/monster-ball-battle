@@ -1,0 +1,85 @@
+// 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-05l';
+const MBB = window.MBB;
+
+const TABS = [
+  ['flow', '① 하루 흐름'], ['crane', '② 뽑기 요령'], ['odds', '③ 볼 확률'], ['battle', '④ 배틀 방법'], ['types', '⑤ 상성표'],
+];
+const TYPE_IC = { fire: '🔥', water: '💧', grass: '🌿', electric: '⚡', ice: '❄️', fighting: '👊', ground: '⛰️', flying: '🕊️', rock: '🪨', dragon: '🐉', fairy: '🧚', ghost: '👻', psychic: '🔮', dark: '🌙', steel: '⚙️', bug: '🐛', poison: '☠️', normal: '⭐' };
+
+export default function help(root, { go, params }) {
+  const back = (params && params.back) || { name: 'home' };
+  let tab = (params && params.tab) || 'flow';
+  const body = h('div', { class: 'help-body' });
+  const tabsEl = h('div', { class: 'help-tabs' });
+  root.append(h('div', { class: 'scene help', style: bgStyle('lab', 0.8) },
+    h('header', { class: 'top' }, h('button', { class: 'btn small ghost', onclick: () => go(back.name, back.params) }, '◀ 돌아가기'), h('h1', {}, '❓ 게임 방법')),
+    tabsEl, body));
+
+  function draw() {
+    tabsEl.replaceChildren(...TABS.map(([k, n]) => h('button', { class: `btn small ${k === tab ? 'blue' : 'ghost'}`, onclick: () => { tab = k; draw(); } }, n)));
+    body.replaceChildren(VIEWS[tab]());
+  }
+
+  const step = (ic, title, text, goTo) => h('div', { class: 'hstep' }, h('div', { class: 'hstep-ic' }, ic), h('b', {}, title), h('p', {}, text),
+    goTo ? h('button', { class: 'btn small red', onclick: () => go(goTo) }, '가 보기') : null);
+  const arrow = () => h('div', { class: 'harrow' }, '▶');
+  const dot = (c) => h('i', { class: 'hdot', style: { background: c } });
+
+  const VIEWS = {
+    flow: () => h('div', { class: 'hflow' },
+      step('✏️', '퀴즈', '10문제를 끝까지 풀면 코인 1~4개. 하루 3판까지!', 'quiz'), arrow(),
+      step('🪙', '코인', '코인 3개 = 뽑기 1번. 뽑기권으로도 할 수 있어요.', null), arrow(),
+      step('🎰', '뽑기', '몬스터볼을 잡으면 포켓몬이 나와요. 도감에 모아요!', 'catch'), arrow(),
+      step('⚔️', '배틀', '체육관 8곳 → 리그 → 챔피언! 이기면 레벨이 올라요.', 'adventure')),
+
+    crane: () => h('div', { class: 'hgrid' },
+      h('div', { class: 'hcard' }, h('h3', {}, '1. 조준점 색을 봐요'),
+        h('p', {}, dot('#40e070'), ' 초록 = 지금 잡으면 꼭 들려요!'), h('p', {}, dot('#ffd23f'), ' 노랑 = 조금 빗나갔어요. 톡톡 눌러 맞춰요'),
+        h('p', {}, dot('#9a9ab0'), ' 회색 = 위에 다른 볼이 얹혀 있어서 못 들어요')),
+      h('div', { class: 'hcard' }, h('h3', {}, '2. 위의 볼부터 꺼내요'),
+        h('p', {}, '마스터볼·하이퍼볼은 맨 아래에 숨어 있어요.'), h('p', {}, '오른쪽 "위에서 본 모습"에서 어두운 볼은 아직 못 들어요. 위의 볼을 먼저 뽑으면 드러나요!')),
+      h('div', { class: 'hcard' }, h('h3', {}, '3. 톡톡 미세 조정'),
+        h('p', {}, '◀ ▶ 는 옆, ▲ ▼ 는 앞뒤.'), h('p', {}, '짧게 톡 누르면 조금, 꾹 누르면 빨리 움직여요.')),
+      h('div', { class: 'hcard' }, h('h3', {}, '4. 놓쳐도 괜찮아요'),
+        h('p', {}, '무거운 볼은 옮기다 미끄러질 수 있어요.'), h('p', {}, '놓치면 ⭐ 별조각! 5개 모으면 다음 판은 ✨ 황금 집게 (꼭 잡혀요).'))),
+
+    odds: () => {
+      const G = MBB.Gacha;
+      const tolName = (t) => (t >= 0.4 ? '넓어요' : t >= 0.33 ? '보통' : t >= 0.25 ? '좁아요' : '아주 좁아요');
+      return h('div', { class: 'hodds' },
+        h('table', {}, h('tr', {}, h('th', {}, '볼'), ...[1, 2, 3, 4, 5].map((g) => h('th', {}, '★'.repeat(g))), h('th', {}, '맞추는 범위'), h('th', {}, '미끄러짐')),
+          ...G.ORDER.map((k) => h('tr', {}, h('td', { class: 'hball' }, ballImg(k, 'hball-img'), G.BALLS[k].n),
+            ...G.BALLS[k].odds.map((o) => h('td', { class: o ? '' : 'zero' }, o ? `${o}%` : '-')),
+            h('td', {}, tolName(G.BALLS[k].tol)), h('td', {}, G.BALLS[k].slip ? `${Math.round(G.BALLS[k].slip * 100)}%` : '없음')))),
+        h('p', {}, '★1 흔해요 · ★2 드물어요 · ★3 귀해요 · ★4 영웅 · ★5 전설. 같은 등급이면 아직 못 만난 포켓몬이 2배 더 잘 나와요.'),
+        h('p', {}, `기계에는 몬스터볼 ${G.FULL.monster} · 슈퍼볼 ${G.FULL.super} · 하이퍼볼 ${G.FULL.hyper} · 마스터볼 ${G.FULL.master}개. ${G.REFILL_BELOW}개보다 적으면 새로 채워요.`));
+    },
+
+    battle: () => h('div', { class: 'hgrid' },
+      h('div', { class: 'hcard' }, h('h3', {}, '1. 👍 기술을 골라요'),
+        h('p', {}, '👍 = 2배로 세요!'), h('p', {}, '👎 = 반만 들어가요'), h('p', {}, '✖ = 하나도 안 통해요')),
+      h('div', { class: 'hcard' }, h('h3', {}, '2. 화살표를 외워요'),
+        h('p', {}, '화살표가 잠깐 보였다가 ? 로 가려져요. 외운 대로 눌러요!'), h('p', {}, '틀린 만큼 약해지고, 다 맞히면 ✨ 완벽! (1.2배)'),
+        h('p', {}, '같은 기술은 늘 같은 화살표예요. 많이 쓰면 ✦✦✦ → 🙈 안 보고 쓰기 (1.5배)')),
+      h('div', { class: 'hcard' }, h('h3', {}, '3. 🔁 교체해요'),
+        h('p', {}, '지금 포켓몬에 👍 기술이 없으면 교체해 봐요.'), h('p', {}, 'HP가 적을 때도 교체해서 쉬게 해요. (교체하면 한 번 쉬어요)')),
+      h('div', { class: 'hcard' }, h('h3', {}, '4. 자꾸 지면'),
+        h('p', {}, '💡 팁이 나와요! 연습 배틀·🍬 사탕으로 레벨을 올리거나, 내 포켓몬 → 기술 수첩에서 화살표를 미리 외워요.'),
+        h('p', {}, '같은 상대에게 3번 지면 📣 응원 모드 (화살표를 더 오래 보여 줘요).'))),
+
+    types: () => {
+      const pairs = [['fire', 'grass'], ['water', 'fire'], ['grass', 'water'], ['electric', 'water'], ['electric', 'flying'],
+        ['ice', 'dragon'], ['fighting', 'rock'], ['ground', 'electric'], ['rock', 'flying'], ['fairy', 'dragon'], ['flying', 'grass'], ['ghost', 'ghost']];
+      return h('div', { class: 'htypes' },
+        h('div', { class: 'htri' },
+          h('div', { class: 'htri-t' }, '가위바위보처럼!'),
+          h('div', { class: 'htri-row' }, h('span', { class: 'hbig' }, '🔥'), h('span', {}, '→'), h('span', { class: 'hbig' }, '🌿'), h('span', {}, '→'), h('span', { class: 'hbig' }, '💧'), h('span', {}, '→'), h('span', { class: 'hbig' }, '🔥')),
+          h('p', {}, '불꽃은 풀을, 풀은 물을, 물은 불꽃을 이겨요')),
+        h('div', { class: 'hpairs' }, pairs.map(([a, b]) => h('div', { class: 'hpair' },
+          h('span', { class: 'hic' }, TYPE_IC[a]), typeChip(a), h('b', {}, '→'), h('span', { class: 'hic' }, TYPE_IC[b]), typeChip(b), h('small', {}, '2배!')))),
+        h('p', { class: 'muted' }, '배틀에서는 기술 버튼의 👍만 보면 돼요. 외울 필요 없어요!'));
+    },
+  };
+  draw();
+}
