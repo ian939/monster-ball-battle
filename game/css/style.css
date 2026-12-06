@@ -191,3 +191,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (orientation: portrait) and (max-width: 900px) {
   .rotate { display: flex; position: fixed; inset: 0; z-index: 99; background: var(--bg); align-items: center; justify-content: center; text-align: center; font-size: 30px; line-height: 2; }
 }
+/* 뽑기 오른쪽 칸이 iPad 높이(690~820)에 다 들어가게 (2026-12-06 — 잡기 버튼이 화면 밖으로 나갔음)
+   상자는 찌그러지지 않게(flex-shrink 0) 하고, 십자·잡기·지도 크기를 화면 높이에 맞춘다 (누르는 건 44px 이상) */
+.scene.catch .panel { gap: clamp(4px, 1vh, 8px); min-height: 0; }
+.scene.catch .panel > * { flex-shrink: 0; }
+.scene.catch .bubble { font-size: clamp(14px, 2.3vh, 17px); line-height: 1.35; min-height: 0; padding: 6px 10px; }
+.scene.catch .mapbox .label { font-size: 13px; }
+.scene.catch .minimap { height: clamp(80px, calc(var(--vh) * 0.17), 168px); }
+.scene.catch .cross { grid-template-rows: repeat(3, clamp(46px, calc(var(--vh) * 0.08), 76px)); }
+.scene.catch .pad-btn { height: auto; }
+.scene.catch .grab { height: clamp(50px, calc(var(--vh) * 0.085), 84px); font-size: clamp(24px, 4vh, 34px); }
+.scene.catch .ctrl { gap: clamp(6px, 1.2vh, 12px); }
+.card-ic { line-height: 1.25; }

@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 URL = os.environ.get('MBB_URL', 'http://localhost:8765/index.html?test')
 OUT = os.path.join(os.path.dirname(__file__), 'shots')
 OVER = '''(() => { const d = document.querySelector('.dock').getBoundingClientRect(); let m = 0, who = '';
-  document.querySelectorAll('.dock .stile, .dock .sname, .dock .srow, .dock .side .btn, .dock .gauge, .dock .fcard, .dock .fslot').forEach((e) => {
+  document.querySelectorAll('.dock .stile, .dock .scard, .dock .sc-l1, .dock .side .btn, .dock .gauge, .dock .fcard, .dock .fslot').forEach((e) => {
     const r = e.getBoundingClientRect(); const o = Math.max(r.bottom - d.bottom, r.right - d.right, r.bottom - innerHeight);
     if (o > m) { m = o; who = e.className; } });
   return [Math.round(m), who]; })()'''

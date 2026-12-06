@@ -88,7 +88,7 @@ with sync_playwright() as p:
     page.wait_for_selector('.scene.adventure')
     shot(page, 'f02-adventure')
     ok(page.evaluate('__adv.opp.kind') == 'pupil', '1관은 제자부터')
-    page.evaluate('__adv.start()')
+    page.evaluate('MBB.Center.healAll(__T.S()); __adv.start()')  # 판마다 치료 (센터 규칙: 지면 HP 남음)
     page.wait_for_selector('.scene.battle .intro')
     shot(page, 'f03-intro')
     win = auto_battle(page, True, 'f04')
@@ -97,7 +97,7 @@ with sync_playwright() as p:
     finish_result(page)
     page.wait_for_selector('.scene.adventure')
     ok(page.evaluate('__adv.opp.kind') == 'leader', '다음은 관장')
-    page.evaluate('__adv.start()')
+    page.evaluate('MBB.Center.healAll(__T.S()); __adv.start()')  # 판마다 치료 (센터 규칙: 지면 HP 남음)
     page.wait_for_selector('.scene.battle .intro')
     for tryno in range(4):  # 시험은 기술을 막 고르니 가끔 진다 → 다시 도전
         win = auto_battle(page, True)
@@ -138,7 +138,7 @@ with sync_playwright() as p:
     shot(page, 'f10-league')
     k = page.evaluate('__adv.opp.kind')
     ok(k == 'league', f'배지 8개면 리그 ({k})')
-    page.evaluate('__adv.start()')
+    page.evaluate('MBB.Center.healAll(__T.S()); __adv.start()')  # 판마다 치료 (센터 규칙: 지면 HP 남음)
     page.wait_for_selector('.scene.battle .intro')
     auto_battle(page, True)
     shot(page, 'f11-league-result')
@@ -152,7 +152,7 @@ with sync_playwright() as p:
     for rnd, who in enumerate(['성호', '난천', '단델']):
         page.wait_for_selector('.scene.adventure')
         ok(page.evaluate('__adv.opp.n') == who, f'{rnd + 1}번째 상대 {who}')
-        page.evaluate('__adv.start()')
+        page.evaluate('MBB.Center.healAll(__T.S()); __adv.start()')  # 판마다 치료 (센터 규칙: 지면 HP 남음)
         page.wait_for_selector('.scene.battle .intro')
         if who == '단델':
             shot(page, 'f13-leon-intro')

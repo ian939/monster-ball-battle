@@ -30,8 +30,8 @@ def use_move(page, hints=0):
     return sc
 
 def board(page):
-    return page.evaluate('''(() => { const sp = __spell; const rows = sp.pad.learned;
-      return { rule: sp.rule, nFake: sp.nFake, base4: sp.base(4), tiles: rows.map((r) => r.tiles.length), words: rows.map((r) => r.word.length),
+    return page.evaluate('''(() => { const sp = __spell; const t = sp.pad.tiles;
+      return { rule: sp.rule, nFake: sp.nFake, base4: sp.base(4), fake: t.filter((x) => !x.real).length, real: t.filter((x) => x.real).length,
         rocks: document.querySelectorAll('.stile.rock').length }; })()''')
 
 with sync_playwright() as p:
@@ -47,12 +47,12 @@ with sync_playwright() as p:
     sc = use_move(page, hints=2)
     ok(sc['mult'] == 1.5 and sc['hint'] == 2 and sc['gauge'] == 1, f'🌿 이름 힌트를 봐도 빠르면 1.5배 (⚡은 힌트 기준 1칸) ({sc["mult"]})')
     start(page, 1); bd = board(page)
-    order1 = page.evaluate("[...document.querySelectorAll('.srow:not(.locked)')].map((r) => [...r.querySelectorAll('.stile:not(.used) .sg')].map((x) => x.textContent).join('')).join('|')")
+    order1 = page.evaluate("[...document.querySelectorAll('.spool .stile:not(.used) .sg')].map((x) => x.textContent).join('')")
     w = page.evaluate('__spell.seqOf(0)')
     shuffled = False
     for _ in range(6):  # 첫 글자 하나 누를 때마다 다시 섞임 → 여러 번 해 보면 순서가 바뀐다
         page.evaluate('__spell.press(__spell.seqOf(0)[0])')
-        o2 = page.evaluate("[...document.querySelectorAll('.srow:not(.locked)')].map((r) => [...r.querySelectorAll('.stile:not(.used) .sg')].map((x) => x.textContent).join('')).join('|')")
+        o2 = page.evaluate("[...document.querySelectorAll('.spool .stile:not(.used) .sg')].map((x) => x.textContent).join('')")
         if o2.replace(w[0], '', 1) != order1.replace(w[0], '', 1): shuffled = True
         page.evaluate('__battle.menu.pad.reset()')
     ok(bd['rule']['reshuffle'] and shuffled, '🌊 야청: 누를 때마다 다시 섞임')
@@ -63,7 +63,7 @@ with sync_playwright() as p:
     start(page, 3); sc = use_move(page)
     ok(sc['mult'] == 1.8, f'👊 채두: 힌트 없이 빠르면 1.8배 ({sc["mult"]})')
     start(page, 4); bd = board(page)
-    ok(bd['nFake'] == 3 and bd['tiles'] == [w + 3 for w in bd['words']], f'🎀 포플러: 가짜 글자 +2 ({bd["tiles"]} / {bd["words"]})')
+    ok(bd['nFake'] == 5 and bd['fake'] == min(max(5, 10 - bd['real']), max(0, 20 - bd['real'])), f'🎀 포플러: 가짜 글자 +3 (가짜 {bd["fake"]} · 진짜 {bd["real"]})')
     use_move(page)
     start(page, 5); bd = board(page)
     ok(bd['rocks'] == 2, f'🪨 마쿠와: 바위 2칸 ({bd["rocks"]})')

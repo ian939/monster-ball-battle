@@ -24,12 +24,16 @@ for (const mid of used) {
 ok(fakeOk, '가짜 글자: 2칸, 그 낱말에 없고, 소리 파일이 있는 글자');
 ok(fakeNear / fakeN > 0.8, `가짜 글자 대부분이 헷갈리는 글자 (${Math.round((fakeNear / fakeN) * 100)}%)`);
 
-// 글자 판
-const pika = MBB.MONS[25];
-const bd = Sp.board(pika.mv, 1, 1, rng);
-ok(bd.length === pika.mv.length && bd.some((r) => r.locked) && bd.some((r) => !r.locked), '배운 줄 + 회색 줄');
-ok(bd.filter((r) => r.locked).every((r) => r.tiles.map((t) => t.s).join('') === r.word.join('') && r.tiles.every((t) => t.real)), '회색 줄: 가짜 없이 순서대로');
-ok(bd.filter((r) => !r.locked).every((r) => r.tiles.length === r.word.length + 1 && r.tiles.filter((t) => t.real).map((t) => t.s).join('') !== r.word.join('')), '배운 줄: 가짜 1칸 + 섞임');
+// 글자 판: 모든 기술 글자 + 가짜, 10~20칸
+const ws = [[...'몸통박치기'], [...'박치기'], [...'화염방사']];
+const pl = Sp.pool(ws, 2, rng);
+const cnt = (a, x) => a.filter((y) => y === x).length;
+ok(pl.length >= 10 && pl.length <= 20, `판 크기 10~20 (${pl.length})`);
+ok(ws.every((w) => w.every((x) => cnt(pl.map((t) => t.s), x) >= cnt(w, x))), '어느 기술이든 만들 수 있음');
+ok(cnt(pl.filter((t) => t.real).map((t) => t.s), '박') === 1, '같은 글자는 한 낱말에 필요한 만큼만 (박 1칸)');
+ok(pl.filter((t) => !t.real).every((t) => !ws.flat().includes(t.s)), '가짜 글자는 기술 글자와 겹치지 않음');
+{ const big = Sp.pool([[...'몸통박치기'], [...'사이코키네시스'], [...'플레어드라이브'], [...'하이드로펌프']], 2, rng); ok(big.every((t) => t.real) && big.length <= 24, `진짜 글자가 20칸을 넘으면 가짜 없이 (${big.length})`); }
+ok(Sp.pool([[...'박치기']], 2, rng, 6, 20).length === 6, '연습: 최소 칸 수 맞춤');
 
 // 쓰기
 const words = [{ mid: 1, word: [...'몸통박치기'] }, { mid: 2, word: [...'박치기'] }, { mid: 3, word: [...'몸부림'] }];

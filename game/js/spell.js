@@ -1,6 +1,6 @@
 // 글자 배틀 (2026-12-06 사용자 결정 — 화살표 배틀 대신). DOM 모름 → node tools/test-spell.js
 // 기술 이름을 한 글자씩 눌러 쓰면 그 기술이 나간다. plan §6.2·6.3
-// - 줄 = 기술 하나. 배운 기술은 글자를 줄 안에서 섞고 헷갈리는 가짜 글자를 섞는다. 못 배운 기술은 회색(순서대로)
+// - 배운 기술 글자를 모두 한 판에 섞고(10~20칸, 매번 새로) 헷갈리는 가짜 글자를 섞는다. 기술 이름·특징은 카드로 보임
 // - 위력 = min(속도 배수, 힌트 상한) × (틀렸으면 0.5)
 (function () {
   const MBB = (window.MBB = window.MBB || {});
@@ -67,17 +67,17 @@
     return tiles;
   }
 
-  // ---------- 글자 판 ----------
-  // moves: [[mid, 배우는 레벨]], lv: 지금 레벨, nFake: 줄마다 가짜 글자 수
-  function board(moves, lv, nFake, rng) {
-    return moves.map(([mid, at]) => {
-      const w = word(mid);
-      const locked = lv < at;
-      const tiles = w.map((s, i) => ({ s, real: true, i }));
-      if (locked) return { mid, at, word: w, locked, tiles };
-      fakes(w, nFake, rng).forEach((s) => tiles.push({ s, real: false }));
-      return { mid, at, word: w, locked, tiles: scramble(tiles, rng) };
-    });
+  // ---------- 글자 판 (2026-12-06 사용자 결정: 모든 기술 글자를 한 판에 섞기) ----------
+  // words: [글자 배열] 배운 기술들. 같은 글자는 한 낱말 안에서 필요한 만큼만 (한 번에 한 기술만 쓰니까)
+  // 가짜 글자로 min~max 칸을 맞춘다. 매번 새로 섞는다
+  function pool(words, nFake, rng, min = 10, max = 20) {
+    const need = {};
+    for (const w of words) { const c = {}; w.forEach((x) => (c[x] = (c[x] || 0) + 1)); for (const x in c) need[x] = Math.max(need[x] || 0, c[x]); }
+    const tiles = [];
+    for (const x in need) for (let i = 0; i < need[x]; i++) tiles.push({ s: x, real: true });
+    const nf = Math.max(0, Math.min(Math.max(nFake, min - tiles.length), max - tiles.length));
+    fakes(Object.keys(need), nf, rng).forEach((x) => tiles.push({ s: x, real: false }));
+    return shuffle(tiles, rng);
   }
 
   // ---------- 쓰기 (누를 때마다) ----------
@@ -126,5 +126,5 @@
     return c === len ? 1.2 : Math.max(0.2, c / len);
   }
 
-  MBB.Spell = { word, numKo, split, join, confusable, fakes, syllables, scramble, shuffle, board, newInput, cands, nextOf, press, reset, PER, baseSec, speedMult, judge, finisher, stars, enemyLen, simulate };
+  MBB.Spell = { word, numKo, split, join, confusable, fakes, syllables, scramble, shuffle, pool, newInput, cands, nextOf, press, reset, PER, baseSec, speedMult, judge, finisher, stars, enemyLen, simulate };
 })();

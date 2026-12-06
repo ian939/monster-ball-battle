@@ -1,6 +1,6 @@
 // 포켓몬 센터 (2026-12-06 사용자 결정). 규칙은 js/center.js
 // params: { back: { name, params } } — 치료한 뒤 돌아갈 곳 (배틀이면 "다시 도전!")
-import { h, bgStyle, spriteSrc, resources, wait } from '../ui.js?v=2026-12-06t';
+import { h, bgStyle, spriteSrc, resources, wait } from '../ui.js?v=2026-12-06u';
 const MBB = window.MBB;
 
 export default function center(root, { go, S, app, params }) {

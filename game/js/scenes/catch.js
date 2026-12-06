@@ -1,7 +1,7 @@
 // 인형뽑기 화면 — 3D 기계 (plan §5). 좌우·앞뒤로 옮기고 잡기
-import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-06t';
-import { showOpen } from './open.js?v=2026-12-06t';
-import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-06t';
+import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-06u';
+import { showOpen } from './open.js?v=2026-12-06u';
+import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-06u';
 const MBB = window.MBB;
 const G = MBB.Gacha;
 
@@ -24,7 +24,7 @@ export default function catchScene(root, { go, S, app }) {
 
   const panel = h('aside', { class: 'panel' },
     h('div', { class: 'panel-top' }, h('button', { class: 'btn small ghost back', onclick: () => go('home') }, '◀ 집'), h('button', { class: 'btn small gold', onclick: () => go('help', { tab: 'crane', back: { name: 'catch' } }) }, '❓'), resBox),
-    msg, h('div', { class: 'mapbox' }, h('span', { class: 'label' }, '위에서 본 모습 · 어두운 볼은 위가 막혀 못 들어요'), map), startBox, timer, ctrl, shardBox);
+    msg, h('div', { class: 'mapbox' }, h('span', { class: 'label' }, '위에서 본 모습 · 어두운 볼은 못 들어요'), map), startBox, timer, ctrl, shardBox);
   root.append(h('div', { class: `scene catch ${S.settings.hand === 'left' ? 'lefty' : ''}` }, cvWrap, panel));
 
   let pay = null; // 이번 판에 낸 것 (빈 바닥이면 돌려줌)
@@ -59,7 +59,7 @@ export default function catchScene(root, { go, S, app }) {
     Store.save();
     crane.start(gold);
     if (gold) app.voice('gold');
-    say(gold ? '✨ 황금 집게! 이번엔 꼭 잡혀요!' : '◀ ▶ 는 옆, ▲ ▼ 는 앞뒤! 톡톡 누르면 조금씩 움직여요. 점이 🟢 초록이 되면 잡기!');
+    say(gold ? '✨ 황금 집게! 이번엔 꼭 잡혀요!' : '◀▶ 옆 · ▲▼ 앞뒤. 톡톡 누르면 조금씩! 점이 🟢 초록이면 잡기!');
     refresh();
   }
   function refund() {

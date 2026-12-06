@@ -22,7 +22,7 @@ with sync_playwright() as p:
     page.wait_for_function('window.__battle && __battle.menu', timeout=20000)
     ok(page.locator('.foe-box .fasttag').count() == 1 and page.locator('.me-box .fasttag').count() == 0, '빠른 상대 HP 상자에 ⚡빠름')
     ok('상대가 더 빨라요' in page.locator('.bmsg').inner_text() and '⏩' in page.locator('.bmsg').inner_text(), '"상대가 더 빨라요. ⏩ 기술은 먼저" 안내')
-    ok(page.locator('.srow .priotag.fast').count() == 1, '전광석화 줄에 ⏩')
+    ok(page.locator('.scard .priotag.fast').count() == 1, '전광석화 카드에 ⏩')
     page.screenshot(path=os.path.join(OUT, 'spd-menu.png'))
     idx = page.evaluate('__battle.menu.moves.findIndex((m) => MBB.MOVES[m].n === "전광석화")')
     # 한 차례의 사건 목록을 가로채 첫 공격이 누구 것인지 본다 (결과는 한 번에 계산되고 화면이 차례로 보여 줌)
