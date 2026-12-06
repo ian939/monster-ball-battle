@@ -26,9 +26,8 @@ def lose_battle(page):
             page.evaluate('(() => { const i = __battle.B.p.findIndex((m) => m.hp > 0); if (i >= 0 && __battle.swap) __battle.swap(i); })()')
             page.wait_for_timeout(300)
             continue
-        page.evaluate('setTimeout(() => __battle.menu.pick(0), 0)')
-        page.wait_for_function('window.__arrows && document.querySelector(".dpad.on")', timeout=15000)
-        page.evaluate('(() => { const a = __arrows; a.seq.forEach((d) => a.press(d)); })()')
+        page.evaluate('__spell.press(__spell.wrong); __battle.menu.pick(0)')
+        page.wait_for_function('!__battle.menu', timeout=5000)
     return page.evaluate('__battle.result.win')
 
 with sync_playwright() as p:

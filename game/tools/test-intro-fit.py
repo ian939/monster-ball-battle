@@ -8,7 +8,7 @@ OVER = '''(sel) => { const box = document.querySelector(sel); if (!box) return -
   box.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (!r.height || getComputedStyle(e).visibility === 'hidden') return;
     m = Math.max(m, r.bottom - Math.min(b.bottom, innerHeight), r.right - Math.min(b.right, innerWidth)); });
   return Math.round(Math.max(m, box.scrollHeight - box.clientHeight)); }'''
-STATE = '''(() => { if (window.__battle && window.__battle.result) return 'result'; if (window.__arrows) return 'arrows';
+STATE = '''(() => { if (window.__battle && window.__battle.result) return 'result';
   if (document.querySelector('.swaps')) return 'swap'; if (window.__battle && window.__battle.menu) return 'menu'; return 'wait'; })()'''
 bad = []
 with sync_playwright() as p:
@@ -29,11 +29,8 @@ with sync_playwright() as p:
         for _ in range(3000):
             st = page.evaluate(STATE)
             if st == 'result': break
-            if st == 'arrows':
-                page.wait_for_function('document.querySelector(".dpad.on")', timeout=10000)
-                page.evaluate('(() => { const a = __arrows; a.seq.forEach((d) => a.press(d === "U" ? "D" : "U")); })()')
-            elif st == 'menu':
-                page.evaluate('setTimeout(() => __battle.menu.pick(0), 0)'); page.wait_for_function('!window.__battle || !__battle.menu', timeout=5000)
+            if st == 'menu':
+                page.evaluate('__spell.press(__spell.wrong); __battle.menu.pick(0)'); page.wait_for_function('!window.__battle || !__battle.menu', timeout=5000)
             elif st == 'swap':
                 page.evaluate("(() => { const b = [...document.querySelectorAll('.swapbtn')].find(x => !x.classList.contains('off')); b && b.click(); })()")
             time.sleep(0.03)

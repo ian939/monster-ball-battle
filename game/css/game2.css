@@ -494,3 +494,62 @@
 .t-hp { width: 80%; margin-top: 3px; }
 .t-hp.down i { background: #c03030; }
 .intro.allfaint { display: flex; align-items: center; justify-content: center; }
+
+/* ---------- 글자 배틀 (2026-12-06 — 화살표 대신) ---------- */
+.scene.battle.spell-mode { --ctlh: calc(var(--vh) * 0.52 - 96px); }
+.scene.battle.spell-mode .dock { flex: 0 0 52%; }
+.scene.battle.spell-mode .field { flex: 1 1 48%; }
+.menu.spell { display: flex; gap: 10px; height: 100%; min-height: 0; }
+.menu.spell .side { width: 168px; flex: none; gap: 6px; }
+.menu.spell .side .btn { min-height: 44px; font-size: 16px; padding: 4px 8px; }
+.spad { --st: clamp(44px, calc((var(--ctlh) - 34px) / 4), 66px); flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.srows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+.srow { display: flex; align-items: center; gap: 6px; background: var(--panel); border: 2px solid var(--edge); border-left: 8px solid var(--mc); padding: 2px 6px; transition: opacity .2s; }
+.srow.locked { opacity: .55; filter: grayscale(.9); }
+.srow.dim { opacity: .35; }
+.srow.done { outline: 3px solid var(--yellow); }
+.sbadge { width: 66px; flex: none; display: flex; align-items: center; }
+.sbadge-in { display: inline-flex; align-items: center; gap: 3px; }
+.sbadge .effb, .fcard .effb { position: static; font-size: 24px; }
+.sbadge .effb.quizq { width: 32px; height: 32px; }
+.sbadge .priotag { font-size: 13px; padding: 0 3px; }
+.sbadge .mst { font-size: 11px; color: var(--yellow); }
+.slv { font-size: 14px; color: #ddd; white-space: nowrap; }
+.sname { display: none; background: #fff; color: #222; font-weight: 700; padding: 2px 8px; font-size: calc(var(--st) * 0.38); border: 2px solid var(--edge); white-space: nowrap; }
+.sname.show { display: block; }
+.stiles { display: flex; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+.stile { position: relative; width: var(--st); height: var(--st); flex: none; display: flex; align-items: center; justify-content: center; font: inherit; font-weight: 700; font-size: calc(var(--st) * 0.52);
+  background: #fffaf0; color: #222; border: 3px solid var(--edge); box-shadow: 0 3px 0 var(--edge); touch-action: manipulation; cursor: pointer; padding: 0; }
+.stile:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.srow.locked .stile { background: #9a98a8; color: #4a4858; box-shadow: none; cursor: default; }
+.stile.used { background: #c8f5d4; color: #1d6a3a; }
+.stile .sno { position: absolute; top: 0; left: 3px; font-size: 12px; color: #1d8a4a; }
+.stile.first { background: #fff2a8; box-shadow: 0 0 0 3px #ffd23f, 0 3px 0 var(--edge); }
+.stile.glow { animation: sglow .6s ease-in-out infinite alternate; }
+@keyframes sglow { to { background: #ffe066; box-shadow: 0 0 0 5px #ffb000; } }
+.stile.shake { animation: sshake .35s; background: #ffd0d0; }
+@keyframes sshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.stile.rock { background: #8a7a68; font-size: calc(var(--st) * 0.6); }
+.sbar { height: 8px; background: #3a3566; border: 2px solid var(--edge); flex: none; }
+.sbar i { display: block; height: 100%; width: 100%; background: #40c060; }
+.finbtn { animation: sglow .7s ease-in-out infinite alternate; }
+/* 필살기 받아쓰기 */
+.fpad { --st: clamp(44px, calc((var(--ctlh) - 40px) / 3), 66px); flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.fhead { font-size: clamp(15px, 2.4vh, 20px); display: flex; align-items: center; gap: 8px; }
+.fcards { display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 8px; width: 100%; }
+.fcard { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px; background: var(--panel2); border: 3px solid var(--edge); border-left: 10px solid var(--mc); color: var(--ink); font: inherit; cursor: pointer; }
+.fsay { font-size: 26px; }
+.fslots { display: flex; gap: 6px; }
+.fslot { width: var(--st); height: var(--st); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; font-size: calc(var(--st) * 0.52); background: #fff; color: #222; border: 3px dashed var(--mc); }
+.fpool { flex-wrap: wrap; }
+/* 기술 수첩 */
+.wordv { display: inline-flex; gap: 2px; margin: 0 8px; }
+.wordv i { font-style: normal; font-size: 15px; font-weight: 700; background: var(--ink); color: #2a2440; padding: 1px 5px; }
+.practice-host { --ctlh: 200px; }
+.prac { display: flex; flex-direction: column; gap: 12px; }
+.prac .row { align-items: center; gap: 12px; }
+/* 글자 칸은 또렷한 고딕 (픽셀 글꼴은 받침이 뭉개져 "불"이 "붇"처럼 보임) */
+.stile, .sname, .fslot, .wordv i { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: 0; }
+.menu.spell .side .hintbtn { display: flex; flex-direction: column; line-height: 1.1; min-height: 52px; }
+.menu.spell .side .hintbtn small { font-size: 12px; opacity: .8; }
+.practice-host .spad { --st: 68px; } .practice-host { min-height: 0; }

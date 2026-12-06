@@ -2,7 +2,7 @@
 // - 상대마다 진 횟수를 센다 (S.prog.losses[key]). 이기면 0.
 // - before(S, opp): 배틀 전·진 뒤에 보여 줄 팁 (상황에 맞는 것부터, 최대 3개)
 // - during(S, B): 배틀 도중 한 줄 팁 (지금 포켓몬에 👍 기술이 없는데 동료에게 있으면 교체 등)
-// - 같은 상대에게 3번 지면 '응원 모드' — 화살표를 30% 더 오래 보여 준다
+// - 같은 상대에게 3번 지면 '응원 모드' — 글자 쓰는 시간을 30% 더 준다
 (function () {
   const MBB = (window.MBB = window.MBB || {});
   const CHEER_AT = 3, CHEER_MUL = 1.3;
@@ -49,13 +49,13 @@
       const better = party.find((id) => !aceTypes.some((t) => MBB.typeMult(t, MBB.MONS[id].t) >= 2) && goodTypesOf(id, S.mons[id].lv, aceTypes).length);
       if (hurt && better && better !== lead) out.push({ ic: '🛡️', text: `${josa(MBB.MONS[lead].n, '은', '는')} 상대 ${aceTypes.map(T).join('·')} 기술에 아파요. 대장이 나오면 ${MBB.MONS[better].n}(으)로 🔁 교체해요!`, act: null });
     }
-    // 4) 화살표
+    // 4) 글자
     const acc = S.stats && S.stats.lastAcc;
-    if (acc != null && acc < 0.6) out.push({ ic: '🎯', text: '화살표를 많이 놓쳤어요. 내 포켓몬 → 기술 수첩에서 화살표를 미리 외워 봐요!', act: 'team' });
+    if (acc != null && acc < 0.6) out.push({ ic: '🎯', text: '글자를 많이 틀렸어요. 내 포켓몬 → 기술 수첩에서 기술 이름 쓰기를 연습해 봐요!', act: 'team' });
     // 5) 늘 쓸 수 있는 기본 팁
     out.push({ ic: '👍', text: '👍 표시가 있는 기술이 2배로 세요. 👎 기술은 피해요!', act: null });
     if (sick) out.unshift({ ic: '🏥', text: '포켓몬이 다쳤어요. 포켓몬 센터에서 치료하고 다시 도전해요!', act: 'center' });
-    if (cheer(S, opp)) out.unshift({ ic: '📣', text: '응원 모드! 이번엔 화살표를 조금 더 오래 보여 줄게요.', act: null });
+    if (cheer(S, opp)) out.unshift({ ic: '📣', text: '응원 모드! 이번엔 글자 쓰는 시간을 더 넉넉히 줄게요.', act: null });
     return out.slice(0, 3);
   }
 
@@ -74,7 +74,7 @@
     const okMv = ms.filter((m) => MBB.Battle.eff(m, foe.id) >= 1).sort((a, b) => MBB.MOVES[b].p - MBB.MOVES[a].p);
     if (weak.length && okMv.length) return { ic: '✖', text: `${josa(MBB.MOVES[(none[0] || weak[0])].n, '은', '는')} ${none.length ? '✖ 안 통해요' : '👎 약해요'}. ${josa(MBB.MOVES[okMv[0]].n, '을', '를')} 써요!` };
     if (!okMv.length) return { ic: '🔁', text: '이 상대에게는 잘 안 들어요. 다음엔 다른 타입 포켓몬을 팀에 넣어 봐요.' };
-    return { ic: '🎯', text: '화살표를 끝까지 잘 보고 외워요. 다 맞히면 ✨ 1.2배!' };
+    return { ic: '🎯', text: '기술 이름을 소리 내어 읽으며 차례로 눌러요. 모르면 💡 첫 글자!' };
   }
 
   MBB.Tips = { CHEER_AT, CHEER_MUL, key, losses, record, cheer, before, during };

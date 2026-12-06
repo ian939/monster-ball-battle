@@ -1,11 +1,11 @@
 // 내 포켓몬: 팀 꾸리기·사탕·진화·기술 수첩 (plan §8). params.back = { name, params } 돌아갈 곳
-import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-06s';
-import { runArrows, seqView } from '../arrowpad.js?v=2026-12-06s';
-import { evolveFlow } from './evolve.js?v=2026-12-06s';
+import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-06t';
+import { spellBoard, wordView, moveSrc } from '../spellpad.js?v=2026-12-06t';
+import { evolveFlow } from './evolve.js?v=2026-12-06t';
 const MBB = window.MBB;
 
 export default function team(root, { go, S, app, params }) {
-  const { Growth: Gr, Arrows: A, Store } = MBB;
+  const { Growth: Gr, Spell: Sp, Store } = MBB;
   const back = (params && params.back) || { name: 'home' };
   const teamBox = h('div', { class: 'tslots' });
   const grid = h('div', { class: 'mgrid' });
@@ -50,10 +50,10 @@ export default function team(root, { go, S, app, params }) {
     const moves = m.mv.map(([mid, at]) => {
       const mv = MBB.MOVES[mid];
       const ok = me.lv >= at;
-      const st = A.stars(S.mastery[mid] || 0);
+      const st = Sp.stars(S.mastery[mid] || 0);
       return h('div', { class: `mrow ${ok ? '' : 'locked'}` }, typeChip(mv.t),
         h('b', {}, ` ${mv.n}`), mid === m.sig ? h('span', { class: 'sigst' }, ' ★') : null,
-        ok ? seqView(A.seqFor(mid)) : h('span', { class: 'muted' }, ` Lv${at}에 배워요`),
+        ok ? wordView(mid) : h('span', { class: 'muted' }, ` Lv${at}에 배워요`),
         ok ? h('span', { class: 'mst' }, st ? '✦'.repeat(st) : '') : null,
         ok ? h('button', { class: 'btn small ghost', onclick: () => practice(mid) }, '연습') : null);
     });
@@ -65,7 +65,7 @@ export default function team(root, { go, S, app, params }) {
           h('div', { class: 'meta' }, stars(m.g), ...m.t.map(typeChip)),
           h('div', { class: 'expbar' }, h('i', { style: { width: `${(me.exp / need) * 100}%` } })), h('small', {}, `다음 레벨까지 ${need - me.exp}`),
           hasEv ? h('small', { class: 'muted' }, `진화: ${(m.ev || []).map((e) => `${MBB.MONS[e.to].n} Lv${e.lv}`).join(' / ')}`) : null),
-        h('div', { class: 'md-r' }, h('div', { class: 'label' }, '기술 수첩 — 화살표를 외워 두면 배틀에서 세져요!'), moves)),
+        h('div', { class: 'md-r' }, h('div', { class: 'label' }, '기술 수첩 — 이름을 외워 두면 배틀에서 빨리 써서 세져요!'), moves)),
       buttons: [
         inTeam ? { label: '팀에서 빼기', cls: 'ghost', onClick: act(() => { if (S.team.length > 1) S.team = S.team.filter((x) => x !== id); else toast('팀엔 한 마리는 있어야 해요'); }) }
           : { label: S.team.length < 6 ? '팀에 넣기' : '팀이 꽉 찼어요', cls: S.team.length < 6 ? 'blue' : 'off', onClick: act(() => { if (S.team.length < 6) S.team.push(id); }) },
@@ -82,13 +82,22 @@ export default function team(root, { go, S, app, params }) {
   function practice(mid) {
     const host = h('div', { class: 'practice-host' });
     const close = modal({ cls: 'practice-modal', title: `연습: ${MBB.MOVES[mid].n}`, body: host, buttons: [{ label: '그만', cls: 'ghost' }] });
-    const len = A.lengthFor(MBB.MOVES[mid].p);
-    const run = async () => {
+    // 👀 보고 쓰기(이름 보임) → 🙈 안 보고 쓰기
+    const run = (look) => {
       if (!host.isConnected) return;
-      await runArrows(host, { seq: A.seqFor(mid), showSec: A.showTime(len, 'gymA', 0, S.settings.showMul || 1), inputSec: A.inputTime(len), sfx: app.sfx, label: MBB.MOVES[mid].n });
-      if (host.isConnected) host.append(h('div', { class: 'row' }, h('button', { class: 'btn blue', onclick: run }, '한 번 더'), h('button', { class: 'btn ghost', onclick: close }, '그만')));
+      const note = h('div', { class: 'anote' }, look ? '👀 이름을 보고 차례로 눌러요' : '🙈 이름을 안 보고 써 봐요!');
+      const pad = spellBoard({ moves: [[mid, 0]], lv: 1, nFake: 1, rng: Store.rng('practice'), base: (n) => Sp.baseSec(n, 'gymA', S.settings.showMul || 1),
+        badge: () => typeChip(MBB.MOVES[mid].t), play: (l) => app.play(l, 120), sfx: app.sfx, hint: look ? 2 : 0,
+        onDone: (_, sc) => {
+          note.textContent = !sc.perfect ? '틀린 글자가 있었어요. 한 번 더 해 봐요!' : look ? '✨ 잘 썼어요! 이제 안 보고 써 볼까요?' : sc.fast ? '🔥 안 보고 빨리 썼어요! 배틀에서 1.5배!' : '🔥 안 보고 썼어요! 더 빨리 쓰면 1.5배!';
+          app.sfx(sc.perfect ? 'star' : 'wrong');
+          host.append(h('div', { class: 'row' }, h('button', { class: 'btn blue', onclick: () => run(true) }, '👀 보고 쓰기'),
+            h('button', { class: 'btn red', onclick: () => run(false) }, '🙈 안 보고 쓰기')));
+        } });
+      host.replaceChildren(h('div', { class: 'prac' }, h('div', { class: 'row' }, note, h('button', { class: 'btn small gold', onclick: () => app.play([moveSrc(mid)]) }, '🔊 이름 듣기')), pad.el));
+      window.__practice = pad;
     };
-    run();
+    run(true);
   }
 
   root.append(h('div', { class: 'scene team', style: bgStyle('lab', 0.72) },

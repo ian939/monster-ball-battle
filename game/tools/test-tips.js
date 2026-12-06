@@ -1,7 +1,7 @@
 // 지는 아이 팁 규칙 시험.  node tools/test-tips.js
 'use strict';
 const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js',
-  'js/arrows.js', 'js/growth.js', 'js/battle.js', 'js/progress.js', 'js/tips.js');
+  'js/spell.js', 'js/growth.js', 'js/battle.js', 'js/progress.js', 'js/tips.js');
 const Tp = MBB.Tips, P = MBB.Progress;
 let fail = 0, pass = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('✗ ' + m); } };

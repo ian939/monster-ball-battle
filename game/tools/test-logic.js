@@ -1,28 +1,12 @@
-// 화살표·배틀·성장·진행 규칙 시험.  node tools/test-logic.js
+// 배틀·성장·진행 규칙 시험.  node tools/test-logic.js
 'use strict';
 const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js',
-  'js/arrows.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
+  'js/spell.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
 let fail = 0, pass = 0;
 const ok = (c, msg) => { if (c) pass++; else { fail++; console.log('✗ ' + msg); } };
-const A = MBB.Arrows, Bt = MBB.Battle, Gr = MBB.Growth, P = MBB.Progress;
+const Bt = MBB.Battle, Gr = MBB.Growth, P = MBB.Progress;
 
-// ---------- 화살표 ----------
-for (const id of Object.keys(MBB.MOVES).map(Number)) {
-  const s = A.seqFor(id);
-  ok(s.length === A.lengthFor(MBB.MOVES[id].p), `기술 ${id} 길이`);
-  ok(A.valid(s), `기술 ${id} 금지 패턴 ${s.join('')}`);
-  ok(A.seqFor(id) === s && JSON.stringify(require('./load.js')('data/pokemon.js', 'js/rng.js', 'js/arrows.js').Arrows.seqFor(id)) === JSON.stringify(s), `기술 ${id} 줄이 고정이 아님`);
-}
-ok(A.lengthFor(40) === 3 && A.lengthFor(80) === 4 && A.lengthFor(90) === 5 && A.lengthFor(120) === 6, '길이 규칙');
-ok(A.score(['U', 'D', 'L'], ['U', 'D', 'L']).mult === 1.2, '완벽 ×1.2');
-ok(A.score(['U', 'D', 'L'], ['U', 'D', 'L'], true).mult === 1.5, '안 보고 완벽 ×1.5');
-ok(Math.abs(A.score(['U', 'D', 'L', 'R'], ['U', 'U', 'L', 'R']).mult - 0.75) < 1e-9, '4개 중 3개 = 0.75');
-ok(A.score(['U', 'D', 'L'], []).mult === 0.2, '하나도 못 맞히면 0.2');
-ok(A.score(['U', 'D', 'L'], ['U', 'D', 'L'], false, true).mult === 1, '힌트 보고 완벽 = 1배 (2026-12-06)');
-ok(A.score(['U', 'D', 'L', 'R'], ['U', 'D', 'L', 'U'], false, true).mult === 0.75, '힌트 보고 4개 중 3개 = 0.75');
-ok(A.stars(2) === 0 && A.stars(3) === 1 && A.stars(10) === 2 && A.stars(25) === 3, '숙련 ★');
-ok(A.showTime(5, 'gymA', 0) > A.showTime(5, 'master', 0) && A.showTime(5, 'gymA', 3) < A.showTime(5, 'gymA', 0), '보기 시간');
-console.log('예: 10만볼트', A.seqFor(85).map((d) => A.SYM[d]).join(''), '· 몸통박치기', A.seqFor(33).map((d) => A.SYM[d]).join(''));
+// 글자 배틀 규칙은 tools/test-spell.js
 
 // ---------- 배틀 ----------
 {

@@ -1,15 +1,15 @@
 // 밸런스: 아이 한 명이 처음부터 챔피언까지 가는 과정을 흉내 낸다.
-//   node tools/sim-battle.js [화살표정확도=0.7] [판마다뽑기=0.6]
+//   node tools/sim-battle.js [틀리는비율=0.3] [판마다뽑기=0.6] [필살기·퀴즈 on/off] [힌트비율=0.5]
 // 목표 (plan §14): 관장 첫 도전 승률 50~80%, 챔피언까지 배틀 60~110판 안팎.
 'use strict';
 const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js',
-  'js/arrows.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
+  'js/spell.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
 const { Battle: Bt, Growth: Gr, Progress: P, Gacha: G } = MBB;
-const ACC = Number(process.argv[2] || 0.7);
+const MISS = Number(process.argv[2] || 0.3); // 한 낱말에서 한 번이라도 틀릴 확률 (힌트 보면 절반)
 const PULL = Number(process.argv[3] || 0.6);
 const FIN = process.argv[4] !== 'off'; // 필살기·상성 퀴즈 켜기 (끄려면 4번째 인자 off)
 const QUIZ = FIN;
-const HINT = Number(process.argv[5] || 0.6); // 힌트를 보는 비율
+const HINT = Number(process.argv[5] || 0.5); // 힌트를 보는 비율 (첫 글자·이름 반반)
 const RUNS = 200;
 
 function bestMove(me, foe) {
@@ -30,19 +30,18 @@ function fight(S, opp, rng, seed) {
     }
     const me = B.p[B.pi], foe = B.e[B.ei];
     const mv = bestMove(me, foe);
-    // 아이 모델 (2026-12-06 바로 쓰기): HINT 확률로 힌트를 봄(완벽 1배), 아니면 외운 기술을 바로(정확도 +0.05, 완벽 1.5배)
-    const len = MBB.Arrows.lengthFor(MBB.MOVES[mv].p);
-    const useHint = rng() < HINT;
-    let mult = MBB.Arrows.simulate(len, useHint ? ACC : Math.min(0.98, ACC + 0.05), rng);
-    if (mult >= 1.2) mult = useHint ? 1 : 1.5;
-    // B. 필살기: 완벽 3번 모이면 다음 공격 2배 (2026-12-06)
-    const fin = (B.gauge || 0) >= 3;
-    if (fin) B.gauge = 0; else if (mult >= 1.5) B.gauge = (B.gauge || 0) + 2; else if (mult === 1 && useHint) B.gauge = (B.gauge || 0) + 1;
+    // 아이 모델 (2026-12-06 글자 배틀): 힌트 HINT(첫 글자·이름 반반), 걸린 시간 = 기본 시간 × 0.4~1.6, 틀림 MISS(힌트면 절반)
+    const hint = rng() < HINT ? (rng() < 0.5 ? 1 : 2) : 0;
+    const sc = MBB.Spell.judge({ sec: 0.4 + rng() * 1.2, base: 1, mistakes: rng() < (hint ? MISS / 2 : MISS) ? 1 : 0, hint });
+    let mult = sc.mult;
+    // F. 필살기: ⚡3칸이면 받아쓰기 (65% 성공 2배, 아니면 1배)
+    const fin = FIN && (B.gauge || 0) >= 3;
+    if (fin) { B.gauge = 0; mult = rng() < 0.65 ? 2 : 1; } else B.gauge = Math.min(3, (B.gauge || 0) + sc.gauge);
     // D. 상성 퀴즈: 새 상대마다 한 번, 👍 와 아닌 기술이 섞여 있으면 70% 로 맞혀 1.2배
     B.asked = B.asked || {};
     const ms = Gr.movesAt(me.id, me.lv), goods = ms.filter((m) => Bt.eff(m, foe.id) >= 2);
     if (QUIZ && !B.asked[B.ei] && goods.length && goods.length < ms.length) { B.asked[B.ei] = 1; if (rng() < 0.7 && Bt.eff(mv, foe.id) >= 2) mult *= 1.2; }
-    Bt.turn(B, { move: mv, mult: mult * (fin && FIN ? 2 : 1) });
+    Bt.turn(B, { move: mv, mult });
   }
   // 참가 포켓몬 id 는 배틀 시작 때 것으로 (진화하면 S.team 이 바뀐다)
   const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx].id, exp: s.exp }));
@@ -100,7 +99,7 @@ for (let run = 0; run < RUNS; run++) {
   totals.push(battles);
 }
 const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(0);
-console.log(`화살표 정확도 ${ACC}, 판마다 뽑기 ${PULL}, ${RUNS}번`);
+console.log(`틀리는 비율 ${MISS}, 힌트 ${HINT}, 판마다 뽑기 ${PULL}, ${RUNS}번`);
 console.log('상대'.padEnd(12), '첫 도전 승률', ' 팀 평균Lv', ' 몇 번째 배틀');
 for (const k of Object.keys(firstTry)) {
   const f = firstTry[k];

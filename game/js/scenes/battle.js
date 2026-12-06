@@ -1,12 +1,12 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06s';
-import { runArrows, speed } from '../arrowpad.js?v=2026-12-06s';
-import { evolveFlow } from './evolve.js?v=2026-12-06s';
-import { VFX } from '../vfx.js?v=2026-12-06s';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06t';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-06t';
+import { evolveFlow } from './evolve.js?v=2026-12-06t';
+import { VFX } from '../vfx.js?v=2026-12-06t';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
-  const { Battle: Bt, Growth: Gr, Arrows: A, Store, Progress: P } = MBB;
+  const { Battle: Bt, Growth: Gr, Store, Progress: P } = MBB;
   const opp = params.opp;
   // 체육관·리그는 지금 HP 로, 쓰러진 포켓몬은 빼고 (포켓몬 센터 js/center.js). 연습은 다치지 않음
   const Ctr = MBB.Center;
@@ -131,11 +131,18 @@ export default function battle(root, { go, S, app, params }) {
     showMon('p');
     app.sfx('pop');
     await say(`가랏, ${name(B.p[0].id)}!`);
-    if (Tips.cheer(S, opp)) await say('📣 응원 모드! 화살표를 조금 더 오래 보여 줄게요.', 1200);
+    if (Tips.cheer(S, opp)) await say('📣 응원 모드! 글자 쓰는 시간을 더 넉넉히 줄게요.', 1200);
     menu();
   }
 
-  // ---------- 3. 기술 고르기 ----------
+  // ---------- 3. 기술 쓰기 (글자 배틀 — js/spell.js, js/spellpad.js) ----------
+  const Sp = MBB.Spell;
+  const rk = opp.rule ? opp.rule.k : null; // 관장 특수 규칙 (C) — 관장전에만
+  const spellRule = { free: rk === 'calm', top: rk === 'focus' ? 1.8 : 1.5, reshuffle: rk === 'wave' || rk === 'storm', rocks: rk === 'heavy' ? 2 : 0, hintSec: rk === 'dark' ? 2 : 0 };
+  const spellMul = () => (S.settings.showMul || 1) * (Tips.cheer(S, opp) ? Tips.CHEER_MUL : 1) * (rk === 'hot' || rk === 'storm' ? 0.6 : 1);
+  const nFake = (opp.stage === 'league' || opp.stage === 'master' ? 2 : 1) + (rk === 'trick' ? 2 : 0);
+  const srng = Store.rng('spell');
+
   function menu() {
     if (!alive) return;
     const me = B.p[B.pi], foe = B.e[B.ei];
@@ -144,33 +151,54 @@ export default function battle(root, { go, S, app, params }) {
     B.quizAsked = B.quizAsked || {};
     const goods = moves.filter((m) => Bt.eff(m, foe.id) >= 2);
     const quiz = !B.quizAsked[B.ei] && goods.length && goods.length < moves.length;
-    if (quiz) B.quizAsked[B.ei] = true;
+    if (quiz) { B.quizAsked[B.ei] = true; B.quizNow = true; }
     const full = (B.gauge || 0) >= GAUGE_MAX;
     const tip = !quiz && (lostBefore || B.p.some((m) => m.hp <= 0)) ? Tips.during(S, B) : null;
-    if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술은? 맞히면 1.2배!`);
-    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기 준비 완료! '), '어떤 기술이든 고르면 위력 2배!');
-    else msg.replaceChildren(`${name(me.id)}, 무엇을 할까? `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
-    const btns = moves.map((mid) => {
-      const mv = MBB.MOVES[mid];
-      const e = Bt.eff(mid, foe.id);
-      const star = A.stars(S.mastery[mid] || 0);
-      const len = A.lengthFor(mv.p);
-      const b = h('button', { class: `mvbtn ${full ? 'finisher' : ''}`, style: { '--mc': MBB.TYPES[mv.t].c }, onclick: () => (quiz ? answerQuiz(mid) : doMove(mid, false)) },
-        h('div', { class: 'mvn' }, mv.n, mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, ' ★') : null),
-        h('div', { class: 'mvm' }, typeChip(mv.t), h('span', { class: 'dots' }, '▸'.repeat(len)), star ? h('span', { class: 'mst' }, '✦'.repeat(star)) : null,
-          Bt.prio(mid) > 0 ? h('span', { class: 'priotag fast' }, '⏩ 먼저') : Bt.prio(mid) < 0 ? h('span', { class: 'priotag slow' }, '⏪ 나중') : null),
-        quiz ? h('span', { class: 'effb quizq' }, '?') : e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null,
-        full ? h('span', { class: 'fin-badge' }, '🔥 필살기') : null);
-      const wrap = h('div', { class: 'mvwrap' }, b);
-      return wrap;
+    if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술을 써 봐요. 맞히면 1.2배!`);
+    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기 준비 완료! '), '🔥 버튼을 누르고 소리를 듣고 쓰면 2배!');
+    else msg.replaceChildren(`${name(me.id)}, 기술 이름을 써요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
+
+    const badge = (mid) => {
+      const e = Bt.eff(mid, foe.id), st = Sp.stars(S.mastery[mid] || 0);
+      return h('span', { class: 'sbadge-in' },
+        quiz ? h('span', { class: 'effb quizq' }, '?') : e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : h('span', { class: 'effb' }, ''),
+        Bt.prio(mid) > 0 ? h('span', { class: 'priotag fast' }, '⏩') : Bt.prio(mid) < 0 ? h('span', { class: 'priotag slow' }, '⏪') : null,
+        mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, '★') : null,
+        st ? h('span', { class: 'mst' }, '✦'.repeat(st)) : null);
+    };
+    const pad = spellBoard({
+      moves: MBB.MONS[me.id].mv, lv: me.lv, nFake, rng: srng, base: (n) => Sp.baseSec(n, opp.stage, spellMul()), badge,
+      play: (l) => app.play(l, 120), sfx: app.sfx, rule: spellRule, onDone: (mid, sc) => doMove(mid, sc),
     });
+    const hintLabel = () => pad.hint >= 2 ? ['💡 다 보여 줬어요', null]
+      : [pad.hint === 1 ? '💡 이름 보기' : '💡 첫 글자', h('small', {}, spellRule.free ? '위력 그대로' : pad.hint === 1 ? '1배까지' : '1.2배까지')];
+    const hintBtn = h('button', { class: 'btn small gold hintbtn', onclick: () => moreHint() }, ...hintLabel());
+    const moreHint = () => { pad.moreHint(); hintBtn.replaceChildren(...hintLabel().filter(Boolean)); hintBtn.classList.toggle('off', pad.hint >= 2); };
     const canSwap = Bt.alive(B.p).length > 1;
-    ctl.replaceChildren(h('div', { class: 'menu' }, h('div', { class: 'mvgrid' }, btns),
-      h('div', { class: 'side' },
-        gaugeEl(),
-        h('button', { class: `btn ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
-        opp.kind === 'practice' ? h('button', { class: 'btn ghost', onclick: () => go('adventure') }, '그만하기') : null)));
-    window.__battle.menu = { moves, quiz: !!quiz, pick: (i, blind) => (quiz ? answerQuiz(moves[i]) : doMove(moves[i], !!blind)) };
+    const side = h('div', { class: 'side' },
+      gaugeEl(),
+      full ? h('button', { class: 'btn red finbtn', onclick: () => openFinisher(moves) }, '🔥 필살기!') : null,
+      hintBtn,
+      h('button', { class: 'btn small ghost', onclick: () => pad.reset() }, '↩ 처음부터'),
+      h('button', { class: `btn small ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
+      opp.kind === 'practice' ? h('button', { class: 'btn small ghost', onclick: () => go('adventure') }, '그만하기') : null);
+    ctl.replaceChildren(h('div', { class: 'menu spell' }, pad.el, side));
+    root.firstChild.classList.add('spell-mode');
+    window.__spell = { press: (s) => pad.press(s), hint: () => moreHint(), get wrong() { return pad.wrong; }, seqOf: (i) => Sp.word(moves[i]), pad, rule: spellRule, nFake, base: (n) => Sp.baseSec(n, opp.stage, spellMul()) };
+    window.__battle.menu = { moves, quiz: !!quiz, pad, pick: (i) => Sp.word(moves[i]).forEach((s) => pad.press(s)), finisher: full ? () => openFinisher(moves) : null };
+  }
+
+  // 🔥 필살기 = 받아쓰기 (F)
+  function openFinisher(moves) {
+    window.__spell = null;
+    const foe = B.e[B.ei];
+    const badge = (mid) => { const e = Bt.eff(mid, foe.id); return h('span', { class: 'sbadge-in' }, typeChip(MBB.MOVES[mid].t), e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null); };
+    const fb = finisherBoard({ words: moves, badge, play: (l) => app.play(l, 120), sfx: app.sfx, rng: srng,
+      onDone: (mid, mistakes) => doMove(mid, { mult: Sp.finisher(mistakes), perfect: !mistakes, hint: 0, gauge: 0, fin: true }), onCancel: () => menu() });
+    msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기! '), '소리를 듣고 기술 이름을 써요. 안 틀리면 2배!');
+    ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl())));
+    window.__battle.menu = null;
+    window.__fin = fb;
   }
 
   // 누가 먼저 치나 (상대가 보통 기술을 쓴다고 보고)
@@ -182,68 +210,57 @@ export default function battle(root, { go, S, app, params }) {
     return h('span', { class: 'spdline' }, '⚖️ 빠르기가 같아요. 누가 먼저일까?');
   }
 
-  // ---------- B. 기 모으기 → 필살기 ----------
-  const GAUGE_MAX = 3; // 힌트 없이 완벽 = 2칸, 힌트 보고 완벽 = 1칸
+  // ---------- 필살기 게이지 ----------
+  const GAUGE_MAX = 3; // 힌트 없이 안 틀리면 2칸, 힌트 보고 안 틀리면 1칸
   const gaugeEl = () => h('div', { class: `gauge ${(B.gauge || 0) >= GAUGE_MAX ? 'full' : ''}` }, h('small', {}, '필살기'),
     h('div', { class: 'gpips' }, Array.from({ length: GAUGE_MAX }, (_, i) => h('i', { class: i < (B.gauge || 0) ? 'on' : '' }, '⚡'))));
 
-  // ---------- D. 상성 퀴즈 답 ----------
-  async function answerQuiz(mid) {
-    window.__battle.menu = null;
-    const foe = B.e[B.ei];
-    S.stats.typeQuiz = S.stats.typeQuiz || { c: 0, n: 0 };
-    S.stats.typeQuiz.n++;
-    if (Bt.eff(mid, foe.id) >= 2) {
-      S.stats.typeQuiz.c++;
-      B.quizBonus = true;
-      app.sfx('right'); app.voice('quizok');
-      pop('정답! 1.2배!', 'perfect');
-      await say(`정답! 👍 ${MBB.MOVES[mid].n} — 잘 들어요!`, 900);
-      return doMove(mid, false);
-    }
-    app.sfx('wrong');
-    const good = Gr.movesAt(B.p[B.pi].id, B.p[B.pi].lv).filter((m) => Bt.eff(m, foe.id) >= 2).map((m) => MBB.MOVES[m].n);
-    await say(`아쉬워요! 잘 듣는 기술은 ${good.join(', ')} 👍 이에요. 다시 골라 봐요!`, 1800);
-    menu();
-  }
-
-  async function doMove(mid, blind) {
-    window.__battle.menu = null;
+  // 다 썼다 → 공격. sc = Spell.judge 결과 (필살기면 fin)
+  async function doMove(mid, sc) {
+    window.__battle.menu = null; window.__spell = null; window.__fin = null;
     const mv = MBB.MOVES[mid];
-    const len = A.lengthFor(mv.p);
-    const star = A.stars(S.mastery[mid] || 0);
-    msg.textContent = `${mv.n}! 외운 화살표를 바로 눌러요. 모르면 💡 힌트!`;
-    // 관장 특수 규칙 (C) — 관장전에만
-    const rk = opp.rule ? opp.rule.k : null;
-    let seq = A.seqFor(mid);
-    if (rk === 'heavy') { const last = seq[seq.length - 1]; seq = seq.concat(A.DIRS.filter((d) => d !== last)[mid % 3]); } // 🪨 하나 더 길게
-    const showMul = (S.settings.showMul || 1) * (Tips.cheer(S, opp) ? Tips.CHEER_MUL : 1) * (rk === 'dark' ? 0.5 : rk === 'storm' ? 0.6 : 1);
-    const sc = await runArrows(ctl, {
-      seq, showSec: A.showTime(seq.length, opp.stage, star, showMul), inputSec: A.inputTime(seq.length) * (rk === 'hot' ? 0.6 : 1),
-      hintMode: true, sequential: opp.stage === 'master' || rk === 'wave' || rk === 'storm', mask: rk === 'trick' ? mid % seq.length : null, hintFree: rk === 'calm',
-      sfx: app.sfx, label: mv.n,
-    });
-    if (rk === 'focus' && sc.perfect && !sc.hint) sc.mult = 1.8; // 👊 기합 한 방
-    if (!alive) return;
-    B.arrows = B.arrows || { c: 0, n: 0 };
-    B.arrows.c += sc.correct; B.arrows.n += sc.len;
-    if (sc.perfect) {
-      const before = A.stars(S.mastery[mid] || 0);
+    const foe = B.e[B.ei];
+    let bonus = 1;
+    // D. 상성 퀴즈 답
+    if (B.quizNow) {
+      B.quizNow = false;
+      S.stats.typeQuiz = S.stats.typeQuiz || { c: 0, n: 0 };
+      S.stats.typeQuiz.n++;
+      if (Bt.eff(mid, foe.id) >= 2) { S.stats.typeQuiz.c++; bonus = 1.2; app.sfx('right'); pop('정답! 1.2배!', 'perfect'); }
+      else {
+        const good = Gr.movesAt(B.p[B.pi].id, B.p[B.pi].lv).filter((m) => Bt.eff(m, foe.id) >= 2).map((m) => MBB.MOVES[m].n);
+        await say(`👍 잘 듣는 기술은 ${good.join(', ')} 이었어요! 다음엔 그걸 써 봐요.`, 1600);
+        if (!alive) return;
+      }
+    }
+    B.spell = B.spell || { c: 0, n: 0 };
+    B.spell.n++; if (sc.perfect) B.spell.c++;
+    if (sc.perfect && !sc.hint && !sc.fin) {
+      const before = Sp.stars(S.mastery[mid] || 0);
       S.mastery[mid] = (S.mastery[mid] || 0) + 1;
       S.stats.perfect++;
-      const after = A.stars(S.mastery[mid]);
-      if (after > before) toast(`${mv.n} 숙련 ${'✦'.repeat(after)}! 힌트가 더 짧아도 돼요.`, 2600);
+      const after = Sp.stars(S.mastery[mid]);
+      if (after > before) toast(`${mv.n} 숙련 ${'✦'.repeat(after)}! 혼자서도 척척!`, 2600);
     }
-    const fin = (B.gauge || 0) >= GAUGE_MAX;
-    const bonus = B.quizBonus ? 1.2 : 1;
-    B.quizBonus = false;
-    if (fin) B.gauge = 0;
-    else if (sc.perfect) B.gauge = Math.min(GAUGE_MAX, (B.gauge || 0) + (sc.hint ? 1 : 2)); // 힌트 없이 완벽 = 2칸
-    if (!fin && sc.perfect && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 필살기 준비 완료! 다음 공격은 2배!', 2200);
-    B.my = { perfect: sc.perfect, blind: sc.perfect && !sc.hint, fin, quiz: bonus > 1 };
+    if (sc.fin) B.gauge = 0;
+    else {
+      const was = B.gauge || 0;
+      B.gauge = Math.min(GAUGE_MAX, was + sc.gauge);
+      if (was < GAUGE_MAX && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 필살기 준비 완료! 다음엔 🔥 받아쓰기로 2배!', 2200);
+    }
     window.__battle.gauge = B.gauge;
+    window.__battle.lastSc = { mid, ...sc, bonus };
+    // 결과 한 줄
+    const pct = Math.round(sc.mult * bonus * 100);
+    msg.textContent = sc.fin ? (sc.perfect ? `🔥 받아쓰기 성공! ${mv.n}! 위력 2배!` : `${mv.n}! 틀린 글자가 있어서 보통 위력이에요.`)
+      : !sc.perfect ? `${mv.n}! 틀린 글자가 있어서 위력 ${pct}%`
+      : sc.fast && !sc.hint ? `⚡ 빨라요! ${mv.n}! 위력 ${pct}%` : `${mv.n}! 위력 ${pct}%`;
+    B.my = { perfect: sc.perfect && !sc.fin, blind: sc.perfect && !sc.hint, fin: !!sc.fin, quiz: bonus > 1 };
+    await wait(700 * speed());
+    if (!alive) return;
     ctl.replaceChildren();
-    await play(Bt.turn(B, { move: mid, mult: sc.mult * bonus * (fin ? 2 : 1) }));
+    root.firstChild.classList.remove('spell-mode');
+    await play(Bt.turn(B, { move: mid, mult: sc.mult * bonus }));
     next();
   }
 
@@ -266,7 +283,7 @@ export default function battle(root, { go, S, app, params }) {
         if (my.fin) setTimeout(() => vfx.attack(mv.t, meImg, foeImg, { strong: true, eff: 1 }), 120); // 두 겹으로 크게
         await shot.contact;
         app.sfx(e.eff >= 2 ? 'grab' : 'shake');
-        if (my.perfect && !my.fin) { pop(my.blind ? '🔥 안 보고 완벽!' : '완벽!', 'perfect'); app.voice('perfect'); }
+        if (my.perfect && !my.fin) { pop(my.blind ? '✨ 혼자 썼어요!' : '완벽!', 'perfect'); app.voice('perfect'); }
         if (e.eff > 0) anim(isMe ? foeImg : meImg, 'hurt', 400);
         setHp(isMe ? 'e' : 'p', e.hp, e.max);
         await wait(300 * speed());
@@ -331,7 +348,7 @@ export default function battle(root, { go, S, app, params }) {
     const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx], exp: s.exp }));
     const rows = shares.filter((s) => S.mons[s.id]).map((s) => ({ ...s, r: Gr.addExp(s.id, S.mons[s.id], s.exp) }));
     const pr = opp.kind === 'practice' ? {} : win ? P.onWin(S, opp, rng) : P.onLose(S, opp, rng);
-    if (B.arrows && B.arrows.n) S.stats.lastAcc = +(B.arrows.c / B.arrows.n).toFixed(2);
+    if (B.spell && B.spell.n) S.stats.lastAcc = +(B.spell.c / B.spell.n).toFixed(2);
     Tips.record(S, opp, win);
     Ctr.afterBattle(S, opp, party, B, win);
     Store.save();

@@ -161,6 +161,5 @@
     return rows;
   }
 
-  // 체육관 배지 수에 따른 화살표 단계
   MBB.Progress = { CLS, GYM_REWARD, fresh, get, phase, gymOpponent, practiceOpponent, leagueOpponent, onWin, onLose, neighbors, teamAvg };
 })();

@@ -14,7 +14,7 @@ def shot(page, n):
 OVER = '''(() => { const b = document.querySelector('.help-body'); const br = b.getBoundingClientRect(); let m = document.documentElement.scrollHeight - innerHeight;
   b.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height) m = Math.max(m, r.bottom - br.bottom, br.top - r.top); });
   return Math.round(m); })()'''
-STATE = '''(() => { if (window.__evolve) return 'evolve'; if (window.__battle && window.__battle.result) return 'result'; if (window.__arrows) return 'arrows';
+STATE = '''(() => { if (window.__evolve) return 'evolve'; if (window.__battle && window.__battle.result) return 'result';
   if (document.querySelector('.swaps')) return 'swap'; if (window.__battle && window.__battle.menu) return 'menu'; return 'wait'; })()'''
 
 def lose_battle(page):
@@ -22,11 +22,8 @@ def lose_battle(page):
     for _ in range(4000):
         st = page.evaluate(STATE)
         if st == 'result': return page.evaluate('__battle.result.win')
-        if st == 'arrows':
-            page.wait_for_function('document.querySelector(".dpad.on")', timeout=10000)
-            page.evaluate('(() => { const a = __arrows; a.seq.forEach((d) => a.press(d === "U" ? "D" : "U")); })()')
-        elif st == 'menu':
-            page.evaluate('setTimeout(() => __battle.menu.pick(0), 0)')
+        if st == 'menu':
+            page.evaluate('__spell.press(__spell.wrong); __battle.menu.pick(0)')
             page.wait_for_function('!window.__battle || !__battle.menu', timeout=5000)
         elif st == 'swap':
             page.evaluate("(() => { const b = [...document.querySelectorAll('.swapbtn')].find(x => !x.classList.contains('off')); b && b.click(); })()")

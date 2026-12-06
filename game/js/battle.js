@@ -19,7 +19,7 @@
 
   const eff = (moveId, defId) => MBB.typeMult(MBB.MOVES[moveId].t, MBB.MONS[defId].t);
 
-  // 피해 (난수 0.9~1.0). mult = 화살표 배수
+  // 피해 (난수 0.9~1.0). mult = 글자 배틀 배수
   function damage(att, def, moveId, mult, rng) {
     const mv = MBB.MOVES[moveId];
     const A = mv.c === 'p' ? att.st.atk : att.st.spa;
@@ -44,7 +44,7 @@
   function enemyMult(B, moveId) {
     const [lo, hi] = B.acc;
     const acc = lo + B.rng() * (hi - lo);
-    return MBB.Arrows.simulate(MBB.Arrows.lengthFor(MBB.MOVES[moveId].p), acc, B.rng);
+    return MBB.Spell.simulate(MBB.Spell.enemyLen(MBB.MOVES[moveId].p), acc, B.rng);
   }
 
   // player/enemy: [{id, lv, hpMul?}]

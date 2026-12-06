@@ -1,6 +1,6 @@
 // 🔒 부모 모드 — 5탭: 기록 · 코인·보상 · 난이도·설정 · 놀이 시간 · 저장·초기화
 // 되돌릴 수 없는 일은 모두 글자를 직접 써야 실행 (typedConfirm)
-import { h, toast, typedConfirm } from '../ui.js?v=2026-12-06s';
+import { h, toast, typedConfirm } from '../ui.js?v=2026-12-06t';
 const MBB = window.MBB;
 
 const TABS = [['rec', '① 기록'], ['coin', '② 코인·보상'], ['set', '③ 난이도·설정'], ['time', '④ 놀이 시간'], ['data', '⑤ 저장·초기화']];
@@ -44,7 +44,7 @@ export default function parent(root, { go, S, app, params }) {
       sec('오늘', h('p', {}, `놀이 시간 ${Math.round(play().sec / 60)}분${S.settings.dailyMin ? ` / ${S.settings.dailyMin + play().extra}분` : ' (제한 없음)'}`),
         h('p', {}, `퀴즈 코인 판 ${rounds}/${S.settings.quizRounds == null ? 3 : S.settings.quizRounds || '∞'}`), h('p', {}, `코인 ${S.coins} · 🎟 ${S.tickets.free} · ✨ ${S.tickets.gold} · 🍬 ${S.candy}`)),
       sec('게임 진행', h('p', {}, where), h('p', {}, `배틀 ${S.stats.battles}번 · 이긴 판 ${S.stats.wins}번`), h('p', {}, `도감 ${dexN}/649 · 가진 포켓몬 ${Object.keys(S.mons).length}마리`),
-        h('p', {}, `상성 퀴즈 ${pct(tq.c, tq.n)} · 완벽 입력 ${S.stats.perfect}번`), h('p', {}, `최근 화살표 정확도 ${S.stats.lastAcc != null ? Math.round(S.stats.lastAcc * 100) + '%' : '-'}`)),
+        h('p', {}, `상성 퀴즈 ${pct(tq.c, tq.n)} · 완벽 입력 ${S.stats.perfect}번`), h('p', {}, `최근 글자 배틀 안 틀린 비율 ${S.stats.lastAcc != null ? Math.round(S.stats.lastAcc * 100) + '%' : '-'}`)),
       sec('과목별 실력', h('table', { class: 'ptable' }, h('tr', {}, h('th', {}, '과목'), h('th', {}, '기준 단계'), h('th', {}, '레벨'), h('th', {}, '정답률'), h('th', {}, '스탬프')), ...subjRows)),
       sec('최근 퀴즈', hist.length ? h('table', { class: 'ptable' }, ...hist) : h('p', { class: 'muted' }, '아직 없어요')),
       sec('최근 뽑기', pulls.length ? h('div', { class: 'row' }, ...pulls) : h('p', { class: 'muted' }, '아직 없어요')));
@@ -79,7 +79,7 @@ export default function parent(root, { go, S, app, params }) {
       }), 'ghost')));
     return h('div', { class: 'pcol' },
       sec('뽑기 난이도 (맞추는 범위 ×1.15 / ×1 / ×0.85)', pick(S.settings.craneDiff, [['easy', '쉬움'], ['normal', '보통'], ['hard', '어려움']], (v, n) => { S.settings.craneDiff = v; save(`뽑기 난이도: ${n}`); })),
-      sec('배틀 화살표 보기 시간 (길수록 쉬워요)', pick(S.settings.showMul || 1, [[0.7, '×0.7'], [1, '×1'], [1.5, '×1.5'], [2, '×2']], (v, n) => { S.settings.showMul = v; save(`보기 시간 ${n}`); })),
+      sec('배틀 글자 쓰는 시간 (길수록 쉬워요)', pick(S.settings.showMul || 1, [[0.7, '×0.7'], [1, '×1'], [1.5, '×1.5'], [2, '×2']], (v, n) => { S.settings.showMul = v; save(`글자 시간 ${n}`); })),
       sec('소리', pick(S.settings.sound === false ? 'off' : 'on', [['on', '🔊 켜기'], ['off', '🔇 끄기']], (v) => { S.settings.sound = v === 'on'; app.setMuted(!S.settings.sound); save(v === 'on' ? '소리 켬' : '소리 끔'); })),
       sec('뽑기 조작 버튼 위치', pick(S.settings.hand, [['right', '오른쪽'], ['left', '왼쪽']], (v, n) => { S.settings.hand = v; save(`조작 버튼: ${n}`); })),
       sec(`진행 위치 바꾸기 — 지금: ${{ gym: '체육관', league: '월드 챔피언십', master: '마스터즈 에이트', champion: '챔피언' }[P.phase(S)]} · 배지 ${P.get(S).badges}개 ("바꾸기" 라고 써야 실행)`, progRow));

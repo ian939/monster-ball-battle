@@ -27,7 +27,6 @@ def shot(page, name):
 STATE = '''(() => {
   if (window.__evolve) return 'evolve';
   if (window.__battle && window.__battle.result) return 'result';
-  if (window.__arrows) return 'arrows';
   if (document.querySelector('.swaps')) return 'swap';
   if (window.__battle && window.__battle.menu) return 'menu';
   return 'wait';
@@ -35,27 +34,18 @@ STATE = '''(() => {
 
 
 def auto_battle(page, perfect=True, shots_prefix=None, max_steps=400):
-    """배틀 시작부터 결과 창까지. 화살표는 정답(perfect) 또는 일부러 틀림."""
+    """배틀 시작부터 결과 창까지. 글자는 바로(perfect) 또는 한 번 틀리고."""
     page.click('.start')
     took = set()
     for _ in range(max_steps * 10):
         st = page.evaluate(STATE)
         if st == 'result':
             return page.evaluate('__battle.result.win')
-        if st == 'arrows':
-            if shots_prefix and 'arrows' not in took:
-                time.sleep(0.05); shot(page, f'{shots_prefix}-arrows-show'); took.add('arrows')
-            page.wait_for_function('document.querySelector(".dpad.on")', timeout=10000)
-            if shots_prefix and 'input' not in took:
-                shot(page, f'{shots_prefix}-arrows-input'); took.add('input')
-            page.evaluate('(p) => { const a = __arrows; a.seq.forEach((d) => a.press(p ? d : (d === "U" ? "D" : "U"))); }', perfect)
-            if shots_prefix and 'scored' not in took:
-                time.sleep(0.05); shot(page, f'{shots_prefix}-arrows-done'); took.add('scored')
-        elif st == 'menu':
+        if st == 'menu':
             if shots_prefix and 'menu' not in took:
                 shot(page, f'{shots_prefix}-menu'); took.add('menu')
             n = page.evaluate('__battle.menu.moves.length')
-            page.evaluate(f'setTimeout(() => __battle.menu.pick({n - 1}), 0)')
+            page.evaluate(f'(p) => {{ if (!p) __spell.press(__spell.wrong); __battle.menu.pick({n - 1}); }}', perfect)
             page.wait_for_function('!window.__battle || !__battle.menu', timeout=5000)
         elif st == 'swap':
             page.evaluate('''(() => { const b = [...document.querySelectorAll('.swapbtn')].find(x => !x.classList.contains('off')); b && b.click(); })()''')

@@ -1,6 +1,6 @@
 // HP 유지·포켓몬 센터 규칙 시험.  node tools/test-center.js
 'use strict';
-const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js', 'js/arrows.js', 'js/growth.js', 'js/battle.js', 'js/progress.js', 'js/center.js');
+const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js', 'js/spell.js', 'js/growth.js', 'js/battle.js', 'js/progress.js', 'js/center.js');
 const C = MBB.Center, Bt = MBB.Battle;
 let fail = 0, pass = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('✗ ' + m); } };
