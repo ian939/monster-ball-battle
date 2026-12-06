@@ -51,11 +51,11 @@
     }
     // 4) 글자
     const acc = S.stats && S.stats.lastAcc;
-    if (acc != null && acc < 0.6) out.push({ ic: '🎯', text: '글자를 많이 틀렸어요. 내 포켓몬 → 기술 수첩에서 기술 이름 쓰기를 연습해 봐요!', act: 'team' });
+    if (acc != null && acc < 0.6) out.push({ ic: '🎯', text: '많이 틀렸어요. 💡 힌트를 써도 괜찮아요. 천천히 맞혀 봐요!', act: 'team' });
     // 5) 늘 쓸 수 있는 기본 팁
     out.push({ ic: '👍', text: '👍 표시가 있는 기술이 2.5배로 세요. 👎 기술은 피해요!', act: null });
     if (sick) out.unshift({ ic: '🏥', text: '포켓몬이 다쳤어요. 포켓몬 센터에서 치료하고 다시 도전해요!', act: 'center' });
-    if (cheer(S, opp)) out.unshift({ ic: '📣', text: '응원 모드! 이번엔 글자 쓰는 시간을 더 넉넉히 줄게요.', act: null });
+    if (cheer(S, opp)) out.unshift({ ic: '📣', text: '응원 모드! 이번엔 시간을 더 넉넉히 줄게요.', act: null });
     return out.slice(0, 3);
   }
 

@@ -26,7 +26,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(URL)
     # 파이리 Lv12 (못 배운 기술이 있음) vs 풀 타입 상대 (뚜벅쵸·이상해씨) — 퀴즈가 꼭 나오는 판
-    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, mons: {4: {lv: 30, exp: 0}}, team: [4], dex: {4: {n: 1}}}))')
+    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {battleMode: "letter"}, mons: {4: {lv: 30, exp: 0}}, team: [4], dex: {4: {n: 1}}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     page.evaluate('''__T.go("battle", { opp: { kind: "practice", n: "시험 트레이너", sprite: "youngster", team: [{ id: 43, lv: 20, hpMul: 3 }, { id: 1, lv: 20, hpMul: 8 }],
         acc: [0.1, 0.2], ai: 1, stage: "gymA", party: 3, hi: "시험!", bye: "끝!", bg: "grass" } })''')

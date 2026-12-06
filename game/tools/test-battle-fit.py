@@ -15,7 +15,7 @@ with sync_playwright() as p:
     for w, hh in [(1180, 740), (1080, 740), (1024, 690), (1180, 820)]:
         page = b.new_page(viewport={'width': w, 'height': hh}, has_touch=True)
         page.goto(URL)
-        page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, mons: {6: {lv: 90, exp: 0}, 4: {lv: 50, exp: 0}}, team: [6, 4], dex: {6: {n: 1}}}))')
+        page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {battleMode: "letter"}, mons: {6: {lv: 90, exp: 0}, 4: {lv: 50, exp: 0}}, team: [6, 4], dex: {6: {n: 1}}}))')
         page.reload(); page.wait_for_selector('.scene.home')
         page.evaluate('''__T.go("battle", { opp: { kind: "practice", n: "시험", sprite: "youngster", team: [{ id: 74, lv: 20, hpMul: 5 }], acc: [0.1, 0.2], ai: 1, stage: "master", party: 3, hi: "!", bye: "!", bg: "rock" } })''')
         page.wait_for_selector('.start'); page.click('.start')

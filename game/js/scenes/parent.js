@@ -1,6 +1,6 @@
 // 🔒 부모 모드 — 5탭: 기록 · 코인·보상 · 난이도·설정 · 놀이 시간 · 저장·초기화
 // 되돌릴 수 없는 일은 모두 글자를 직접 써야 실행 (typedConfirm)
-import { h, toast, typedConfirm } from '../ui.js?v=2026-12-06v';
+import { h, toast, typedConfirm } from '../ui.js?v=2026-12-07a';
 const MBB = window.MBB;
 
 const TABS = [['rec', '① 기록'], ['coin', '② 코인·보상'], ['set', '③ 난이도·설정'], ['time', '④ 놀이 시간'], ['data', '⑤ 저장·초기화']];
@@ -79,7 +79,8 @@ export default function parent(root, { go, S, app, params }) {
       }), 'ghost')));
     return h('div', { class: 'pcol' },
       sec('뽑기 난이도 (맞추는 범위 ×1.15 / ×1 / ×0.85)', pick(S.settings.craneDiff, [['easy', '쉬움'], ['normal', '보통'], ['hard', '어려움']], (v, n) => { S.settings.craneDiff = v; save(`뽑기 난이도: ${n}`); })),
-      sec('배틀 글자 쓰는 시간 (길수록 쉬워요)', pick(S.settings.showMul || 1, [[0.7, '×0.7'], [1, '×1'], [1.5, '×1.5'], [2, '×2']], (v, n) => { S.settings.showMul = v; save(`글자 시간 ${n}`); })),
+      sec('배틀 방식 — 기술을 쓰는 방법', pick(S.settings.battleMode || 'sentence', [['sentence', '📝 문장 맞추기 (도감 문장 순서)'], ['letter', '🔤 글자 찾기 (기술 이름)']], (v, n) => { S.settings.battleMode = v; save(`배틀 방식: ${n}`); })),
+      sec('배틀 시간 (길수록 쉬워요)', pick(S.settings.showMul || 1, [[0.7, '×0.7'], [1, '×1'], [1.5, '×1.5'], [2, '×2']], (v, n) => { S.settings.showMul = v; save(`글자 시간 ${n}`); })),
       sec('관장을 이기면 퀴즈 한 판을 해야 다음 배틀 (끄면 계속 배틀 가능)', pick(S.settings.quizGate === false ? 'off' : 'on', [['on', '켜기'], ['off', '끄기']], (v) => { S.settings.quizGate = v === 'on'; if (v === 'off') delete S.quizGate; save(v === 'on' ? '관장 뒤 퀴즈 켬' : '관장 뒤 퀴즈 끔'); })),
       sec('소리', pick(S.settings.sound === false ? 'off' : 'on', [['on', '🔊 켜기'], ['off', '🔇 끄기']], (v) => { S.settings.sound = v === 'on'; app.setMuted(!S.settings.sound); save(v === 'on' ? '소리 켬' : '소리 끔'); })),
       sec('뽑기 조작 버튼 위치', pick(S.settings.hand, [['right', '오른쪽'], ['left', '왼쪽']], (v, n) => { S.settings.hand = v; save(`조작 버튼: ${n}`); })),

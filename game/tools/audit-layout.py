@@ -85,6 +85,9 @@ def go(page, name, params='{}'):
 
 def battle_menu(page):
     go(page, 'battle', '{ opp: MBB.Progress.gymOpponent(3, 1) }'); page.wait_for_selector('.scene.battle .intro'); time.sleep(0.3)
+def letter(page):
+    page.evaluate('(() => { const s = __T.S(); s.settings.battleMode = "letter"; __T.save(); })()')
+
 def to_menu(page):
     battle_menu(page); page.click('.start'); page.wait_for_function('window.__battle && __battle.menu', timeout=20000)
 
@@ -125,9 +128,15 @@ STATES = [
     ('adventure-league', lambda p: (p.evaluate('(() => { const s = __T.S(); s.prog.badges = 8; __T.save(); })()'), go(p, 'adventure'))),
     ('battle-intro', battle_menu),
     ('battle-menu', to_menu),
-    ('battle-hint', lambda p: (to_menu(p), p.evaluate('__spell.hint(); __spell.hint()'))),
-    ('battle-finisher', lambda p: (to_menu(p), p.evaluate('(() => { __battle.B.gauge = 3; })()'), p.evaluate('__battle.menu.finisher()'), time.sleep(0.2))),
-    ('battle-finisher-spell', lambda p: (to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), p.locator('.fcard').first.click(), time.sleep(0.2))),
+    # 📝 문장 맞추기 (기본)
+    ('battle-sent', lambda p: (to_menu(p), p.locator('.scard.pick:not([disabled])').last.click(), time.sleep(0.2))),
+    ('battle-sent-hint', lambda p: (to_menu(p), p.locator('.scard.pick:not([disabled])').last.click(), p.evaluate('__spell.hint(); __spell.hint()'))),
+    ('battle-finisher', lambda p: (to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), time.sleep(0.2))),
+    ('battle-finisher-sent', lambda p: (to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), p.locator('.sentpad .scard.pick').first.click(), time.sleep(0.2))),
+    # 🔤 글자 찾기 (부모 모드에서 고름)
+    ('battle-letter', lambda p: (letter(p), to_menu(p))),
+    ('battle-letter-hint', lambda p: (letter(p), to_menu(p), p.evaluate('__spell.hint(); __spell.hint()'))),
+    ('battle-letter-finisher', lambda p: (letter(p), to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), p.locator('.fcard').first.click(), time.sleep(0.2))),
     ('battle-swap', lambda p: (to_menu(p), p.click('.side .btn:has-text("교체")'), time.sleep(0.2))),
     ('quiz', lambda p: go(p, 'quiz')),
     ('quiz-stamps', lambda p: (go(p, 'quiz'), p.click('.btn:has-text("스탬프판")'))),

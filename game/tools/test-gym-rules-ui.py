@@ -39,7 +39,7 @@ with sync_playwright() as p:
     page = b.new_page(viewport={'width': 1180, 'height': 820}, has_touch=True)
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(URL)
-    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, mons: {6: {lv: 60, exp: 0}}, team: [6], dex: {6: {n: 1}}}))')
+    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {battleMode: "letter"}, mons: {6: {lv: 60, exp: 0}}, team: [6], dex: {6: {n: 1}}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     base4 = page.evaluate('MBB.Spell.baseSec(4, "gymA")')
 
