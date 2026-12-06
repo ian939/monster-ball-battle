@@ -54,6 +54,9 @@ ok(run((s) => s <= 4) === 4, '4단계까지 아는 아이 = 4');
   ok(Qz.roundEnd(Q2, null, null, 10, 10, 3, 'e').coins === 4, '다음 날이면 다시 받음');
   ok(Qz.roundEnd(Q2, null, null, 10, 9, 3, 'f').coins === 0, '10문제를 다 안 풀면 0');
   ok(Qz.roundEnd(Qz.state({}), null, null, 10, 10, 0, 'd').coins === 4, '제한 없음 설정');
+  // 🍬 사탕 (2026-12-06): 코인 판에서 8개 이상 2, 그 밖 1, 연습판·다 안 풀면 0
+  ok(coins.map((x) => x.candy).join() === '2,2,2,0', '사탕: 코인 판마다 2개(10개 맞힘), 연습판 0');
+  { const Q3 = Qz.state({}); ok(Qz.roundEnd(Q3, null, null, 7, 10, 0, 'd').candy === 1 && Qz.roundEnd(Q3, null, null, 8, 10, 0, 'd').candy === 2 && Qz.roundEnd(Q3, null, null, 10, 9, 0, 'd').candy === 0, '사탕: 7개 1 · 8개 2 · 다 안 풀면 0'); }
   // 스탬프판
   const S3 = {}; const Q3 = Qz.state(S3); Q3.stamps.english = 65;
   const b3 = Qz.board(Q3, 'english');

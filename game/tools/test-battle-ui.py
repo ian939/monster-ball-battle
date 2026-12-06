@@ -62,6 +62,7 @@ with sync_playwright() as p:
     # 틀리면 반, 안 들어감
     wait_menu(page)
     if page.evaluate('!__battle.result'):
+        ok(page.locator('.scard .sc-tired').count() == 1 and '70%' in page.locator('.scard .sc-tired').inner_text(), '방금 쓴 기술 카드에 😮‍💨 70% (연달아 쓰면 지침)')
         gi = max(range(len(moves)), key=lambda i: moves[i])
         page.evaluate('__spell.press(__spell.wrong)')
         ok(page.locator('.stile.shake').count() == 1 and page.locator('.stile.used').count() == 0, '틀린 글자: 흔들리고 안 들어감')

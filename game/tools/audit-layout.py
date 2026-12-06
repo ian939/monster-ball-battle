@@ -8,6 +8,7 @@
   spill : 높이가 정해진 상자에서 글자가 흘러넘쳐 다른 것과 겹침
   off   : 스크롤도 안 되는데 화면 밖으로 나감
   scroll: 아이 화면인데 스크롤해야 보임 (목록·부모 화면 빼고)
+  stretch: 그림이 원래 비율과 다르게 늘어남
   small : 누르는 것이 44px 보다 작음 (일곱 살 손가락)"""
 import sys, os, json, time
 sys.stdout.reconfigure(encoding='utf-8')
@@ -32,6 +33,15 @@ AUDIT = r'''(() => {
   const clipper = (e) => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x);
       if (/(hidden|clip)/.test(s.overflowY + s.overflowX)) return x; } return null; };
   const skip = (e) => e.closest('.toast, canvas, .rays, .field, .stage3d, .bspr') ;
+  // stretch: 그림(img·canvas)이 원래 비율과 다르게 늘어남 (object-fit 으로 맞춘 건 괜찮음)
+  for (const e of document.querySelectorAll('img, canvas')) {
+    if (!vis(e)) continue;
+    const r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8) continue;
+    const s = getComputedStyle(e); if (s.objectFit && s.objectFit !== 'fill') continue;
+    const nw = e.naturalWidth || e.width, nh = e.naturalHeight || e.height; if (!nw || !nh) continue;
+    const d = (r.width / r.height) / (nw / nh);
+    if (Math.abs(d - 1) > 0.04) out.push(['stretch', desc(e) + ' ' + (e.getAttribute('src') || '').split('/').pop().slice(0, 20), `${Math.round(r.width)}×${Math.round(r.height)} (원래 ${nw}×${nh}, ${d > 1 ? '가로' : '세로'}로 ${Math.round(Math.abs(d - 1) * 100)}%)`]);
+  }
   for (const e of document.querySelectorAll('body *')) {
     if (skip(e) || !vis(e)) continue;
     const r = e.getBoundingClientRect();
@@ -127,11 +137,11 @@ STATES = [
     ('quiz-science', lambda p: quiz_q(p, 'science', True)),
     ('battle-win', lambda p: finish_battle(p, True)),
     ('battle-lose', lambda p: finish_battle(p, False)),
+    ('adventure-gate', lambda p: (p.evaluate('(() => { const s = __T.S(); s.quizGate = true; __T.save(); })()'), go(p, 'adventure'))),
     ('adventure-master', lambda p: (p.evaluate('(() => { const s = __T.S(); s.prog.badges = 8; s.prog.league = { cls: "master", rank: 8, wins: 0 }; s.prog.master = 1; __T.save(); })()'), go(p, 'adventure'))),
     ('battle-practice', lambda p: (go(p, 'battle', '{ opp: MBB.Progress.practiceOpponent(__T.S(), MBB.Store.rng("a")) }'), p.wait_for_selector('.scene.battle .intro'))),
     ('timeup', lambda p: (p.evaluate('(() => { const s = __T.S(); s.settings.dailyMin = 1; __T.save(); __timeUpTest.tick(999); })()'), go(p, 'home'))),
-    ('center', lambda p: (p.evaluate('(() => { const s = __T.S(); MBB.Center.setHp(s, 6, 0); MBB.Center.setHp(s, 25, 3); s.freeHeal = true; __T.save(); })()'), go(p, 'center'))),
-    ('center-quiz', lambda p: (p.evaluate('(() => { const s = __T.S(); MBB.Center.setHp(s, 6, 0); __T.save(); })()'), go(p, 'center'), p.click('.pc-opt.quiz'), p.wait_for_selector('.qz-opt'))),
+    ('center', lambda p: (p.evaluate('(() => { const s = __T.S(); MBB.Center.setHp(s, 6, 0); MBB.Center.setHp(s, 7, 0); MBB.Center.setHp(s, 25, 3); __T.save(); })()'), go(p, 'center'))),
     ('ending', lambda p: go(p, 'ending')),
     ('open', lambda p: (go(p, 'home'), p.evaluate(f'void import("./js/scenes/open.js?v=" + APP_VERSION).then((m) => {{ m.showOpen({{ id: 150, kind: "master", grade: 5, candy: 3 }}, {STUB}, {{ again: false, dex: {{}} }}); }})'), time.sleep(4))),
     ('evolve', lambda p: (go(p, 'home'), p.evaluate(f'void import("./js/scenes/evolve.js?v=" + APP_VERSION).then((m) => {{ m.evolveFlow(__T.S(), 4, {STUB}); }})'), time.sleep(1))),

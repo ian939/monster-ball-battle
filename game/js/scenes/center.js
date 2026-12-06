@@ -1,10 +1,11 @@
-// 포켓몬 센터 (2026-12-06 사용자 결정). 규칙은 js/center.js
+// 포켓몬 센터. 규칙은 js/center.js
+// 2026-12-06 두 번째 결정: 다친 포켓몬(HP 남음)은 공짜로 모두 치료, 쓰러진 포켓몬(HP 0)은 한 마리에 코인 1개. 다음 날 자동 회복
 // params: { back: { name, params } } — 치료한 뒤 돌아갈 곳 (배틀이면 "다시 도전!")
-import { h, bgStyle, spriteSrc, resources, wait } from '../ui.js?v=2026-12-06u';
+import { h, bgStyle, spriteSrc, resources, wait } from '../ui.js?v=2026-12-06v';
 const MBB = window.MBB;
 
 export default function center(root, { go, S, app, params }) {
-  const C = MBB.Center, Qz = MBB.Quiz, Store = MBB.Store;
+  const C = MBB.Center, Store = MBB.Store;
   const back = (params && params.back) || { name: 'adventure' };
   const backLabel = back.name === 'battle' ? '⚔️ 다시 도전!' : back.name === 'home' ? '◀ 집' : '◀ 모험 지도';
   const resBox = h('div', {});
@@ -17,93 +18,50 @@ export default function center(root, { go, S, app, params }) {
   const list = () => [...new Set([...S.team.filter((id) => S.mons[id]), ...C.hurt(S)])];
   const hpRow = (id) => {
     const hp = C.hp(S, id), max = C.maxHp(S, id), pct = (hp / max) * 100;
-    return h('div', { class: `pc-mon ${hp <= 0 ? 'down' : ''}` },
+    const down = hp <= 0, can = S.coins >= C.PRICE;
+    return h('div', { class: `pc-mon ${down ? 'down' : ''}`, 'data-id': id },
       h('img', { src: spriteSrc(id, 'still'), alt: '' }),
       h('div', { class: 'pc-mi' }, h('b', {}, MBB.MONS[id].n), h('span', {}, ` Lv${S.mons[id].lv}`),
         h('div', { class: 'hpt' }, h('i', { style: { width: `${pct}%` }, class: pct > 50 ? 'g' : pct > 20 ? 'y' : 'r' })),
-        h('small', {}, hp <= 0 ? '😵 쓰러졌어요' : `HP ${hp} / ${max}`)));
+        h('small', {}, down ? '😵 쓰러졌어요' : `HP ${hp} / ${max}`)),
+      down ? h('button', { class: `btn small ${can ? 'gold' : 'off'} pc-rev`, disabled: !can, onclick: () => revive(id) }, h('i', { class: 'ic-coin' }), ` ${C.PRICE} 살리기`) : null);
   };
 
   function menu(msg) {
     resBox.replaceChildren(resources(S));
-    const sick = C.hurt(S).length > 0;
+    const sore = C.sore(S).length, down = C.down(S).length;
     const opt = (cls, ic, title, sub, on, fn) => h('button', { class: `pc-opt ${cls} ${on ? '' : 'off'}`, disabled: !on, onclick: fn },
       h('span', { class: 'pc-ic' }, ic), h('span', {}, h('b', {}, title), h('small', {}, sub)));
+    const nurse = msg || (sore || down ? (down ? '쓰러진 포켓몬은 코인 1개로 살릴 수 있어요.' : '다친 포켓몬이 있네요. 치료해 줄까요?') : '모두 건강해요! 💚');
     body.replaceChildren(h('div', { class: 'pc-wrap' },
-      h('div', { class: 'pc-left' }, h('div', { class: 'pc-nurse' }, msg || (sick ? '다친 포켓몬이 있네요. 치료해 줄까요?' : '모두 건강해요! 💚')),
-        h('div', { class: 'pc-mons' }, list().map(hpRow))),
+      h('div', { class: 'pc-left' }, h('div', { class: 'pc-nurse' }, nurse), h('div', { class: 'pc-mons' }, list().map(hpRow))),
       h('div', { class: 'pc-right' },
-        sick ? [
-          S.freeHeal ? opt('free', '🎁', '무료 치료', '아까 졌으니까 이번엔 공짜!', true, () => heal('free')) : null,
-          opt('quiz', '✏️', '퀴즈 1문제 맞히고 치료', '맞히면 공짜! 틀리면 다른 문제로 다시', true, () => ask()),
-          opt('coin', '🪙', `코인 ${C.PRICE}개로 치료`, S.coins >= C.PRICE ? `지금 코인 ${S.coins}개` : '코인이 모자라요', S.coins >= C.PRICE, () => heal('coin')),
-        ] : null,
+        sore ? opt('free', '💚', `다친 포켓몬 ${sore}마리 치료`, '공짜예요!', true, healSore) : null,
+        down ? opt('coin', '🪙', `쓰러진 포켓몬 ${down}마리 살리기`, `한 마리에 코인 ${C.PRICE}개 · 지금 코인 ${S.coins}개`, S.coins >= C.PRICE * down, reviveAll) : null,
+        down && S.coins < C.PRICE * down ? h('div', { class: 'pc-note' }, S.coins ? `코인이 ${S.coins}개라 ${S.coins}마리만 살릴 수 있어요. 왼쪽에서 골라요!` : '✏️ 퀴즈를 풀면 코인을 받아요!') : null,
         h('div', { class: 'pc-note' }, '🌙 내일이 되면 모두 저절로 나아요.'),
         h('div', { class: 'pc-note' }, '🏋️ 연습 배틀은 다치지 않아요.'),
-        h('button', { class: `btn big ${sick ? 'ghost' : 'red'} pc-back`, onclick: () => go(back.name, back.params) }, backLabel))));
+        down && !S.coins ? h('button', { class: 'btn ghost', onclick: () => go('quiz') }, '✏️ 퀴즈 하러 가기') : null,
+        h('button', { class: `btn big ${sore || down ? 'ghost' : 'red'} pc-back`, onclick: () => go(back.name, back.params) }, backLabel))));
   }
 
-  async function heal(how) {
-    if (!C.heal(S, how)) return;
+  async function done(text) {
     Store.save();
     app.sfx('fanfare');
-    body.querySelectorAll('.pc-opt').forEach((b) => (b.disabled = true));
+    body.querySelectorAll('.pc-opt, .pc-rev').forEach((b) => (b.disabled = true));
     body.querySelector('.pc-mons').classList.add('healing');
     await wait(900);
-    menu('🎶 다 나았어요! 포켓몬들이 힘이 넘쳐요!');
+    menu(text);
+  }
+  function healSore() { const n = C.healSore(S); if (n) done(`🎶 ${n}마리 다 나았어요! (공짜)`); }
+  function revive(id) { if (C.revive(S, id)) { app.sfx('coin'); done(`✨ ${MBB.MONS[id].n}이(가) 다시 일어났어요!`); } }
+  function reviveAll() {
+    let n = 0;
+    for (const id of C.down(S)) if (C.revive(S, id)) n++;
+    if (n) { app.sfx('coin'); done(`✨ ${n}마리가 다시 일어났어요!`); }
   }
 
-  // 퀴즈 1문제 (코인·스탬프·돌아가며 하기에는 안 들어감)
-  const rng = Store.rng('quiz');
-  let lastId = null;
-  function ask(again) {
-    const Q = Qz.state(S);
-    const keys = Qz.KEYS.filter((k) => Q.subj[k].base && Qz.pool(k, Qz.stageOf(Q, k, 1)).length);
-    const k = (keys.length ? keys : Qz.KEYS)[Math.floor(rng() * (keys.length || Qz.KEYS.length))];
-    const stage = Q.subj[k].base ? Qz.stageOf(Q, k, Q.subj[k].open) : 1;
-    const q = Qz.question({ ...Q, wrong: [] }, k, stage, rng, lastId);
-    lastId = q.id;
-    const s = Qz.SUBJ[q.subj];
-    const picEl = q.svg ? h('div', { class: 'qz-svg', html: q.svg }) : q.pic ? h('div', { class: `qz-pic ${[...q.pic].length > 6 ? 'many' : ''}` }, q.pic) : null;
-    const long = q.choices.some((c) => [...c].length > 7);
-    const qv = q.subj === 'english' && MBB.QVOICE ? MBB.QVOICE[q.id] : null;
-    const vf = (f) => `assets/voice/quiz/${f}`;
-    const opts = h('div', { class: `qz-opts ${long ? 'one' : ''} n${q.choices.length}` }, q.choices.map((c, i) =>
-      h('div', { class: 'qz-ow' }, h('button', { class: `qz-opt ${q.choiceSvg ? 'pic' : ''}`, onclick: () => choose(i) }, q.choiceSvg ? h('span', { html: q.choiceSvg[i] }) : c))));
-    const fb = h('div', { class: 'qz-fb' });
-    body.replaceChildren(h('div', { class: 'qz-q', style: { '--sc': s.c } },
-      h('div', { class: 'qz-head' }, h('span', { class: 'qz-tag' }, `🏥 치료 퀴즈 · ${s.n}${again ? ' · 다시!' : ''}`), h('div', { class: 'grow' }),
-        h('button', { class: 'btn small ghost', onclick: () => menu() }, '그만')),
-      h('div', { class: `qz-card qz-left ${picEl ? '' : 'nopic'}` },
-        qv ? h('button', { class: 'qz-sayq', onclick: () => app.play(qv.p.map(vf), 350) }, '🔊 다시 듣기') : null,
-        h('div', { class: `qz-text ${q.prompt.length > 30 ? 'long' : ''}` }, q.prompt), picEl),
-      h('div', { class: 'qz-right' }, opts, fb)));
-    if (qv) setTimeout(() => app.play(qv.p.map(vf), 350), 250);
-    let done = false;
-    function choose(i) {
-      if (done) return;
-      done = true;
-      const ok = i === q.answer;
-      const btns = [...opts.querySelectorAll('.qz-opt')];
-      btns.forEach((b, j) => {
-        b.disabled = true;
-        if (j === q.answer) { b.classList.add('right'); b.append(h('b', { class: 'qz-mark' }, '⭕')); }
-        else if (j === i) { b.classList.add('wrong'); b.append(h('b', { class: 'qz-mark' }, '❌')); }
-        else b.classList.add('dim');
-      });
-      app.sfx(ok ? 'right' : 'wrong');
-      const ans = q.choiceSvg ? '⭕ 표시한 그림' : `"${q.choices[q.answer]}"`;
-      fb.replaceChildren(h('div', { class: `qz-fbbox ${ok ? 'ok' : 'no'}` },
-        h('div', { class: 'qz-fbt' }, ok ? '딩동댕! 치료해 줄게요 💚' : `아깝다! 정답은 ${ans}`),
-        h('div', { class: 'qz-ex' }, q.explain),
-        ok ? h('button', { class: 'btn big red', onclick: () => { menu(); heal('quiz'); } }, '치료하기 ▶')
-          : h('button', { class: 'btn big', onclick: () => ask(true) }, '다른 문제 ▶')));
-      window.__center.q = { ok, next: () => fb.querySelector('.btn').click() };
-    }
-    window.__center.q = { q, choose };
-  }
-
-  window.__center = { heal, ask, menu, q: null };
+  window.__center = { healSore, revive, reviveAll, menu };
   menu();
   return () => { window.__center = null; };
 }

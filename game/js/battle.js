@@ -17,7 +17,15 @@
     return { id, lv, st, hp: hp != null ? Math.max(1, Math.min(st.hp, hp)) : st.hp, max: st.hp, big: hpMul > 1 };
   }
 
-  const eff = (moveId, defId) => MBB.typeMult(MBB.MOVES[moveId].t, MBB.MONS[defId].t);
+  // 상성 (2026-12-06 사용자 결정 B: 상성 영향 키우기) — 잘 들으면 ×1.25 (2→2.5배), 약하면 ×0.7 (0.5→0.35배), 0 은 그대로
+  const AMP_UP = 1.25, AMP_DOWN = 0.7;
+  const amp = (e) => (e > 1 ? e * AMP_UP : e > 0 && e < 1 ? e * AMP_DOWN : e);
+  const eff = (moveId, defId) => amp(MBB.typeMult(MBB.MOVES[moveId].t, MBB.MONS[defId].t));
+  // A. 같은 기술을 연달아 쓰면 약해짐: 1번째 100% · 2번째 70% · 3번째부터 50% (다른 기술을 쓰거나 교체하면 다시 100%)
+  const REP = [1, 0.7, 0.5];
+  const fatigue = (mon, moveId) => (mon.last === moveId ? REP[Math.min(2, mon.rep || 1)] : 1);
+  // C. 교체해서 나온 포켓몬의 첫 공격
+  const ENTRY = 1.3;
 
   // 피해 (난수 0.9~1.0). mult = 글자 배틀 배수
   function damage(att, def, moveId, mult, rng) {
@@ -36,7 +44,7 @@
   function enemyMove(B) {
     const E = B.e[B.ei], P = B.p[B.pi];
     const ms = MBB.Growth.movesAt(E.id, E.lv);
-    const value = (m) => MBB.MOVES[m].p * eff(m, P.id) * (MBB.MONS[E.id].t.includes(MBB.MOVES[m].t) ? 1.5 : 1);
+    const value = (m) => MBB.MOVES[m].p * eff(m, P.id) * fatigue(E, m) * (MBB.MONS[E.id].t.includes(MBB.MOVES[m].t) ? 1.5 : 1);
     const best = ms.slice().sort((a, b) => value(b) - value(a))[0];
     if (B.ai >= 3 || (B.ai === 2 && B.rng() < 0.5)) return best;
     return ms[Math.floor(B.rng() * ms.length)];
@@ -62,9 +70,14 @@
     const att = side === 'p' ? B.p[B.pi] : B.e[B.ei];
     const def = side === 'p' ? B.e[B.ei] : B.p[B.pi];
     if (att.hp <= 0 || def.hp <= 0) return;
-    const r = damage(att, def, moveId, mult, B.rng);
+    const tired = fatigue(att, moveId);
+    att.rep = att.last === moveId ? (att.rep || 1) + 1 : 1;
+    att.last = moveId;
+    const entry = att.fresh ? ENTRY : 1;
+    att.fresh = false;
+    const r = damage(att, def, moveId, mult * tired * entry, B.rng);
     def.hp = Math.max(0, def.hp - r.dmg);
-    ev.push({ t: 'hit', side, move: moveId, mult, dmg: r.dmg, eff: r.eff, hp: def.hp, max: def.max, faint: def.hp === 0 });
+    ev.push({ t: 'hit', side, move: moveId, mult, tired, entry, dmg: r.dmg, eff: r.eff, hp: def.hp, max: def.max, faint: def.hp === 0 });
   }
 
   function afterHits(B, ev) {
@@ -94,6 +107,7 @@
     // 교체는 차례를 쓰지 않는다 — 상대가 공격하지 않음 (2026-12-06 사용자 결정)
     if (action.swap != null) {
       B.pi = action.swap;
+      enter(B.p[action.swap]);
       B.used.add(action.swap);
       ev.push({ t: 'swap', side: 'p', idx: action.swap });
       return ev;
@@ -121,11 +135,15 @@
     return rng ? (rng() < 0.5 ? 'p' : 'e') : 'tie';
   }
 
+  // 새로 나온 포켓몬: 지침 풀리고 첫 공격 1.3배
+  function enter(m) { m.last = null; m.rep = 0; m.fresh = true; }
+
   // 쓰러진 뒤 고르기 (차례 안 씀)
   function swapAfterFaint(B, i) {
     if (!B.needSwap || B.p[i].hp <= 0) return [];
     B.needSwap = false;
     B.pi = i;
+    enter(B.p[i]);
     B.used.add(i);
     return [{ t: 'swap', side: 'p', idx: i }];
   }
@@ -137,5 +155,5 @@
     return [...B.used].map((i) => ({ idx: i, exp: Math.round(total * (B.p[i].hp > 0 ? 1 : 0.5)) }));
   }
 
-  MBB.Battle = { stats, makeMon, damage, eff, create, turn, swapAfterFaint, expShares, alive, enemyMove, first, prio };
+  MBB.Battle = { stats, makeMon, damage, eff, amp, fatigue, REP, ENTRY, create, turn, swapAfterFaint, expShares, alive, enemyMove, first, prio };
 })();

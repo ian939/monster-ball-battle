@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06u';
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-06v';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -197,9 +197,13 @@ export default function quiz(root, { go, S, app }) {
 
   function placed() {
     const more = session.keys.length > 0;
+    const unlocked = !!S.quizGate; // 실력 알아보기를 끝까지 해도 풀림
+    delete S.quizGate;
+    Store.save();
     body.replaceChildren(h('div', { class: 'qz-card center' },
       h('div', { class: 'qz-big' }, '🎒'), h('h2', {}, `${Qz.SUBJ[session.k].n} 끝! 끝까지 잘 풀었어요.`),
       h('p', {}, '이제 딱 맞는 레벨 1부터 시작해요. 10문제를 끝까지 풀면 🪙 코인을 받아요!'),
+      unlocked ? h('div', { class: 'qz-clear' }, '🔓 배틀이 다시 열렸어요!') : null,
       h('div', { class: 'row' },
         more ? h('button', { class: 'btn big red', onclick: () => { session.k = session.keys[0]; session.st = Qz.newStair(session.startStage); session.q = null; ask(); } }, `다음: ${Qz.SUBJ[session.keys[0]].n} ▶`) : null,
         h('button', { class: `btn big ${more ? 'ghost' : 'blue'}`, onclick: menu }, more ? '쉬었다 할래요' : '퀴즈 하러 가기 ▶'))));
@@ -212,6 +216,9 @@ export default function quiz(root, { go, S, app }) {
     const lv = session.lv;
     const res = Qz.roundEnd(Q, single, lv, c, r.length, perDay(), today);
     S.coins += res.coins;
+    S.candy = (S.candy || 0) + res.candy;
+    const unlocked = !!S.quizGate; // 관장을 이긴 뒤 잠긴 배틀이 풀림
+    delete S.quizGate;
     Q.history = Q.history || [];
     Q.history.unshift({ d: today, subj: single || 'mix', lv: lv || 0, c, n: r.length, coins: res.coins, practice: res.practice });
     Q.history.length = Math.min(Q.history.length, 60);
@@ -230,15 +237,17 @@ export default function quiz(root, { go, S, app }) {
       h('p', {}, msg, ` 스탬프 ⭐ ${session.stamps}개를 모았어요.`),
       res.cleared ? h('div', { class: 'qz-clear' }, res.all3 ? `🏆 레벨 3까지 모두 통과! 🪙+${Qz.CLEAR_COINS}` : `🎉 레벨 ${lv} 통과! 레벨 ${res.opened}이 열렸어요! 🪙+${Qz.CLEAR_COINS}`) : null,
       single && lv && !res.cleared && !Q.subj[single].cleared[lv] ? h('p', {}, `${Qz.CLEAR}개 맞히면 레벨 ${lv} 통과예요. 조금만 더!`) : null,
-      h('p', { class: 'qz-earn' }, res.practice ? '오늘은 연습판이었어요 (코인 판은 내일 다시!)' : `이번 판 코인 🪙 ${res.coins}개`, ` · 지금 뽑기 ${plays}번 할 수 있어요`),
+      h('p', { class: 'qz-earn' }, res.practice ? '오늘은 연습판이었어요 (코인·사탕 판은 내일 다시!)' : `이번 판 코인 🪙 ${res.coins}개 · 사탕 🍬 ${res.candy}개`, ` · 지금 뽑기 ${plays}번 할 수 있어요`),
       h('p', { class: 'muted' }, l === Infinity ? '' : l > 0 ? `오늘 코인 받는 판 ${l}번 남았어요` : '오늘 코인 판은 다 했어요'),
+      unlocked ? h('div', { class: 'qz-clear' }, '🔓 배틀이 다시 열렸어요! 다음 체육관에 도전해요!') : null,
       h('div', { class: 'row' },
+        unlocked ? h('button', { class: 'btn big red', onclick: () => go('adventure') }, '⚔️ 모험 가기') : null,
         res.opened && !isLocked(single) ? h('button', { class: 'btn big blue', onclick: () => start(single, res.opened) }, `레벨 ${res.opened} 도전! ▶`) : null,
         single && isLocked(single)
           ? h('button', { class: 'btn big blue', onclick: menu }, `다음 과목 (${others(single) || '아무거나'}) ▶`)
           : h('button', { class: 'btn big ghost', onclick: () => start(session.which, lv) }, '한 판 더!'),
-        h('button', { class: `btn big ${plays ? 'red' : 'off'}`, onclick: () => go('catch') }, '🎰 뽑으러 가기'))));
-    window.__quiz = { end: { c, coins: res.coins, practice: res.practice, stamps: session.stamps, res } };
+        unlocked ? null : h('button', { class: `btn big ${plays ? 'red' : 'off'}`, onclick: () => go('catch') }, '🎰 뽑으러 가기'))));
+    window.__quiz = { end: { c, coins: res.coins, candy: res.candy, practice: res.practice, stamps: session.stamps, res, unlocked } };
     session.done = true;
   }
 

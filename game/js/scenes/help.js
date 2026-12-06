@@ -1,5 +1,5 @@
 // 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
-import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-06u';
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-06v';
 const MBB = window.MBB;
 
 const TABS = [
@@ -28,10 +28,10 @@ export default function help(root, { go, params }) {
 
   const VIEWS = {
     flow: () => h('div', { class: 'hflow' },
-      step('✏️', '퀴즈', '10문제를 끝까지 풀면 코인 1~4개. 하루 3판까지!', 'quiz'), arrow(),
+      step('✏️', '퀴즈', '10문제를 끝까지 풀면 코인 1~4개 + 🍬 사탕 1~2개. 하루 3판까지!', 'quiz'), arrow(),
       step('🪙', '코인', '코인 3개 = 뽑기 1번. 뽑기권으로도 할 수 있어요.', null), arrow(),
       step('🎰', '뽑기', '몬스터볼을 잡으면 포켓몬이 나와요. 도감에 모아요!', 'catch'), arrow(),
-      step('⚔️', '배틀', '체육관 8곳 → 리그 → 챔피언! 이기면 레벨이 올라요.', 'adventure')),
+      step('⚔️', '배틀', '체육관 8곳 → 리그 → 챔피언! 관장을 이기면 퀴즈 한 판 하고 다음으로.', 'adventure')),
 
     crane: () => h('div', { class: 'hgrid' },
       h('div', { class: 'hcard' }, h('h3', {}, '1. 조준점 색을 봐요'),
@@ -58,21 +58,22 @@ export default function help(root, { go, params }) {
 
     battle: () => h('div', { class: 'hgrid' },
       h('div', { class: 'hcard' }, h('h3', {}, '1. 👍 기술을 골라요'),
-        h('p', {}, '👍 = 2배로 세요!'), h('p', {}, '👎 = 반만 들어가요'), h('p', {}, '✖ = 하나도 안 통해요'),
-        h('p', {}, '🤔 상성 퀴즈: 표시가 ? 로 가려지면 잘 듣는 기술을 맞혀요. 맞히면 1.2배!')),
+        h('p', {}, '👍 = 2.5배로 세요!'), h('p', {}, '👎 = 조금밖에 안 들어가요'), h('p', {}, '✖ = 하나도 안 통해요'),
+        h('p', {}, '🤔 상성 퀴즈: 표시가 ? 로 가려지면 잘 듣는 기술을 맞혀요. 맞히면 1.2배!'),
+        h('p', {}, '😮‍💨 같은 기술을 연달아 쓰면 지쳐요 (70% → 50%). 다른 기술을 섞어 써요!')),
       h('div', { class: 'hcard' }, h('h3', {}, '2. 글자를 찾아 기술을 써요'),
         h('p', {}, '왼쪽 카드에서 기술을 고르고, 섞인 글자 판에서 그 이름의 글자를 차례로 눌러요. 회색 카드는 아직 못 배운 기술!'),
         h('p', {}, '빨리 쓰면 ⚡ 최대 1.5배. 천천히 써도 괜찮아요. 틀리면 위력이 반이에요.'),
         h('p', {}, '💡 한 번 = 다음 글자 1개 반짝 (1.2배까지), 두 번 = 2개까지 (1배까지).'),
         h('p', {}, '⚡ 안 틀리면 필살기 게이지가 차요. 가득 차면 🔥 소리 듣고 받아쓰기 — 성공하면 2배!')),
       h('div', { class: 'hcard' }, h('h3', {}, '3. 🔁 교체해요'),
-        h('p', {}, '지금 포켓몬에 👍 기술이 없으면 교체해 봐요.'), h('p', {}, 'HP가 적을 때도 교체해서 쉬게 해요. 교체할 땐 상대가 공격하지 않아요.'),
+        h('p', {}, '지금 포켓몬에 👍 기술이 없으면 교체해 봐요.'), h('p', {}, 'HP가 적을 때도 교체해서 쉬게 해요. 교체할 땐 상대가 공격하지 않고, 새로 나온 포켓몬은 첫 공격 1.3배!'),
         h('p', {}, '⚡빠름 = 더 빨라서 먼저 공격해요. ⏩ 먼저 기술은 느려도 먼저 나가요!'),
         h('p', {}, '🏟 관장마다 특수 규칙이 있어요! 배틀 전에 꼭 읽어 봐요.')),
       h('div', { class: 'hcard' }, h('h3', {}, '4. 자꾸 지면'),
         h('p', {}, '💡 팁이 나와요! 연습 배틀·🍬 사탕으로 레벨을 올리거나, 내 포켓몬 → 기술 수첩에서 기술 이름 쓰기를 연습해요.'),
         h('p', {}, '같은 상대에게 3번 지면 📣 응원 모드 (글자 쓰는 시간을 더 줘요).'),
-        h('p', {}, '🏥 배틀이 끝나도 HP는 그대로예요. 포켓몬 센터에서 치료해요 (퀴즈 1문제 또는 1코인, 진 뒤 첫 치료는 공짜, 내일이면 저절로 나아요). 연습 배틀은 다치지 않아요.'))),
+        h('p', {}, '🏥 배틀이 끝나도 HP는 그대로예요. 포켓몬 센터에서 다친 포켓몬은 공짜로 치료, 쓰러진 포켓몬은 코인 1개로 살려요. 내일이면 저절로 나아요. 연습 배틀은 다치지 않아요.'))),
 
     types: () => {
       const pairs = [['fire', 'grass'], ['water', 'fire'], ['grass', 'water'], ['electric', 'water'], ['electric', 'flying'],
@@ -83,7 +84,7 @@ export default function help(root, { go, params }) {
           h('div', { class: 'htri-row' }, h('span', { class: 'hbig' }, '🔥'), h('span', {}, '→'), h('span', { class: 'hbig' }, '🌿'), h('span', {}, '→'), h('span', { class: 'hbig' }, '💧'), h('span', {}, '→'), h('span', { class: 'hbig' }, '🔥')),
           h('p', {}, '불꽃은 풀을, 풀은 물을, 물은 불꽃을 이겨요')),
         h('div', { class: 'hpairs' }, pairs.map(([a, b]) => h('div', { class: 'hpair' },
-          h('span', { class: 'hic' }, TYPE_IC[a]), typeChip(a), h('b', {}, '→'), h('span', { class: 'hic' }, TYPE_IC[b]), typeChip(b), h('small', {}, '2배!')))),
+          h('span', { class: 'hic' }, TYPE_IC[a]), typeChip(a), h('b', {}, '→'), h('span', { class: 'hic' }, TYPE_IC[b]), typeChip(b), h('small', {}, '2.5배!')))),
         h('p', { class: 'muted' }, '배틀에서는 기술 버튼의 👍만 보면 돼요. 외울 필요 없어요!'));
     },
   };

@@ -79,7 +79,7 @@ with sync_playwright() as p:
     page.click('text=뽑으러 가기!')
     page.wait_for_selector('.scene.catch')
     # 뽑기 대신 포켓몬 두 마리 바로 넣기 (뽑기는 test-ui.py 에서 시험)
-    page.evaluate('MBB.Store.addMon(4, "monster"); MBB.Store.addMon(7, "monster"); __T.save(); __T.go("home")')
+    page.evaluate('MBB.Store.addMon(4, "monster"); MBB.Store.addMon(7, "monster"); __T.S().settings.quizGate = false; __T.save(); __T.go("home")')  # 관장 뒤 퀴즈 잠금은 test-quiz-gate-ui.py 에서
     page.wait_for_selector('.scene.home')
     shot(page, 'f01-home')
 

@@ -1,6 +1,6 @@
 // 🔒 부모 모드 — 5탭: 기록 · 코인·보상 · 난이도·설정 · 놀이 시간 · 저장·초기화
 // 되돌릴 수 없는 일은 모두 글자를 직접 써야 실행 (typedConfirm)
-import { h, toast, typedConfirm } from '../ui.js?v=2026-12-06u';
+import { h, toast, typedConfirm } from '../ui.js?v=2026-12-06v';
 const MBB = window.MBB;
 
 const TABS = [['rec', '① 기록'], ['coin', '② 코인·보상'], ['set', '③ 난이도·설정'], ['time', '④ 놀이 시간'], ['data', '⑤ 저장·초기화']];
@@ -80,6 +80,7 @@ export default function parent(root, { go, S, app, params }) {
     return h('div', { class: 'pcol' },
       sec('뽑기 난이도 (맞추는 범위 ×1.15 / ×1 / ×0.85)', pick(S.settings.craneDiff, [['easy', '쉬움'], ['normal', '보통'], ['hard', '어려움']], (v, n) => { S.settings.craneDiff = v; save(`뽑기 난이도: ${n}`); })),
       sec('배틀 글자 쓰는 시간 (길수록 쉬워요)', pick(S.settings.showMul || 1, [[0.7, '×0.7'], [1, '×1'], [1.5, '×1.5'], [2, '×2']], (v, n) => { S.settings.showMul = v; save(`글자 시간 ${n}`); })),
+      sec('관장을 이기면 퀴즈 한 판을 해야 다음 배틀 (끄면 계속 배틀 가능)', pick(S.settings.quizGate === false ? 'off' : 'on', [['on', '켜기'], ['off', '끄기']], (v) => { S.settings.quizGate = v === 'on'; if (v === 'off') delete S.quizGate; save(v === 'on' ? '관장 뒤 퀴즈 켬' : '관장 뒤 퀴즈 끔'); })),
       sec('소리', pick(S.settings.sound === false ? 'off' : 'on', [['on', '🔊 켜기'], ['off', '🔇 끄기']], (v) => { S.settings.sound = v === 'on'; app.setMuted(!S.settings.sound); save(v === 'on' ? '소리 켬' : '소리 끔'); })),
       sec('뽑기 조작 버튼 위치', pick(S.settings.hand, [['right', '오른쪽'], ['left', '왼쪽']], (v, n) => { S.settings.hand = v; save(`조작 버튼: ${n}`); })),
       sec(`진행 위치 바꾸기 — 지금: ${{ gym: '체육관', league: '월드 챔피언십', master: '마스터즈 에이트', champion: '챔피언' }[P.phase(S)]} · 배지 ${P.get(S).badges}개 ("바꾸기" 라고 써야 실행)`, progRow));
@@ -111,6 +112,7 @@ export default function parent(root, { go, S, app, params }) {
           try { Store.importCode(backup.value); location.reload(); } catch (e) { toast('백업 코드가 맞지 않아요'); }
         }), 'ghost')), backup),
       sec('가볍게 되돌리기 (바로 실행)', row(
+        S.quizGate ? btn('배틀 잠금 풀기 (퀴즈 안 해도)', () => { delete S.quizGate; save('배틀 잠금을 풀었어요'); }, 'ghost') : null,
         btn('포켓몬 모두 치료', () => { MBB.Center.healAll(S); save('포켓몬을 모두 치료했어요'); }, 'ghost'),
         btn('뽑기 기계 새로 채우기', () => { S.machine = null; save('다음에 들어가면 새 기계로 채워요'); }, 'ghost'),
         btn('오늘 퀴즈 코인 판 수 0으로', () => { Q.dayRounds = 0; Q.day = today; save('오늘 코인 판 수를 0으로'); }, 'ghost'))),

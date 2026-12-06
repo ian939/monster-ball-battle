@@ -595,3 +595,13 @@
 .practice-host .scards { width: auto; }
 .practice-host .scard { flex: none; padding: 4px 10px; }
 .qz-slots i { height: clamp(16px, calc((var(--vh) - 430px) / 8), 44px); }
+
+/* 관장 뒤 퀴즈 잠금 (2026-12-06) */
+.gatebox { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; background: rgba(0,0,0,.35); border: 3px solid var(--yellow); padding: 10px 14px; }
+.gatebox b { font-size: 20px; color: var(--yellow); }
+@media (max-height: 780px) { .gatebox { padding: 6px 12px; gap: 3px; } .gatebox b { font-size: 17px; } .gatebox .btn.big { min-height: 48px; padding: 6px 16px; font-size: 20px; } }
+.end-team img { object-fit: contain; image-rendering: pixelated; } /* 정사각형 칸에 원래 비율로 */
+/* 포켓몬 센터 2판: 쓰러진 포켓몬마다 살리기 버튼 */
+.pc-mon .pc-rev { flex: none; min-height: 44px; padding: 4px 8px; font-size: 14px; white-space: nowrap; }
+.pc-mons { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.sc-tired { font-size: 11px; font-weight: 700; color: #ffb0b0; }

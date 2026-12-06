@@ -20,6 +20,8 @@
   const ROUND = 10, CLEAR = 8, TEST_PER = 4, TEST_PASS = 3, TEST_START = 3, TEST_MAX = 5, MAX_STAGE = 7;
   const ROUND_COINS = (c) => (c >= 10 ? 4 : c >= 8 ? 3 : c >= 6 ? 2 : 1);
   const CLEAR_COINS = 3;
+  // 🍬 사탕 (2026-12-06 사용자 요청): 코인 받는 판을 끝까지 풀면 8개 이상 2개, 그 밖 1개
+  const ROUND_CANDY = (c) => (c >= 8 ? 2 : 1);
   const ROUNDS_PER_DAY = 3;
   const BOARD = 30; // 스탬프판 한 장
 
@@ -126,15 +128,16 @@
     if (Q.day !== today) { Q.day = today; Q.dayRounds = 0; }
     return perDay ? Math.max(0, perDay - Q.dayRounds) : Infinity;
   }
-  // 한 판 끝 → { coins, roundCoins, cleared, opened, all3, practice }
+  // 한 판 끝 → { coins, roundCoins, candy, cleared, opened, all3, practice }
   // 10문제를 다 풀어야 코인. 레벨 통과는 과목 하나·레벨 하나 판에서만
   function roundEnd(Q, k, lv, correct, total, perDay, today) {
-    const res = { coins: 0, roundCoins: 0, cleared: false, opened: null, all3: false, practice: false };
+    const res = { coins: 0, roundCoins: 0, candy: 0, cleared: false, opened: null, all3: false, practice: false };
     if (total < ROUND) return res;
     if (roundsLeft(Q, perDay, today) > 0) {
       Q.dayRounds++;
       res.roundCoins = ROUND_COINS(correct);
       res.coins = res.roundCoins;
+      res.candy = ROUND_CANDY(correct);
     } else res.practice = true;
     markRound(Q, k);
     if (k && lv) {
@@ -163,5 +166,5 @@
     return { total: t, boards: Math.floor(t / BOARD), cur: t % BOARD };
   }
 
-  MBB.Quiz = { SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool, locked, markRound };
+  MBB.Quiz = { SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, ROUND_CANDY, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool, locked, markRound };
 })();

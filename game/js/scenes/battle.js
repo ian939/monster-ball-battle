@@ -1,8 +1,8 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06u';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-06u';
-import { evolveFlow } from './evolve.js?v=2026-12-06u';
-import { VFX } from '../vfx.js?v=2026-12-06u';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-06v';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-06v';
+import { evolveFlow } from './evolve.js?v=2026-12-06v';
+import { VFX } from '../vfx.js?v=2026-12-06v';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -161,7 +161,7 @@ export default function battle(root, { go, S, app, params }) {
     // 기술 카드 특징 (2026-12-06 사용자 요청: 스킬명·데미지·어떤 타입에 강한지)
     const effMark = (mid) => {
       const e = Bt.eff(mid, foe.id);
-      return quiz ? h('span', { class: 'effb quizq' }, '?') : e >= 2 ? h('span', { class: 'effb good' }, '👍2배') : e === 0 ? h('span', { class: 'effb none' }, '✖안 통해') : e < 1 ? h('span', { class: 'effb bad' }, '👎반') : null;
+      return quiz ? h('span', { class: 'effb quizq' }, '?') : e >= 2 ? h('span', { class: 'effb good' }, '👍2.5배') : e === 0 ? h('span', { class: 'effb none' }, '✖안 통해') : e < 1 ? h('span', { class: 'effb bad' }, '👎약해') : null;
     };
     const info = (mid, locked) => {
       const mv = MBB.MOVES[mid], st = Sp.stars(S.mastery[mid] || 0);
@@ -170,8 +170,9 @@ export default function battle(root, { go, S, app, params }) {
         h('div', { class: 'sc-l1' }, typeChip(mv.t), h('span', { class: 'sc-pow' }, `위력 ${mv.p}`), h('span', { class: 'sc-cat' }, mv.c === 'p' ? '👊물리' : '✨특수'),
           locked ? null : effMark(mid),
           Bt.prio(mid) > 0 ? h('span', { class: 'priotag fast' }, '⏩먼저') : Bt.prio(mid) < 0 ? h('span', { class: 'priotag slow' }, '⏪나중') : null,
-          !locked && mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, '★') : null, st ? h('span', { class: 'mst' }, '✦'.repeat(st)) : null),
-        h('div', { class: 'sc-l2' }, strong.length ? ['강해요 ', ...strong.map((t) => h('span', { class: 'sc-t', style: { background: MBB.TYPES[t].c } }, MBB.TYPES[t].n))] : '2배로 센 타입이 없어요'));
+          !locked && mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, '★') : null,
+          !locked && Bt.fatigue(me, mid) < 1 ? h('span', { class: 'sc-tired' }, `😮‍💨${Math.round(Bt.fatigue(me, mid) * 100)}%`) : null, st ? h('span', { class: 'mst' }, '✦'.repeat(st)) : null),
+        h('div', { class: 'sc-l2' }, strong.length ? ['강해요 ', ...strong.map((t) => h('span', { class: 'sc-t', style: { background: MBB.TYPES[t].c } }, MBB.TYPES[t].n))] : '잘 듣는 타입이 없어요'));
     };
     const pad = spellBoard({
       moves: MBB.MONS[me.id].mv, lv: me.lv, nFake, rng: srng, base: (n) => Sp.baseSec(n, opp.stage, spellMul()), info,
@@ -284,6 +285,8 @@ export default function battle(root, { go, S, app, params }) {
         anim(isMe ? meImg : foeImg, 'lunge', 300);
         // 이펙트가 날아가 맞는 순간에 결과가 나온다 (누른 순간이 아니라)
         const my = isMe ? B.my || {} : {};
+        if (isMe && e.entry > 1) pop('🔁 등장 공격! 1.3배', 'super');
+        if (isMe && e.tired < 1) await say(`${mv.n}, 지쳤어요! 위력 ${Math.round(e.tired * 100)}%. 다른 기술도 써 봐요!`, 1000);
         if (my.fin) { pop('🔥 필살기!!', 'finisher'); app.voice('finisher'); await wait(500 * speed()); }
         const shot = vfx.attack(mv.t, isMe ? meImg : foeImg, isMe ? foeImg : meImg,
           { strong: mv.p >= 90 || my.fin, perfect: my.perfect || my.fin, eff: my.fin ? 2 : e.eff });
@@ -329,7 +332,7 @@ export default function battle(root, { go, S, app, params }) {
   // 교체 고르기. forced = 쓰러져서 꼭 골라야 함
   function pickSwap(forced) {
     return new Promise((res) => {
-      msg.textContent = forced ? '다음 포켓몬을 골라요!' : '누구로 바꿀까?';
+      msg.textContent = forced ? '다음 포켓몬을 골라요! 나오자마자 첫 공격 1.3배!' : '누구로 바꿀까? 새로 나온 포켓몬은 첫 공격 1.3배!';
       const list = B.p.map((m, i) => h('button', {
         class: `swapbtn ${m.hp <= 0 || i === B.pi ? 'off' : ''}`,
         onclick: async () => {
@@ -373,6 +376,7 @@ export default function battle(root, { go, S, app, params }) {
       countRank(num, pr.rankFrom, pr.rankTo);
     }
     if (pr.promoted) blocks.push(h('div', { class: 'promo' }, pr.promoted === 'master' ? '🏆 마스터즈 에이트에 들어갔어요!' : `🎉 ${MBB.LEAGUE[pr.promoted].n}로 올라갔어요!`));
+    if (pr.quizGate) blocks.push(h('div', { class: 'promo' }, '✏️ 이제 퀴즈를 한 판 해요! 끝까지 풀면 다음 체육관이 열려요.'));
     if (pr.leagueOpen) blocks.push(h('div', { class: 'promo' }, '🏟 배지 8개! 월드 챔피언십에 나갈 수 있어요!'));
     if (pr.rewards && pr.rewards.length) blocks.push(h('div', { class: 'rewards' }, '선물: ', pr.rewards.join(', ')));
 
@@ -418,6 +422,14 @@ export default function battle(root, { go, S, app, params }) {
 
   // 팀(앞 opp.party 마리 중)에 다친·쓰러진 포켓몬이 있나
   function sickTeam() { return S.team.slice(0, Math.max(opp.party, party.length)).some((id) => S.mons[id] && (S.mons[id].dmg || 0) > 0); }
+  if (S.quizGate) {
+    msg.textContent = '🔒 관장을 이겼어요! 퀴즈를 한 판 끝까지 풀면 다음 배틀이 열려요.';
+    ctl.replaceChildren(h('div', { class: 'intro allfaint' }, h('div', { class: 'row' },
+      h('button', { class: 'btn ghost big', onclick: () => go('adventure') }, '모험 지도'),
+      h('button', { class: 'btn red big', onclick: () => go('quiz') }, '✏️ 퀴즈 하러 가기'))));
+    window.__battle = { gated: true, opp };
+    return () => { alive = false; vfx.destroy(); window.__battle = null; };
+  }
   if (!party.length) {
     if (!S.team.length) { msg.textContent = '팀에 포켓몬이 없어요!'; return; }
     // 모두 쓰러졌으면 센터로

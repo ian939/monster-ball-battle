@@ -8,12 +8,29 @@ const Bt = MBB.Battle, Gr = MBB.Growth, P = MBB.Progress;
 
 // 글자 배틀 규칙은 tools/test-spell.js
 
+// ---------- A 연속 사용 지침 · C 교체 첫 공격 (2026-12-06) ----------
+{
+  const B = Bt.create({ player: [{ id: 6, lv: 40 }, { id: 9, lv: 40 }], enemy: [{ id: 143, lv: 40, hpMul: 50 }], seed: 'rep', acc: [0, 0] });
+  const hits = () => [];
+  const mv = MBB.Growth.movesAt(6, 40)[0], mv2 = MBB.Growth.movesAt(6, 40)[1];
+  const t = [1, 2, 3].map(() => Bt.turn(B, { move: mv, mult: 1 }).find((e) => e.t === 'hit' && e.side === 'p').tired);
+  ok(t.join() === '1,0.7,0.5', `같은 기술 연속 = 100·70·50% (${t})`);
+  ok(Bt.fatigue(B.p[0], mv) === 0.5 && Bt.fatigue(B.p[0], mv2) === 1, '지금 쓰면 몇 %인지 미리 알 수 있음');
+  Bt.turn(B, { move: mv2, mult: 1 });
+  ok(Bt.turn(B, { move: mv, mult: 1 }).find((e) => e.t === 'hit' && e.side === 'p').tired === 1, '다른 기술을 한 번 쓰면 다시 100%');
+  Bt.turn(B, { swap: 1 });
+  const e1 = Bt.turn(B, { move: MBB.Growth.movesAt(9, 40)[0], mult: 1 }).find((e) => e.t === 'hit' && e.side === 'p');
+  const e2 = Bt.turn(B, { move: MBB.Growth.movesAt(9, 40)[1] || MBB.Growth.movesAt(9, 40)[0], mult: 1 }).find((e) => e.t === 'hit' && e.side === 'p');
+  ok(e1.entry === 1.3 && e2.entry === 1, '교체해서 나온 포켓몬 첫 공격만 1.3배');
+}
+
 // ---------- 배틀 ----------
 {
   const pika = Bt.makeMon({ id: 25, lv: 12 }), sprout = Bt.makeMon({ id: 69, lv: 12 }), geo = Bt.makeMon({ id: 74, lv: 12 });
   ok(Bt.eff(84, 74) === 0, '전기 → 꼬마돌(땅) 0배');
   ok(Bt.damage(pika, geo, 84, 1).dmg === 0, '0배면 피해 0');
-  ok(Bt.eff(52, 1) === 2, '불꽃 → 이상해씨 2배');
+  ok(Bt.eff(52, 1) === 2.5, '불꽃 → 이상해씨 2.5배 (상성 키움 B)');
+  ok(Math.abs(Bt.eff(55, 1) - 0.35) < 1e-9 && Bt.eff(84, 74) === 0, '물 → 이상해씨 0.35배 · 0배는 그대로');
   const d1 = Bt.damage(pika, sprout, 84, 1, () => 0.5).dmg, d2 = Bt.damage(pika, sprout, 84, 0.5, () => 0.5).dmg;
   ok(d1 > 0 && Math.abs(d2 - d1 / 2) <= 1, `화살표 배수가 피해에 비례 (${d1}, ${d2})`);
   ok(Bt.makeMon({ id: 6, lv: 62, hpMul: 1.5 }).max === Math.floor(Bt.stats(6, 62).hp * 1.5), '단델 리자몽 HP 1.5배');

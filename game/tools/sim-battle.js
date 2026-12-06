@@ -14,7 +14,7 @@ const RUNS = 200;
 
 function bestMove(me, foe) {
   const ms = Gr.movesAt(me.id, me.lv);
-  const v = (m) => MBB.MOVES[m].p * Bt.eff(m, foe.id) * (MBB.MONS[me.id].t.includes(MBB.MOVES[m].t) ? 1.5 : 1) * (MBB.MOVES[m].c === 'p' ? me.st.atk : me.st.spa);
+  const v = (m) => MBB.MOVES[m].p * Bt.eff(m, foe.id) * (MBB.MONS[me.id].t.includes(MBB.MOVES[m].t) ? 1.5 : 1) * (MBB.MOVES[m].c === 'p' ? me.st.atk : me.st.spa) * Bt.fatigue(me, m);
   return ms.slice().sort((a, b) => v(b) - v(a))[0];
 }
 function fight(S, opp, rng, seed) {

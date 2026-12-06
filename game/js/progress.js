@@ -54,6 +54,19 @@
     return lv.length ? Math.round(lv.reduce((a, b) => a + b, 0) / lv.length) : 5;
   }
 
+  // 리그 상대엔 흔한 기술(노말·비행)을 막는 포켓몬을 한 마리는 넣는다 (2026-12-06 사용자 결정 B — 쪼기만 쓰면 막히게)
+  const WALL = ['rock', 'steel', 'ghost'];
+  function withWall(ids, rng, maxG, minG) {
+    if (ids.some((id) => MBB.MONS[id].t.some((t) => WALL.includes(t)))) return ids;
+    const pools = MBB.Gacha.pools();
+    const cand = [];
+    for (let g = minG; g <= maxG; g++) for (const id of pools[g]) if (MBB.MONS[id].t.some((t) => WALL.includes(t)) && !ids.includes(id)) cand.push(id);
+    if (!cand.length) return ids;
+    const out = ids.slice();
+    out[Math.floor(rng() * (out.length - 1))] = cand[Math.floor(rng() * cand.length)]; // 대장(마지막)은 그대로
+    return out;
+  }
+
   function practiceOpponent(S, rng) {
     const p = get(S);
     const t = randomTrainer(rng);
@@ -87,7 +100,7 @@
     }
     const t = randomTrainer(rng);
     const lv = c.lv[0] + Math.floor(rng() * (c.lv[1] - c.lv[0] + 1));
-    return { kind: 'league', n: t.n, sprite: t.sprite, team: randomMons(rng, c.party, 4, 2).map((id, i) => ({ id, lv: i === c.party - 1 ? lv : lv - 2 })),
+    return { kind: 'league', n: t.n, sprite: t.sprite, team: withWall(randomMons(rng, c.party, 4, 2), rng, 4, 2).map((id, i) => ({ id, lv: i === c.party - 1 ? lv : lv - 2 })),
       acc: c.acc, ai: c.ai, stage: 'league', party: c.party, hi: '월드 챔피언십 승부다!', bye: '순위가 밀리겠네…', bg: 'stadium' };
   }
 
@@ -107,6 +120,8 @@
       p.gymStep = 0;
       give(S, GYM_REWARD[opp.gym], res.rewards);
       if (p.badges === 8) res.leagueOpen = true;
+      // 관장을 이기면 퀴즈 한 판을 끝낼 때까지 배틀 잠금 (2026-12-06 사용자 결정, 부모 모드에서 끌 수 있음)
+      if (!S.settings || S.settings.quizGate !== false) { S.quizGate = true; res.quizGate = true; }
     } else if (opp.kind === 'league' || opp.kind === 'promo') {
       const c = MBB.LEAGUE[p.league.cls];
       res.rankFrom = p.league.rank;
@@ -161,5 +176,5 @@
     return rows;
   }
 
-  MBB.Progress = { CLS, GYM_REWARD, fresh, get, phase, gymOpponent, practiceOpponent, leagueOpponent, onWin, onLose, neighbors, teamAvg };
+  MBB.Progress = { WALL, withWall, CLS, GYM_REWARD, fresh, get, phase, gymOpponent, practiceOpponent, leagueOpponent, onWin, onLose, neighbors, teamAvg };
 })();
