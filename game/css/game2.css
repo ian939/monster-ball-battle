@@ -626,3 +626,12 @@
 .sent-area.solved .sslots .sslot { background: #ffe680; }
 .sentpad .scard { gap: 1px; }
 .menu.spell .side > .btn { flex: none; }
+
+/* 🌀 거다이맥스 (2026-12-07): 내 포켓몬이 거대해졌다가 공격 뒤 돌아옴 */
+.bspr.me { transition: transform .7s cubic-bezier(.2, 1.6, .4, 1), filter .7s; }
+.bspr.me.gmax { transform: translateX(-30%) scale(5.2); filter: drop-shadow(0 0 6px #ff3060) drop-shadow(0 0 18px #ff2050) saturate(1.3); z-index: 3; }
+.field.gmax-sky::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 25% 90%, rgba(255, 40, 90, .45), transparent 60%), linear-gradient(rgba(120, 0, 60, .25), transparent 50%); animation: gmaxPulse .8s ease-in-out infinite alternate; }
+@keyframes gmaxPulse { to { opacity: .55; } }
+.finbtn { background: linear-gradient(#ff4d7a, #c8104a); }
+.bspr.me.gmax { z-index: 1; } .field .hpbox { z-index: 4; }
+.field .pop { z-index: 6; } .field .fx, .field > .fxlayer { z-index: 6; }

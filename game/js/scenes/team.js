@@ -1,7 +1,7 @@
 // 내 포켓몬: 팀 꾸리기·사탕·진화·기술 수첩 (plan §8). params.back = { name, params } 돌아갈 곳
-import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-07b';
-import { spellBoard, finisherBoard, wordView, moveSrc } from '../spellpad.js?v=2026-12-07b';
-import { evolveFlow } from './evolve.js?v=2026-12-07b';
+import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-07c';
+import { spellBoard, finisherBoard, wordView, moveSrc } from '../spellpad.js?v=2026-12-07c';
+import { evolveFlow } from './evolve.js?v=2026-12-07c';
 const MBB = window.MBB;
 
 export default function team(root, { go, S, app, params }) {
@@ -82,12 +82,12 @@ export default function team(root, { go, S, app, params }) {
   function practice(mid) {
     const host = h('div', { class: 'practice-host' });
     const close = modal({ cls: 'practice-modal', title: `연습: ${MBB.MOVES[mid].n}`, body: host, buttons: [{ label: '그만', cls: 'ghost' }] });
-    // 🔎 찾아 쓰기(배틀과 같음) · 👂 받아쓰기(필살기 연습)
+    // 🔎 찾아 쓰기(배틀과 같음) · 👂 받아쓰기(거다이맥스 연습)
     const again = () => h('div', { class: 'row' }, h('button', { class: 'btn blue', onclick: () => run('find') }, '🔎 찾아 쓰기'),
       h('button', { class: 'btn red', onclick: () => run('dict') }, '👂 받아쓰기'));
     const run = (mode) => {
       if (!host.isConnected) return;
-      const note = h('div', { class: 'anote' }, mode === 'find' ? '🔎 이름을 보고 글자를 찾아 차례로 눌러요' : '👂 이름을 듣고 써요! (필살기 연습)');
+      const note = h('div', { class: 'anote' }, mode === 'find' ? '🔎 이름을 보고 글자를 찾아 차례로 눌러요' : '👂 이름을 듣고 써요! (거다이맥스 연습)');
       let pad;
       if (mode === 'find') {
         pad = spellBoard({ moves: [[mid, 0]], lv: 1, nFake: 3, min: 6, rng: Store.rng('practice'), base: (n) => Sp.baseSec(n, 'gymA', S.settings.showMul || 1),
@@ -99,7 +99,7 @@ export default function team(root, { go, S, app, params }) {
           } });
       } else {
         pad = finisherBoard({ words: [mid], badge: () => typeChip(MBB.MOVES[mid].t), play: (l) => app.play(l, 120), sfx: app.sfx, rng: Store.rng('practice'),
-          onDone: (_, mistakes) => { note.textContent = mistakes ? '틀린 글자가 있었어요. 다시 들어 봐요!' : '🔥 받아쓰기 성공! 필살기도 문제없어요!'; app.sfx(mistakes ? 'wrong' : 'star'); host.append(again()); },
+          onDone: (_, mistakes) => { note.textContent = mistakes ? '틀린 글자가 있었어요. 다시 들어 봐요!' : '🔥 받아쓰기 성공! 거다이맥스도 문제없어요!'; app.sfx(mistakes ? 'wrong' : 'star'); host.append(again()); },
           onCancel: () => run('find') });
         pad.pick(mid);
       }

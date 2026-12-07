@@ -17,7 +17,7 @@
   const DIFF = { easy: 1.15, normal: 1, hard: 0.85 };
   const CANDY = [0, 3, 5, 8, 12, 20]; // 중복일 때 등급별 사탕 (더 받음)
   // 볼을 뽑으면 늘 받는 사탕 (2026-12-07 사용자 결정 — 퀴즈 → 뽑기를 자주 하게)
-  const BALL_CANDY = { monster: 2, super: 3, hyper: 5, master: 8 };
+  const BALL_CANDY = { monster: 5, super: 6, hyper: 8, master: 10 }; // 2026-12-07 사용자 결정
   const SHARDS_FOR_GOLD = 5;
   const PRICE = 3;
 

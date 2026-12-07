@@ -1,7 +1,7 @@
 // 인형뽑기 화면 — 3D 기계 (plan §5). 좌우·앞뒤로 옮기고 잡기
-import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-07b';
-import { showOpen } from './open.js?v=2026-12-07b';
-import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-07b';
+import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-07c';
+import { showOpen } from './open.js?v=2026-12-07c';
+import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-07c';
 const MBB = window.MBB;
 const G = MBB.Gacha;
 

@@ -1,4 +1,4 @@
-"""글자 배틀: 글자 판·회색 줄·힌트·틀림·상성 퀴즈(D)·필살기 받아쓰기(F). 서버 켠 뒤:  py game/tools/test-battle-ui.py [--shots]"""
+"""글자 배틀: 글자 판·회색 줄·힌트·틀림·상성 퀴즈(D)·거다이맥스 받아쓰기(F). 서버 켠 뒤:  py game/tools/test-battle-ui.py [--shots]"""
 import sys, os, time
 sys.stdout.reconfigure(encoding='utf-8')
 from playwright.sync_api import sync_playwright
@@ -72,7 +72,7 @@ with sync_playwright() as p:
         sc = spell(page, gi)
         ok(abs(sc['mult'] - 0.75) < 1e-9 and sc['gauge'] == 0, f'틀리면 반 (빠름 1.5 × 0.5 = 0.75), ⚡ 없음 ({sc["mult"]})')
         page.evaluate('__battle.lastSc = null')
-    # 두 번째 상대: 퀴즈 맞히기 → 힌트 없이 빨리 → 필살기 받아쓰기
+    # 두 번째 상대: 퀴즈 맞히기 → 힌트 없이 빨리 → 거다이맥스 받아쓰기
     for _ in range(14):
         wait_menu(page)
         if page.evaluate('!!__battle.result'): break
@@ -80,11 +80,11 @@ with sync_playwright() as p:
         ms = page.evaluate('__battle.menu.moves.map((m) => MBB.Battle.eff(m, __battle.B.e[__battle.B.ei].id))')
         gi = max(range(len(ms)), key=lambda i: ms[i])
         if st['gauge'] >= 3:
-            ok(page.locator('.finbtn').count() == 1 and page.locator('.gauge.full').count() == 1, '게이지 3칸 → 🔥 필살기 버튼')
+            ok(page.locator('.finbtn').count() == 1 and page.locator('.gauge.full').count() == 1, '게이지 3칸 → 🔥 거다이맥스 버튼')
             shot(page, 'finisher-ready')
             page.click('.finbtn')
             page.wait_for_selector('.fcard')
-            ok(page.locator('.fcard').count() == len(ms) and 'fcard' in page.inner_html('.fpad') and page.locator('.fpad .sc-name').count() == 0, '필살기: 이름 없는 기술 카드')
+            ok(page.locator('.fcard').count() == len(ms) and 'fcard' in page.inner_html('.fpad') and page.locator('.fpad .sc-name').count() == 0, '거다이맥스: 이름 없는 기술 카드')
             page.locator('.fcard').nth(gi).click()
             page.wait_for_selector('.fslot')
             n = page.evaluate('__fin.cur.seq.length')
@@ -94,7 +94,7 @@ with sync_playwright() as p:
             page.wait_for_function('__battle.B.my && __battle.B.my.fin', timeout=10000)
             ok(page.evaluate('__battle.lastSc.mult') == 2, '받아쓰기 성공 = 2배')
             time.sleep(0.4); shot(page, 'finisher-hit')
-            ok(page.evaluate('__battle.B.gauge') == 0, '필살기 쓰면 게이지 0')
+            ok(page.evaluate('__battle.B.gauge') == 0, '거다이맥스 쓰면 게이지 0')
             break
         sc = spell(page, gi)
         if st['quiz']:
@@ -103,7 +103,7 @@ with sync_playwright() as p:
         else:
             ok(sc['mult'] == 1.5 and sc['gauge'] == 2, f'힌트 없이 빨리 = 1.5배 · ⚡2칸 ({sc["mult"]})')
         page.evaluate('__battle.lastSc = null')
-    ok(page.evaluate('(__battle.B.gauge || 0) === 0 && __battle.B.my && __battle.B.my.fin'), '⚡3칸 → 필살기까지 감')
+    ok(page.evaluate('(__battle.B.gauge || 0) === 0 && __battle.B.my && __battle.B.my.fin'), '⚡3칸 → 거다이맥스까지 감')
     # 기술 수첩 연습: 👀 보고 쓰기 → 🙈 안 보고 쓰기
     page.evaluate('__T.go("team")'); page.wait_for_selector('.scene.team')
     page.evaluate('__team.detail(4)'); page.wait_for_selector('.mon-modal .wordv')

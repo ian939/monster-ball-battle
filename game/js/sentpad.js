@@ -1,7 +1,7 @@
 // 문장 판 (2026-12-07 사용자 결정 — 배틀 방식 "📝 문장 맞추기"). 규칙은 js/sentence.js
 // 왼쪽 = 기술 카드(누르면 그 기술로), 오른쪽 = 상대 포켓몬의 도감 문장 칩 (2026-12-07: 내 포켓몬 문장은 외워져서 상대로). 서술어는 끝 칸에 미리 놓여 있다.
 // 칩을 차례로 누르면 빈칸에 들어가고, 다 맞히면 문장을 읽어 주고 onDone(mid, 판정, 문장)
-import { h } from './ui.js?v=2026-12-07b';
+import { h } from './ui.js?v=2026-12-07c';
 const MBB = window.MBB;
 const speed = () => MBB.SPEED || 1;
 
@@ -26,7 +26,7 @@ export function sentenceBoard(o) {
     return c.el;
   });
   const el = h('div', { class: 'spad sentpad on' }, h('div', { class: 'scards' }, cardEls), h('div', { class: 'spool-wrap' }, right, bar));
-  right.replaceChildren(h('div', { class: 'sent-prompt' }, o.finisher ? '🔥 기술을 고르면 문장을 들려줘요. 듣고 순서대로 놓아요!' : '👈 기술 카드를 눌러요! 상대 포켓몬의 도감 문장이 나와요. 위력이 셀수록 길어요.'));
+  right.replaceChildren(h('div', { class: 'sent-prompt' }, o.finisher ? '🌀 거다이맥스! 기술을 고르면 문장을 들려줘요. 듣고 순서대로 놓아요!' : '👈 기술 카드를 눌러요! 상대 포켓몬의 도감 문장이 나와요. 위력이 셀수록 길어요.'));
 
   function select(c) {
     if (done || c.locked) return;

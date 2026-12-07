@@ -1,9 +1,9 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-07b';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-07b';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-07b';
-import { evolveFlow } from './evolve.js?v=2026-12-07b';
-import { VFX } from '../vfx.js?v=2026-12-07b';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-07c';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-07c';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-07c';
+import { evolveFlow } from './evolve.js?v=2026-12-07c';
+import { VFX } from '../vfx.js?v=2026-12-07c';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -162,7 +162,7 @@ export default function battle(root, { go, S, app, params }) {
     const full = (B.gauge || 0) >= GAUGE_MAX;
     const tip = !quiz && (lostBefore || B.p.some((m) => m.hp <= 0)) ? Tips.during(S, B) : null;
     if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술은? 그 기술을 쓰면 1.2배!`);
-    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기 준비 완료! '), '🔥 버튼을 누르고 소리를 듣고 쓰면 2배!');
+    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스 준비 완료! '), '🌀 버튼을 누르면 포켓몬이 거대해져요. 성공하면 2배!');
     else msg.replaceChildren(sentMode ? `${name(me.id)}, 기술을 고르고 상대 ${name(foe.id)}의 도감 문장을 맞춰요! ` : `${name(me.id)}, 기술을 골라 글자를 찾아 눌러요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
 
     // 기술 카드 특징 (2026-12-06 사용자 요청: 스킬명·데미지·어떤 타입에 강한지)
@@ -202,7 +202,7 @@ export default function battle(root, { go, S, app, params }) {
     const canSwap = Bt.alive(B.p).length > 1;
     const side = h('div', { class: 'side' },
       gaugeEl(),
-      full ? h('button', { class: 'btn red finbtn', onclick: () => openFinisher(moves) }, '🔥 필살기!') : null,
+      full ? h('button', { class: 'btn red finbtn', onclick: () => openFinisher(moves) }, '🌀 거다이맥스!') : null,
       hintBtn,
       h('button', { class: 'btn small ghost', onclick: () => pad.reset() }, '↩ 처음부터'),
       h('button', { class: `btn small ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
@@ -214,17 +214,17 @@ export default function battle(root, { go, S, app, params }) {
     window.__battle.menu = { moves, quiz: !!quiz, pad, pick: (i) => (sentMode ? pad.solve(i) : Sp.word(moves[i]).forEach((s) => pad.press(s))), finisher: () => openFinisher(moves) }; // 시험용으로도 열 수 있게 (화면엔 게이지가 차야 버튼이 보임)
   }
 
-  // 🔥 필살기 = 받아쓰기 (F)
+  // 🌀 거다이맥스 (2026-12-07 사용자 결정 — 필살기 이름을 바꾸고 쓸 때 포켓몬이 거대해짐) = 받아쓰기 / 소리 듣고 긴 문장
   function openFinisher(moves) {
     window.__spell = null;
     const foe = B.e[B.ei];
-    if (sentMode) { // 🔥 필살기 = 소리 듣고 가장 긴 문장 맞추기
+    if (sentMode) { // 🌀 거다이맥스 = 소리 듣고 가장 긴 문장 맞추기
       const me = B.p[B.pi];
       const info = (mid) => h('div', { class: 'sc-info' }, h('div', { class: 'sc-l1' }, typeChip(MBB.MOVES[mid].t), h('span', { class: 'sc-pow' }, `위력 ${MBB.MOVES[mid].p}`),
         Bt.eff(mid, foe.id) >= 2 ? h('span', { class: 'effb good' }, '👍2.5배') : null));
       const fb = sentenceBoard({ moves: moves.map((m) => [m, 0]), lv: me.lv, monId: foe.id, info, base: (n) => Se.baseSec(n, opp.stage, spellMul()), rng: srng, avoid: usedSent,
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: {}, finisher: true, onDone: (mid, sc, sent) => { usedSent.push(sent.text); doMove(mid, sc); } });
-      msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기! '), '기술을 고르면 긴 문장을 들려줘요. 듣고 순서대로! 안 틀리면 2배!');
+      msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스! '), '기술을 고르면 긴 문장을 들려줘요. 듣고 순서대로! 안 틀리면 2배!');
       ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl(),
         h('button', { class: 'btn small gold hintbtn', onclick: () => fb.cur && fb.cur.sent.audio && app.play([fb.cur.sent.audio]) }, '🔊 다시 듣기'),
         h('button', { class: 'btn small ghost', onclick: () => menu() }, '보통 공격으로'))));
@@ -235,7 +235,7 @@ export default function battle(root, { go, S, app, params }) {
     const badge = (mid) => { const e = Bt.eff(mid, foe.id); return h('span', { class: 'sbadge-in' }, typeChip(MBB.MOVES[mid].t), e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null); };
     const fb = finisherBoard({ words: moves, badge, play: (l) => app.play(l, 120), sfx: app.sfx, rng: srng,
       onDone: (mid, mistakes) => doMove(mid, { mult: Sp.finisher(mistakes), perfect: !mistakes, hint: 0, gauge: 0, fin: true }), onCancel: () => menu() });
-    msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기! '), '소리를 듣고 기술 이름을 써요. 안 틀리면 2배!');
+    msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스! '), '소리를 듣고 기술 이름을 써요. 안 틀리면 2배!');
     ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl())));
     window.__battle.menu = null;
     window.__fin = fb;
@@ -250,12 +250,12 @@ export default function battle(root, { go, S, app, params }) {
     return h('span', { class: 'spdline' }, '⚖️ 빠르기가 같아요. 누가 먼저일까?');
   }
 
-  // ---------- 필살기 게이지 ----------
+  // ---------- 거다이맥스 게이지 ----------
   const GAUGE_MAX = 3; // 힌트 없이 안 틀리면 2칸, 힌트 보고 안 틀리면 1칸
-  const gaugeEl = () => h('div', { class: `gauge ${(B.gauge || 0) >= GAUGE_MAX ? 'full' : ''}` }, h('small', {}, '필살기'),
+  const gaugeEl = () => h('div', { class: `gauge ${(B.gauge || 0) >= GAUGE_MAX ? 'full' : ''}` }, h('small', {}, '거다이맥스'),
     h('div', { class: 'gpips' }, Array.from({ length: GAUGE_MAX }, (_, i) => h('i', { class: i < (B.gauge || 0) ? 'on' : '' }, '⚡'))));
 
-  // 다 썼다 → 공격. sc = Spell.judge 결과 (필살기면 fin)
+  // 다 썼다 → 공격. sc = Spell.judge 결과 (거다이맥스면 fin)
   async function doMove(mid, sc) {
     window.__battle.menu = null; window.__spell = null; window.__fin = null;
     const mv = MBB.MOVES[mid];
@@ -286,7 +286,7 @@ export default function battle(root, { go, S, app, params }) {
     else {
       const was = B.gauge || 0;
       B.gauge = Math.min(GAUGE_MAX, was + sc.gauge);
-      if (was < GAUGE_MAX && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 필살기 준비 완료! 다음엔 🔥 받아쓰기로 2배!', 2200);
+      if (was < GAUGE_MAX && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 거다이맥스 준비 완료! 🌀 버튼을 눌러 봐요!', 2200);
     }
     window.__battle.gauge = B.gauge;
     window.__battle.lastSc = { mid, ...sc, bonus };
@@ -319,7 +319,11 @@ export default function battle(root, { go, S, app, params }) {
         const my = isMe ? B.my || {} : {};
         if (isMe && e.entry > 1) pop('🔁 등장 공격! 1.3배', 'super');
         if (isMe && e.tired < 1) await say(`${mv.n}, 지쳤어요! 위력 ${Math.round(e.tired * 100)}%. 다른 기술도 써 봐요!`, 1000);
-        if (my.fin) { pop('🔥 필살기!!', 'finisher'); app.voice('finisher'); await wait(500 * speed()); }
+        if (my.fin) { // 🌀 거다이맥스: 내 포켓몬이 거대해졌다가 공격 뒤 돌아온다
+          meImg.classList.add('gmax'); field.classList.add('gmax-sky');
+          pop('🌀 거다이맥스!!', 'finisher'); app.voice('finisher');
+          await say(`${name(att.id)}이(가) 거다이맥스! 엄청 커졌다!`, 900);
+        }
         const shot = vfx.attack(mv.t, isMe ? meImg : foeImg, isMe ? foeImg : meImg,
           { strong: mv.p >= 90 || my.fin, perfect: my.perfect || my.fin, eff: my.fin ? 2 : e.eff });
         if (my.fin) setTimeout(() => vfx.attack(mv.t, meImg, foeImg, { strong: true, eff: 1 }), 120); // 두 겹으로 크게
@@ -328,6 +332,7 @@ export default function battle(root, { go, S, app, params }) {
         if (my.perfect && !my.fin) { pop(my.blind ? '✨ 혼자 썼어요!' : '완벽!', 'perfect'); app.voice('perfect'); }
         if (e.eff > 0) anim(isMe ? foeImg : meImg, 'hurt', 400);
         setHp(isMe ? 'e' : 'p', e.hp, e.max);
+        if (my.fin) setTimeout(() => { meImg.classList.remove('gmax'); field.classList.remove('gmax-sky'); }, 900 * speed());
         await wait(300 * speed());
         if (e.eff >= 2) { pop('효과가 굉장해요!', 'super'); if (!my.perfect && !my.fin) app.voice('super'); await say('효과가 굉장해요!', 800); }
         else if (e.eff === 0) await say('효과가 없어요…', 800);
