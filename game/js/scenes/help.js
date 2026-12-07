@@ -1,5 +1,5 @@
 // 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
-import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-07d';
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-07e';
 const MBB = window.MBB;
 
 const TABS = [

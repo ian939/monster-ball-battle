@@ -176,5 +176,8 @@
     return rows;
   }
 
-  MBB.Progress = { WALL, withWall, CLS, GYM_REWARD, fresh, get, phase, gymOpponent, practiceOpponent, leagueOpponent, onWin, onLose, neighbors, teamAvg };
+  // 관장 규칙 설명: 배틀 방식(문장/글자)에 맞게 (2026-12-07)
+  const ruleText = (S, r) => (r ? ((S.settings.battleMode || 'sentence') === 'sentence' && r.ds) || r.d : '');
+
+  MBB.Progress = { ruleText, WALL, withWall, CLS, GYM_REWARD, fresh, get, phase, gymOpponent, practiceOpponent, leagueOpponent, onWin, onLose, neighbors, teamAvg };
 })();
