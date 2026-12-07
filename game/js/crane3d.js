@@ -1,7 +1,7 @@
 // 3D 인형뽑기 (plan §5). 볼 더미 = cannon-es 물리, 집게 = 스크립트 연출, 그림 = three.js 저해상도 + 툰 셰이딩 (도트 느낌).
 // 집게는 좌우(x)·앞뒤(z) 로 움직이고 내려간다. 7살이 깊이를 맞출 수 있게 바로 아래 조준점·그림자·위에서 본 지도를 같이 그린다.
-import * as THREE from '../vendor/three.module.min.js?v=2026-12-07c';
-import * as CANNON from '../vendor/cannon-es.js?v=2026-12-07c';
+import * as THREE from '../vendor/three.module.min.js?v=2026-12-07d';
+import * as CANNON from '../vendor/cannon-es.js?v=2026-12-07d';
 const MBB = window.MBB;
 
 export const W = 480, H = 360; // 내부 해상도 (정수배로 키워 보여 줌)
@@ -286,6 +286,22 @@ export class Crane3D {
     return true;
   }
 
+  // 다시 채우기 (2026-12-07 사용자 결정): 싹 비우고 처음부터 가득. 최종 자리를 먼저 정하고(마스터·하이퍼볼은 맨 아래)
+  // 아래층부터 위에서 떨어지는 모습을 보여 준다 (진짜 물리로 떨어뜨리면 무거운 볼이 튀어 위로 올라갈 수 있음)
+  refillAll(onDone) {
+    if (this.claw.st !== 'idle') return false;
+    const G = MBB.Gacha;
+    this.layout(G.ORDER.flatMap((k) => Array(G.FULL[k]).fill(k)), []);
+    const list = this.bodies().sort((a, b) => a.position.y - b.position.y);
+    const t0 = this.t + 0.2, gap = 0.03;
+    this.drop = new Map(list.map((b, i) => [b, t0 + i * gap]));
+    this.dropEnd = t0 + list.length * gap + 0.5;
+    this.dropDone = onDone;
+    this.claw.st = 'fill';
+    this.sync();
+    return true;
+  }
+
   // ---------- 조작 ----------
   start(gold) {
     if (this.claw.st !== 'idle') return false;
@@ -367,6 +383,21 @@ export class Crane3D {
   }
   sync() {
     for (const [b, m] of this.meshes) m.position.set(b.position.x, b.position.y, b.position.z); // 볼은 늘 정면 (회전 안 그림)
+    if (this.drop) { // 다시 채우기: 자기 차례가 되면 위에서 떨어진다 (중력처럼 점점 빨리)
+      for (const [b, m] of this.meshes) {
+        const at = this.drop.get(b);
+        if (at == null) continue;
+        const k = (this.t - at) / 0.45;
+        m.visible = k >= 0;
+        if (k >= 0 && k < 1) m.position.y = b.position.y + (1 - k * k) * 6;
+      }
+      if (this.t >= this.dropEnd) {
+        for (const m of this.meshes.values()) m.visible = true;
+        this.drop = null; this.claw.st = 'idle';
+        const f = this.dropDone; this.dropDone = null;
+        if (f) f();
+      }
+    }
   }
 
   update(dt) {

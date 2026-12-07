@@ -1,7 +1,7 @@
 // 인형뽑기 화면 — 3D 기계 (plan §5). 좌우·앞뒤로 옮기고 잡기
-import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-07c';
-import { showOpen } from './open.js?v=2026-12-07c';
-import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-07c';
+import { h, hold, resources, bgStyle, modal } from '../ui.js?v=2026-12-07d';
+import { showOpen } from './open.js?v=2026-12-07d';
+import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-07d';
 const MBB = window.MBB;
 const G = MBB.Gacha;
 
@@ -36,7 +36,7 @@ export default function catchScene(root, { go, S, app }) {
       ...Array.from({ length: G.SHARDS_FOR_GOLD }, (_, i) => h('span', { class: `shard-dot ${i < S.shards ? 'on' : ''}` }, '★')));
     const busy = crane && crane.state !== 'idle';
     startBox.replaceChildren();
-    ctrl.classList.toggle('hide', !busy);
+    ctrl.classList.toggle('hide', !busy || crane.state === 'fill'); // 다시 채우는 동안엔 조작 없음
     startBox.classList.toggle('hide', busy);
     if (busy) return;
     const goldNext = S.shards >= G.SHARDS_FOR_GOLD;
@@ -52,10 +52,20 @@ export default function catchScene(root, { go, S, app }) {
       `🔄 다시 채우기 · ${lack.map((k) => `${G.BALLS[k].n} ${ks.filter((x) => x === k).length}/${G.FULL[k]}`).slice(-1)[0]}`));
   };
 
+  // 🔄 다시 채우기: 한 번 더 묻고, 예 → 싹 비우고 처음부터 (떨어지는 모습)
   function refillNow() {
-    if (crane.state !== 'idle' || !crane.refillIfLow(true)) return;
-    S.machine = crane.snapshot(); Store.save();
-    app.sfx('coin'); say('볼을 가득 채웠어요! 마스터볼은 맨 아래에 있어요.');
+    if (crane.state !== 'idle') return;
+    modal({ title: '🔄 볼 다시 채우기', body: '지금 기계에 있는 볼을 모두 빼고, 처음부터 새로 가득 채울까요? (마스터볼은 맨 아래로 들어가요)',
+      buttons: [{ label: '아니요', cls: 'ghost' }, { label: '예, 다시 채워요', cls: 'blue', onClick: (c) => { c(); doRefill(); } }] });
+  }
+  function doRefill() {
+    const ok = crane.refillAll(() => {
+      S.machine = crane.snapshot(); Store.save();
+      say('볼을 가득 채웠어요! 마스터볼은 맨 아래에 있어요.');
+      refresh();
+    });
+    if (!ok) return;
+    app.sfx('coin'); say('볼이 쏟아져요! 🎉');
     refresh();
   }
   // 처음에 화살표를 안 움직이고 잡기를 누르는 실수 막기 (2026-12-07)
