@@ -71,13 +71,13 @@ with sync_playwright() as p:
         if i == 0:
             shot(page, '04-grab')
         # 결과: 열기 화면이 뜨거나, 집게가 돌아와 idle
-        page.wait_for_function('document.querySelector(".open-wrap") || __T.crane().state === "idle"', timeout=15000)
+        page.wait_for_function('document.querySelector(".open-wrap") || __T.crane().state === "idle"', timeout=40000)  # 한 판 13~19초 (볼이 멈출 때까지)
         if page.locator('.open-wrap').count():
             results['got'] += 1
-            page.wait_for_selector('.open-wrap .who', timeout=5000)
+            page.wait_for_selector('.open-wrap .who', timeout=15000)
             if results['got'] == 1:
                 shot(page, '05-open-shadow')
-            page.wait_for_selector('.open-btns:not(.hide)', timeout=8000)
+            page.wait_for_selector('.open-btns:not(.hide)', timeout=20000)
             if results['got'] == 1:
                 shot(page, '06-open-reveal')
             page.click('text=한 번 더!')
@@ -85,7 +85,7 @@ with sync_playwright() as p:
             results['miss'] += 1
             if results['miss'] == 1:
                 shot(page, '05b-miss')
-        page.wait_for_function('__T.crane().state === "idle"')
+        page.wait_for_function('__T.crane().state === "idle"', timeout=40000)
         time.sleep(0.3)
     S = page.evaluate('__T.S()')
     print('결과', results, '도감', len(S['dex']), '별조각', S['shards'], '코인', S['coins'], '사탕', S['candy'])
@@ -105,9 +105,9 @@ with sync_playwright() as p:
     page.evaluate('''(() => { const c = __T.crane(); const bs = c.balls().slice(); bs.sort((a,b)=>b.position.y-a.position.y); c.setPos(bs[0].position.x, bs[0].position.z); })()''')
     shot(page, '07-gold')
     page.locator('.grab').dispatch_event('pointerdown')
-    page.wait_for_selector('.open-wrap', timeout=15000)
+    page.wait_for_selector('.open-wrap', timeout=40000)
     ok(True, '황금 집게는 꼭 잡음')
-    page.wait_for_selector('.open-btns:not(.hide)', timeout=8000)
+    page.wait_for_selector('.open-btns:not(.hide)', timeout=20000)
     page.click('text=도감 보기')
     page.wait_for_selector('.scene.dex')
     time.sleep(0.5)
@@ -125,7 +125,7 @@ with sync_playwright() as p:
     page.locator('.start-box .btn').first.click()
     page.wait_for_function('__T.crane().state === "move"'); page.evaluate('(() => { const b = document.querySelector(".pb-U"); b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); b.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); })()')  # 한 번 움직여야 잡기가 켜짐
     page.locator('.grab').dispatch_event('pointerdown')
-    page.wait_for_function('__T.crane().state === "idle"', timeout=15000)
+    page.wait_for_function('__T.crane().state === "idle"', timeout=40000)
     time.sleep(0.2)
     ok(page.evaluate('__T.S().coins') == before, '빈 바닥이면 코인 돌려줌')
 
