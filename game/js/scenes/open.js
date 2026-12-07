@@ -1,5 +1,5 @@
 // 볼 열기 연출: 흔들흔들 ×3 → 펑 → 그림자 "누구일까?" → 짠! (plan §5.5)
-import { h, sprite, stars, typeChip, ballImg, wait, GRADE_NAME } from '../ui.js?v=2026-12-07a';
+import { h, sprite, stars, typeChip, ballImg, wait, GRADE_NAME } from '../ui.js?v=2026-12-07b';
 const MBB = window.MBB;
 
 export async function showOpen(r, app, { again, dex }) {
@@ -36,7 +36,7 @@ export async function showOpen(r, app, { again, dex }) {
     h('div', { class: 'no' }, `No.${String(r.id).padStart(3, '0')}`),
     h('div', { class: 'name' }, m.n),
     h('div', { class: 'meta' }, stars(r.grade), h('span', { class: 'gname' }, GRADE_NAME[r.grade]), ...m.t.map(typeChip)),
-    h('div', { class: 'note' }, r.isNew ? '새로 만났어요! 도감에 등록했어요 📖' : `또 만났네요! 사탕 ${r.candy}개를 받았어요 🍬`));
+    h('div', { class: 'note' }, r.isNew ? `새로 만났어요! 도감에 등록했어요 📖 사탕 🍬 ${r.candy}개!` : `또 만났네요! 사탕 🍬 ${r.candy}개를 받았어요`));
   if (r.isNew) stage.append(h('span', { class: 'new-badge' }, 'NEW'));
   await wait(400);
   btns.classList.remove('hide');

@@ -41,7 +41,7 @@ with sync_playwright() as p:
     # ② 코인
     page.evaluate('__parent.tab("coin")'); shot(page, 'coin')
     page.click('text=코인 +3'); ok(page.evaluate('__T.S().coins') == 8, '코인 +3')
-    page.click('.parent-body button:has-text("2판")'); ok(page.evaluate('__T.S().settings.quizRounds') == 2, '하루 코인 판 2판')
+    page.click('.parent-body button:has-text("5판")'); ok(page.evaluate('__T.S().settings.quizRounds') == 5, '하루 코인 판 5판')
     # ③ 설정
     page.evaluate('__parent.tab("set")'); shot(page, 'set')
     page.click('text=🔇 끄기'); ok(page.evaluate('__T.S().settings.sound') is False, '소리 끄기')

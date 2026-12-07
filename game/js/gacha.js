@@ -15,7 +15,9 @@
   const FULL = { monster: 37, super: 16, hyper: 5, master: 2 };
   const REFILL_BELOW = 20;
   const DIFF = { easy: 1.15, normal: 1, hard: 0.85 };
-  const CANDY = [0, 3, 5, 8, 12, 20]; // 중복일 때 등급별 사탕
+  const CANDY = [0, 3, 5, 8, 12, 20]; // 중복일 때 등급별 사탕 (더 받음)
+  // 볼을 뽑으면 늘 받는 사탕 (2026-12-07 사용자 결정 — 퀴즈 → 뽑기를 자주 하게)
+  const BALL_CANDY = { monster: 2, super: 3, hyper: 5, master: 8 };
   const SHARDS_FOR_GOLD = 5;
   const PRICE = 3;
 
@@ -55,7 +57,7 @@
     const grade = rollGrade(kind, rng);
     const id = pickMon(grade, dex, rng);
     const isNew = !(dex && dex[id]);
-    return { kind, grade, id, isNew, candy: isNew ? 0 : CANDY[grade] };
+    return { kind, grade, id, isNew, candy: BALL_CANDY[kind] + (isNew ? 0 : CANDY[grade]), extra: isNew ? 0 : CANDY[grade] };
   }
 
   // 집게 판정 (확률 아님). dist = 집게 가운데와 볼 가운데 가로 거리
@@ -72,8 +74,9 @@
   const tolOf = (kind, diff) => BALLS[kind].tol * (DIFF[diff] || 1);
 
   // 기계에 남은 볼 종류 목록 → 새로 넣을 볼 (적으면 한 통 채움, 마스터볼은 기계에 최대 1개)
-  function refill(kinds) {
-    if (kinds.length >= REFILL_BELOW) return [];
+  // force: 채우기 버튼 (2026-12-07) — 적지 않아도 모자란 만큼 채움
+  function refill(kinds, force) {
+    if (!force && kinds.length >= REFILL_BELOW) return [];
     const add = [];
     for (const k of ORDER) {
       const have = kinds.filter((x) => x === k).length;
@@ -82,5 +85,5 @@
     return add;
   }
 
-  MBB.Gacha = { BALLS, ORDER, FULL, CANDY, SHARDS_FOR_GOLD, PRICE, REFILL_BELOW, rollGrade, pickMon, open, judge, tolOf, refill, pools };
+  MBB.Gacha = { BALLS, ORDER, FULL, CANDY, BALL_CANDY, SHARDS_FOR_GOLD, PRICE, REFILL_BELOW, rollGrade, pickMon, open, judge, tolOf, refill, pools };
 })();

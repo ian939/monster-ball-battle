@@ -1,7 +1,7 @@
 // 인형뽑기 화면 — 3D 기계 (plan §5). 좌우·앞뒤로 옮기고 잡기
-import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-07a';
-import { showOpen } from './open.js?v=2026-12-07a';
-import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-07a';
+import { h, hold, resources, bgStyle } from '../ui.js?v=2026-12-07b';
+import { showOpen } from './open.js?v=2026-12-07b';
+import { Crane3D, MOVE_TIME } from '../crane3d.js?v=2026-12-07b';
 const MBB = window.MBB;
 const G = MBB.Gacha;
 
@@ -45,8 +45,22 @@ export default function catchScene(root, { go, S, app }) {
     const can = S.coins >= G.PRICE;
     startBox.append(h('button', { class: `btn big ${can ? 'blue' : 'off'}`, onclick: () => (can ? begin('coin') : say('코인이 모자라요. 퀴즈를 풀면 코인을 받아요!')) },
       h('i', { class: 'ic-coin' }), ` ${G.PRICE}개 넣고 시작${goldNext ? ' ✨' : ''}`));
+    // 🔄 다시 채우기 (2026-12-07): 모자란 볼이 있으면 언제든 (마스터볼을 다 뽑았어도 다시 도전)
+    const ks = crane ? crane.kinds() : [];
+    const lack = G.ORDER.filter((k) => ks.filter((x) => x === k).length < G.FULL[k]);
+    if (crane && lack.length) startBox.append(h('button', { class: 'btn ghost refill', onclick: refillNow },
+      `🔄 다시 채우기 · ${lack.map((k) => `${G.BALLS[k].n} ${ks.filter((x) => x === k).length}/${G.FULL[k]}`).slice(-1)[0]}`));
   };
 
+  function refillNow() {
+    if (crane.state !== 'idle' || !crane.refillIfLow(true)) return;
+    S.machine = crane.snapshot(); Store.save();
+    app.sfx('coin'); say('볼을 가득 채웠어요! 마스터볼은 맨 아래에 있어요.');
+    refresh();
+  }
+  // 처음에 화살표를 안 움직이고 잡기를 누르는 실수 막기 (2026-12-07)
+  let moved = false;
+  const lockGrab = (on) => { grabBtn.disabled = on; grabBtn.classList.toggle('off', on); grabBtn.textContent = on ? '먼저 움직여요 ◀▶' : '잡기!'; };
   function begin(kind) {
     app.sfx('coin');
     let gold = false;
@@ -58,6 +72,7 @@ export default function catchScene(root, { go, S, app }) {
     pay = { kind, usedShards };
     Store.save();
     crane.start(gold);
+    moved = false; lockGrab(true);
     if (gold) app.voice('gold');
     say(gold ? '✨ 황금 집게! 이번엔 꼭 잡혀요!' : '◀▶ 옆 · ▲▼ 앞뒤. 톡톡 누르면 조금씩! 점이 🟢 초록이면 잡기!');
     refresh();
@@ -132,14 +147,15 @@ export default function catchScene(root, { go, S, app }) {
 
   // 조작: 누르고 있는 방향들을 모아 x·z 로
   const held = new Set();
-  const apply = () => crane.setDir((held.has('R') ? 1 : 0) - (held.has('L') ? 1 : 0), (held.has('D') ? 1 : 0) - (held.has('U') ? 1 : 0));
+  const apply = () => { if (held.size && !moved) { moved = true; lockGrab(false); } doDir(); };
+  const doDir = () => crane.setDir((held.has('R') ? 1 : 0) - (held.has('L') ? 1 : 0), (held.has('D') ? 1 : 0) - (held.has('U') ? 1 : 0));
   const stops = Object.entries(pads).map(([d, el]) => hold(el, () => { held.add(d); apply(); }, () => { held.delete(d); apply(); }));
-  grabBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); crane.grab(); });
+  grabBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); if (moved) crane.grab(); });
   const KEYS = { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'U', ArrowDown: 'D' };
   const key = (e) => {
     const d = KEYS[e.key];
     if (d) { e.preventDefault(); if (e.type === 'keydown') held.add(d); else held.delete(d); apply(); return; }
-    if (e.type === 'keydown' && !e.repeat && (e.key === ' ' || e.key === 'Enter')) crane.grab();
+    if (e.type === 'keydown' && !e.repeat && (e.key === ' ' || e.key === 'Enter') && moved) crane.grab();
   };
   window.addEventListener('keydown', key);
   window.addEventListener('keyup', key);

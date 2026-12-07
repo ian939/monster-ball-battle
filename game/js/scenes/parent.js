@@ -1,6 +1,6 @@
 // 🔒 부모 모드 — 5탭: 기록 · 코인·보상 · 난이도·설정 · 놀이 시간 · 저장·초기화
 // 되돌릴 수 없는 일은 모두 글자를 직접 써야 실행 (typedConfirm)
-import { h, toast, typedConfirm } from '../ui.js?v=2026-12-07a';
+import { h, toast, typedConfirm } from '../ui.js?v=2026-12-07b';
 const MBB = window.MBB;
 
 const TABS = [['rec', '① 기록'], ['coin', '② 코인·보상'], ['set', '③ 난이도·설정'], ['time', '④ 놀이 시간'], ['data', '⑤ 저장·초기화']];
@@ -42,7 +42,7 @@ export default function parent(root, { go, S, app, params }) {
     const rounds = Q.day === today ? Q.dayRounds : 0;
     return h('div', { class: 'pgrid' },
       sec('오늘', h('p', {}, `놀이 시간 ${Math.round(play().sec / 60)}분${S.settings.dailyMin ? ` / ${S.settings.dailyMin + play().extra}분` : ' (제한 없음)'}`),
-        h('p', {}, `퀴즈 코인 판 ${rounds}/${S.settings.quizRounds == null ? 3 : S.settings.quizRounds || '∞'}`), h('p', {}, `코인 ${S.coins} · 🎟 ${S.tickets.free} · ✨ ${S.tickets.gold} · 🍬 ${S.candy}`)),
+        h('p', {}, `퀴즈 코인 판 ${rounds}/${S.settings.quizRounds == null ? MBB.Quiz.ROUNDS_PER_DAY : S.settings.quizRounds || '∞'}`), h('p', {}, `코인 ${S.coins} · 🎟 ${S.tickets.free} · ✨ ${S.tickets.gold} · 🍬 ${S.candy}`)),
       sec('게임 진행', h('p', {}, where), h('p', {}, `배틀 ${S.stats.battles}번 · 이긴 판 ${S.stats.wins}번`), h('p', {}, `도감 ${dexN}/649 · 가진 포켓몬 ${Object.keys(S.mons).length}마리`),
         h('p', {}, `상성 퀴즈 ${pct(tq.c, tq.n)} · 완벽 입력 ${S.stats.perfect}번`), h('p', {}, `최근 글자 배틀 안 틀린 비율 ${S.stats.lastAcc != null ? Math.round(S.stats.lastAcc * 100) + '%' : '-'}`)),
       sec('과목별 실력', h('table', { class: 'ptable' }, h('tr', {}, h('th', {}, '과목'), h('th', {}, '기준 단계'), h('th', {}, '레벨'), h('th', {}, '정답률'), h('th', {}, '스탬프')), ...subjRows)),
@@ -52,7 +52,7 @@ export default function parent(root, { go, S, app, params }) {
 
   // ---------- ② 코인·보상 ----------
   function coin() {
-    const r = S.settings.quizRounds == null ? 3 : S.settings.quizRounds;
+    const r = S.settings.quizRounds == null ? MBB.Quiz.ROUNDS_PER_DAY : S.settings.quizRounds;
     return h('div', { class: 'pcol' },
       sec(`코인 ${S.coins}개 (뽑기 1번 = ${MBB.Gacha.PRICE}코인)`, row(
         btn('코인 +3', () => { S.coins += 3; save('코인 +3'); }), btn('코인 +10', () => { S.coins += 10; save('코인 +10'); }),
@@ -62,7 +62,7 @@ export default function parent(root, { go, S, app, params }) {
         btn('뽑기권 모두 0', () => { S.tickets.free = 0; S.tickets.gold = 0; save('뽑기권 0'); }, 'ghost'))),
       sec(`🍬 사탕 ${S.candy}개 (포켓몬 레벨 올리기)`, row(btn('사탕 +5', () => { S.candy += 5; save('사탕 +5'); }), btn('사탕 +20', () => { S.candy += 20; save('사탕 +20'); }))),
       sec('퀴즈 — 하루 코인 받는 판 (한 판 = 10문제: 10개 4 · 8~9개 3 · 6~7개 2 · 그 밖 1, 레벨 통과 +3)',
-        pick(r, [[2, '2판'], [3, '3판'], [4, '4판'], [0, '제한 없음']], (v, n) => { S.settings.quizRounds = v; save(`하루 코인 판: ${n}`); })),
+        pick(r, [[3, '3판'], [5, '5판'], [10, '10판'], [0, '제한 없음']], (v, n) => { S.settings.quizRounds = v; save(`하루 코인 판: ${n}`); })),
       sec('퀴즈 돌아가며 하기 — 한 과목을 끝까지 풀면 나머지 과목을 한 번씩 해야 다시 열려요',
         pick(S.settings.quizRotate === false ? 'off' : 'on', [['on', '켜기 (추천)'], ['off', '끄기']], (v) => { S.settings.quizRotate = v === 'on'; save(v === 'on' ? '돌아가며 하기 켬' : '돌아가며 하기 끔'); })),
       h('p', { class: 'muted' }, '코인을 너무 많이 주면 퀴즈보다 뽑기가 목적이 되기 쉬워요. 상으로 줄 땐 뽑기권이 좋아요.'));

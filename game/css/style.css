@@ -204,3 +204,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .scene.catch .ctrl { gap: clamp(6px, 1.2vh, 12px); }
 .card-ic { line-height: 1.25; }
 .scene.catch .minimap { width: auto; max-width: 100%; aspect-ratio: 200 / 120; align-self: center; } /* 높이만 줄이면 가로로 늘어남 — 비율 고정 */
+.scene.catch .grab.off { font-size: clamp(18px, 2.8vh, 24px); } .scene.catch .refill { font-size: clamp(14px, 2.2vh, 18px); min-height: 48px; }

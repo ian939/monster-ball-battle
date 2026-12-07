@@ -1,9 +1,9 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-07a';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-07a';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-07a';
-import { evolveFlow } from './evolve.js?v=2026-12-07a';
-import { VFX } from '../vfx.js?v=2026-12-07a';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars } from '../ui.js?v=2026-12-07b';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-07b';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-07b';
+import { evolveFlow } from './evolve.js?v=2026-12-07b';
+import { VFX } from '../vfx.js?v=2026-12-07b';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -12,6 +12,7 @@ export default function battle(root, { go, S, app, params }) {
   // 체육관·리그는 지금 HP 로, 쓰러진 포켓몬은 빼고 (포켓몬 센터 js/center.js). 연습은 다치지 않음
   const Ctr = MBB.Center;
   const practice = opp.kind === 'practice';
+  const PRACTICE_EXP = 0.3;
   const party = practice ? S.team.slice(0, opp.party).filter((id) => S.mons[id]) : Ctr.ready(S, opp.party);
   const toCenter = () => go('center', { back: { name: 'battle', params } });
   const name = (id) => MBB.MONS[id].n;
@@ -162,7 +163,7 @@ export default function battle(root, { go, S, app, params }) {
     const tip = !quiz && (lostBefore || B.p.some((m) => m.hp <= 0)) ? Tips.during(S, B) : null;
     if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술은? 그 기술을 쓰면 1.2배!`);
     else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기 준비 완료! '), '🔥 버튼을 누르고 소리를 듣고 쓰면 2배!');
-    else msg.replaceChildren(sentMode ? `${name(me.id)}, 기술 카드를 고르고 문장을 맞춰요! ` : `${name(me.id)}, 기술을 골라 글자를 찾아 눌러요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
+    else msg.replaceChildren(sentMode ? `${name(me.id)}, 기술을 고르고 상대 ${name(foe.id)}의 도감 문장을 맞춰요! ` : `${name(me.id)}, 기술을 골라 글자를 찾아 눌러요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
 
     // 기술 카드 특징 (2026-12-06 사용자 요청: 스킬명·데미지·어떤 타입에 강한지)
     const effMark = (mid) => {
@@ -182,7 +183,7 @@ export default function battle(root, { go, S, app, params }) {
     };
     const sentBase = (n) => Se.baseSec(n, opp.stage, spellMul());
     const pad = sentMode
-      ? sentenceBoard({ moves: MBB.MONS[me.id].mv, lv: me.lv, monId: me.id, info, base: sentBase, rng: srng, avoid: usedSent,
+      ? sentenceBoard({ moves: MBB.MONS[me.id].mv, lv: me.lv, monId: foe.id, info, base: sentBase, rng: srng, avoid: usedSent,
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: sentRule, onDone: (mid, sc, sent) => { usedSent.push(sent.text); doMove(mid, sc); } })
       : spellBoard({
         moves: MBB.MONS[me.id].mv, lv: me.lv, nFake, rng: srng, base: (n) => Sp.baseSec(n, opp.stage, spellMul()), info,
@@ -221,7 +222,7 @@ export default function battle(root, { go, S, app, params }) {
       const me = B.p[B.pi];
       const info = (mid) => h('div', { class: 'sc-info' }, h('div', { class: 'sc-l1' }, typeChip(MBB.MOVES[mid].t), h('span', { class: 'sc-pow' }, `위력 ${MBB.MOVES[mid].p}`),
         Bt.eff(mid, foe.id) >= 2 ? h('span', { class: 'effb good' }, '👍2.5배') : null));
-      const fb = sentenceBoard({ moves: moves.map((m) => [m, 0]), lv: me.lv, monId: me.id, info, base: (n) => Se.baseSec(n, opp.stage, spellMul()), rng: srng, avoid: usedSent,
+      const fb = sentenceBoard({ moves: moves.map((m) => [m, 0]), lv: me.lv, monId: foe.id, info, base: (n) => Se.baseSec(n, opp.stage, spellMul()), rng: srng, avoid: usedSent,
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: {}, finisher: true, onDone: (mid, sc, sent) => { usedSent.push(sent.text); doMove(mid, sc); } });
       msg.replaceChildren(h('b', { class: 'fin-t' }, '🔥 필살기! '), '기술을 고르면 긴 문장을 들려줘요. 듣고 순서대로! 안 틀리면 2배!');
       ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl(),
@@ -386,7 +387,9 @@ export default function battle(root, { go, S, app, params }) {
     const rng = Store.rng('prog');
     S.stats.battles++;
     if (win) S.stats.wins++;
-    const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx], exp: s.exp }));
+    // 연습 배틀은 경험치 30% (2026-12-07 사용자 결정 — 연습으로 레벨이 너무 쉽게 올랐음)
+    const expMul = practice ? PRACTICE_EXP : 1;
+    const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx], exp: Math.max(1, Math.round(s.exp * expMul)) }));
     const rows = shares.filter((s) => S.mons[s.id]).map((s) => ({ ...s, r: Gr.addExp(s.id, S.mons[s.id], s.exp) }));
     const pr = opp.kind === 'practice' ? {} : win ? P.onWin(S, opp, rng) : P.onLose(S, opp, rng);
     if (B.spell && B.spell.n) S.stats.lastAcc = +(B.spell.c / B.spell.n).toFixed(2);

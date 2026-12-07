@@ -1,5 +1,5 @@
 // 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
-import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-07a';
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-07b';
 const MBB = window.MBB;
 
 const TABS = [
@@ -28,7 +28,7 @@ export default function help(root, { go, params }) {
 
   const VIEWS = {
     flow: () => h('div', { class: 'hflow' },
-      step('✏️', '퀴즈', '10문제를 끝까지 풀면 코인 1~4개 + 🍬 사탕 1~2개. 하루 3판까지!', 'quiz'), arrow(),
+      step('✏️', '퀴즈', '10문제를 끝까지 풀면 코인 1~4개 + 🍬 사탕 1~2개. 하루 10판까지!', 'quiz'), arrow(),
       step('🪙', '코인', '코인 3개 = 뽑기 1번. 뽑기권으로도 할 수 있어요.', null), arrow(),
       step('🎰', '뽑기', '몬스터볼을 잡으면 포켓몬이 나와요. 도감에 모아요!', 'catch'), arrow(),
       step('⚔️', '배틀', '체육관 8곳 → 리그 → 챔피언! 관장을 이기면 퀴즈 한 판 하고 다음으로.', 'adventure')),
@@ -40,7 +40,7 @@ export default function help(root, { go, params }) {
       h('div', { class: 'hcard' }, h('h3', {}, '2. 위의 볼부터 꺼내요'),
         h('p', {}, '마스터볼·하이퍼볼은 맨 아래에 숨어 있어요.'), h('p', {}, '오른쪽 "위에서 본 모습"에서 어두운 볼은 아직 못 들어요. 위의 볼을 먼저 뽑으면 드러나요!')),
       h('div', { class: 'hcard' }, h('h3', {}, '3. 톡톡 미세 조정'),
-        h('p', {}, '◀ ▶ 는 옆, ▲ ▼ 는 앞뒤.'), h('p', {}, '짧게 톡 누르면 조금, 꾹 누르면 빨리 움직여요.')),
+        h('p', {}, '◀ ▶ 는 옆, ▲ ▼ 는 앞뒤.'), h('p', {}, '짧게 톡 누르면 조금, 꾹 누르면 빨리 움직여요.'), h('p', {}, '화살표를 한 번은 움직여야 잡기! 버튼이 켜져요.')),
       h('div', { class: 'hcard' }, h('h3', {}, '4. 놓쳐도 괜찮아요'),
         h('p', {}, '무거운 볼은 옮기다 미끄러질 수 있어요.'), h('p', {}, '놓치면 ⭐ 별조각! 5개 모으면 다음 판은 ✨ 황금 집게 (꼭 잡혀요).'))),
 
@@ -53,7 +53,7 @@ export default function help(root, { go, params }) {
             ...G.BALLS[k].odds.map((o) => h('td', { class: o ? '' : 'zero' }, o ? `${o}%` : '-')),
             h('td', {}, tolName(G.BALLS[k].tol)), h('td', {}, G.BALLS[k].slip ? `${Math.round(G.BALLS[k].slip * 100)}%` : '없음')))),
         h('p', {}, '★1 흔해요 · ★2 드물어요 · ★3 귀해요 · ★4 영웅 · ★5 전설. 같은 등급이면 아직 못 만난 포켓몬이 2배 더 잘 나와요.'),
-        h('p', {}, `기계에는 몬스터볼 ${G.FULL.monster} · 슈퍼볼 ${G.FULL.super} · 하이퍼볼 ${G.FULL.hyper} · 마스터볼 ${G.FULL.master}개. ${G.REFILL_BELOW}개보다 적으면 새로 채워요.`));
+        h('p', {}, `기계에는 몬스터볼 ${G.FULL.monster} · 슈퍼볼 ${G.FULL.super} · 하이퍼볼 ${G.FULL.hyper} · 마스터볼 ${G.FULL.master}개. ${G.REFILL_BELOW}개보다 적으면 새로 채워요. 🔄 버튼으로 언제든 다시 채울 수 있어요. 볼을 뽑으면 🍬 사탕도 받아요 (몬스터볼 ${G.BALL_CANDY.monster} · 슈퍼볼 ${G.BALL_CANDY.super} · 하이퍼볼 ${G.BALL_CANDY.hyper} · 마스터볼 ${G.BALL_CANDY.master}개).`));
     },
 
     battle: () => h('div', { class: 'hgrid' },
@@ -62,7 +62,7 @@ export default function help(root, { go, params }) {
         h('p', {}, '🤔 상성 퀴즈: 표시가 ? 로 가려지면 잘 듣는 기술을 맞혀요. 맞히면 1.2배!'),
         h('p', {}, '😮‍💨 같은 기술을 연달아 쓰면 지쳐요 (70% → 50%). 다른 기술을 섞어 써요!')),
       (MBB.Store.get().settings.battleMode || 'sentence') === 'sentence' ? h('div', { class: 'hcard' }, h('h3', {}, '2. 문장을 맞춰 기술을 써요'),
-        h('p', {}, '왼쪽 기술 카드를 누르면 내 포켓몬의 도감 문장이 나와요. 낱말 칩을 순서대로 눌러요! 끝말은 미리 놓여 있어요.'),
+        h('p', {}, '왼쪽 기술 카드를 누르면 상대 포켓몬의 도감 문장이 나와요. 낱말 칩을 순서대로 눌러요! 끝말은 미리 놓여 있어요.'),
         h('p', {}, '센 기술일수록 문장이 길어요. 빨리 맞히면 ⚡ 최대 1.5배, 틀리면 위력이 반!'),
         h('p', {}, '💡 한 번 = 놓을 칩 반짝 (1.2배까지), 두 번 = 🔊 문장 듣기 (1배까지).'),
         h('p', {}, '⚡ 안 틀리면 필살기 게이지가 차요. 가득 차면 🔥 긴 문장을 듣고 맞히기 — 성공하면 2배!')) :

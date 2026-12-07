@@ -1,7 +1,7 @@
 // 3D 인형뽑기 (plan §5). 볼 더미 = cannon-es 물리, 집게 = 스크립트 연출, 그림 = three.js 저해상도 + 툰 셰이딩 (도트 느낌).
 // 집게는 좌우(x)·앞뒤(z) 로 움직이고 내려간다. 7살이 깊이를 맞출 수 있게 바로 아래 조준점·그림자·위에서 본 지도를 같이 그린다.
-import * as THREE from '../vendor/three.module.min.js?v=2026-12-07a';
-import * as CANNON from '../vendor/cannon-es.js?v=2026-12-07a';
+import * as THREE from '../vendor/three.module.min.js?v=2026-12-07b';
+import * as CANNON from '../vendor/cannon-es.js?v=2026-12-07b';
 const MBB = window.MBB;
 
 export const W = 480, H = 360; // 내부 해상도 (정수배로 키워 보여 줌)
@@ -277,8 +277,9 @@ export class Crane3D {
   }
   snapshot() { return this.bodies().map((b) => ({ k: b.kind, x: +b.position.x.toFixed(2), y: +b.position.y.toFixed(2), z: +b.position.z.toFixed(2) })); }
   kinds() { return this.bodies().map((b) => b.kind); }
-  refillIfLow() {
-    const add = MBB.Gacha.refill(this.kinds());
+  // force = 채우기 버튼: 모자란 볼을 모두 채움
+  refillIfLow(force) {
+    const add = MBB.Gacha.refill(this.kinds(), force);
     if (!add.length) return false;
     const keep = this.bodies().sort((a, b) => a.position.y - b.position.y).map((b) => b.kind);
     this.layout(add, keep);

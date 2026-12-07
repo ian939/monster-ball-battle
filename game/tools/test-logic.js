@@ -8,6 +8,21 @@ const Bt = MBB.Battle, Gr = MBB.Growth, P = MBB.Progress;
 
 // 글자 배틀 규칙은 tools/test-spell.js
 
+// ---------- 뽑기 사탕·다시 채우기 (2026-12-07) ----------
+{
+  const G = MBB.Gacha, r = MBB.rng('c');
+  const dex = {};
+  const a = G.open('monster', dex, r); dex[a.id] = 1;
+  ok(a.isNew && a.candy === G.BALL_CANDY.monster, '새 포켓몬이어도 볼 사탕 (몬스터볼 2)');
+  const all = Object.keys(MBB.MONS).reduce((o, k) => ((o[k] = 1), o), {});
+  const m = G.open('master', all, r);
+  ok(!m.isNew && m.candy === G.BALL_CANDY.master + G.CANDY[m.grade], '또 만나면 볼 사탕 + 중복 사탕');
+  const full = G.ORDER.flatMap((k) => Array(G.FULL[k]).fill(k));
+  const noMaster = full.filter((k) => k !== 'master');
+  ok(!G.refill(noMaster).length && G.refill(noMaster, true).join() === 'master,master', '채우기 버튼: 많이 남아도 모자란 마스터볼 2개를 채움');
+  ok(!G.refill(full, true).length, '가득이면 채울 것 없음');
+}
+
 // ---------- A 연속 사용 지침 · C 교체 첫 공격 (2026-12-06) ----------
 {
   const B = Bt.create({ player: [{ id: 6, lv: 40 }, { id: 9, lv: 40 }], enemy: [{ id: 143, lv: 40, hpMul: 50 }], seed: 'rep', acc: [0, 0] });

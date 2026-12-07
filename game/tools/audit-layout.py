@@ -117,6 +117,7 @@ STATES = [
     ('home', lambda p: go(p, 'home')),
     ('catch', lambda p: (go(p, 'catch'), p.wait_for_function('window.__crane', timeout=20000), time.sleep(1.2))),
     ('catch-play', lambda p: (go(p, 'catch'), p.wait_for_function('window.__crane', timeout=20000), p.click('.btn:has-text("넣고 시작")'), time.sleep(0.8))),
+    ('catch-refill', lambda p: (go(p, 'catch'), p.wait_for_function('window.__crane', timeout=20000), p.evaluate('(() => { const snap = __crane.snapshot().filter((b) => b.k !== "master"); __T.go("home"); const s = __T.S(); s.machine = snap; __T.save(); __T.go("catch"); })()'), p.wait_for_function('window.__crane', timeout=20000), time.sleep(0.8))),
     ('catch-msg', lambda p: (go(p, 'catch'), p.wait_for_function('window.__crane', timeout=20000),
         p.evaluate("document.querySelector('.scene.catch .bubble').textContent = '하이퍼볼 위에 다른 볼이 얹혀 있었어요. 위의 볼부터 먼저 꺼내 봐요! ⭐ 별조각 5개! 다음 판은 황금 집게예요!'"), time.sleep(0.2))),
     ('dex', lambda p: go(p, 'dex')),

@@ -60,7 +60,7 @@ with sync_playwright() as p:
     for i in range(8):
         # 시작 버튼 (무료권 먼저)
         page.locator('.start-box .btn').first.click()
-        page.wait_for_function('__T.crane().state === "move"')
+        page.wait_for_function('__T.crane().state === "move"'); page.evaluate('(() => { const b = document.querySelector(".pb-U"); b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); b.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); })()')  # 한 번 움직여야 잡기가 켜짐
         # 가장 위에 있는 볼 위로 옮긴다
         page.evaluate('''(() => { const c = __T.crane(); const bs = c.balls().slice();
             bs.sort((a, b) => b.position.y - a.position.y); const t = bs[%d %% Math.min(5, bs.length)]; c.setPos(t.position.x, t.position.z); })()''' % i)
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     page.evaluate('__T.S().shards = 5; __T.save(); __T.go("catch")')
     page.wait_for_selector('.scene.catch')
     page.locator('.start-box .btn').first.click()
-    page.wait_for_function('__T.crane().state === "move"')
+    page.wait_for_function('__T.crane().state === "move"'); page.evaluate('(() => { const b = document.querySelector(".pb-U"); b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); b.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); })()')  # 한 번 움직여야 잡기가 켜짐
     ok(page.evaluate('__T.S().shards') == 0, '별조각 5개 → 황금 집게로 씀')
     page.evaluate('''(() => { const c = __T.crane(); const bs = c.balls().slice(); bs.sort((a,b)=>b.position.y-a.position.y); c.setPos(bs[0].position.x, bs[0].position.z); })()''')
     shot(page, '07-gold')
@@ -123,7 +123,7 @@ with sync_playwright() as p:
     page.wait_for_selector('.scene.catch')
     before = page.evaluate('__T.S().coins')
     page.locator('.start-box .btn').first.click()
-    page.wait_for_function('__T.crane().state === "move"')
+    page.wait_for_function('__T.crane().state === "move"'); page.evaluate('(() => { const b = document.querySelector(".pb-U"); b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); b.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); })()')  # 한 번 움직여야 잡기가 켜짐
     page.locator('.grab').dispatch_event('pointerdown')
     page.wait_for_function('__T.crane().state === "idle"', timeout=15000)
     time.sleep(0.2)

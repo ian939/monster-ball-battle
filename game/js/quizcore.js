@@ -22,7 +22,7 @@
   const CLEAR_COINS = 3;
   // 🍬 사탕 (2026-12-06 사용자 요청): 코인 받는 판을 끝까지 풀면 8개 이상 2개, 그 밖 1개
   const ROUND_CANDY = (c) => (c >= 8 ? 2 : 1);
-  const ROUNDS_PER_DAY = 3;
+  const ROUNDS_PER_DAY = 10; // 2026-12-07 사용자 결정 (3 → 10)
   const BOARD = 30; // 스탬프판 한 장
 
   const freshSubj = () => ({ base: null, tested: null, open: 1, cleared: {}, best: {}, c: 0, n: 0 });

@@ -31,7 +31,8 @@ with sync_playwright() as p:
     moves = page.evaluate('__battle.menu.moves.map((m) => ({ m, p: MBB.MOVES[m].p, n: MBB.Sent.lenFor(MBB.MOVES[m].p) }))')
     page.locator('.scard.pick:not([disabled])').nth(0).click()
     cur = page.evaluate('(() => { const c = __battle.menu.pad.cur; return { text: c.sent.text, n: c.sent.P.words.length, pred: c.sent.P.words[c.sent.P.pred], mon: c.sent.id }; })()')
-    ok(cur['mon'] == 4 and abs(cur['n'] - moves[0]['n']) <= 1, f'파이리 도감 문장, 위력 {moves[0]["p"]} → {moves[0]["n"]}어절 근처 ({cur["text"]})')
+    foe = page.evaluate('__battle.B.e[__battle.B.ei].id')
+    ok(cur['mon'] == foe and foe != 4 and abs(cur['n'] - moves[0]['n']) <= 1, f'상대 포켓몬({foe}) 도감 문장, 위력 {moves[0]["p"]} → {moves[0]["n"]}어절 근처 ({cur["text"]})')
     ok(page.locator('.sslot').count() == cur['n'] and page.locator('.sslot.pred').inner_text() == cur['pred'] and page.locator('.schip').count() == cur['n'] - 1, '빈칸 + 끝말은 미리 놓임 + 칩 = 나머지 어절')
     # 위력이 센 기술 = 더 긴 문장
     big = max(range(len(moves)), key=lambda i: moves[i]['p'])

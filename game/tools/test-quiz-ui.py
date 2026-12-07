@@ -42,7 +42,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: m.type == 'error' and errors.append(m.text))
     page.goto(URL)
-    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRotate: false}}))')
+    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRotate: false, quizRounds: 3}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     page.click('.c-quiz'); page.wait_for_selector('.scene.quiz')
     shot(page, 'menu')
