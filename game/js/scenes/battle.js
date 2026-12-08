@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08j';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08j';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-08j';
-import { chargeBoard } from '../chargepad.js?v=2026-12-08j';
-import { evolveFlow } from './evolve.js?v=2026-12-08j';
-import { VFX } from '../vfx.js?v=2026-12-08j';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08l';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08l';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-08l';
+import { chargeBoard } from '../chargepad.js?v=2026-12-08l';
+import { evolveFlow } from './evolve.js?v=2026-12-08l';
+import { VFX } from '../vfx.js?v=2026-12-08l';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -121,6 +121,16 @@ export default function battle(root, { go, S, app, params }) {
     img.className = `bspr ${isMe ? 'me' : 'foe'} appear${m.big ? ' big' : ''}`;
     drawBox(side);
     drawBox(isMe ? 'e' : 'p'); // ⚡ 빠름 표시를 양쪽 다시
+  }
+  // 💢 입힌 데미지 숫자 (2026-12-08 사용자 요청): 맞은 포켓몬 위에 "-47" 이 튀어 오른다. 잘 들으면 크고 빨갛게
+  function dmgPop(target, n, eff) {
+    const fr = field.getBoundingClientRect(), r = target.getBoundingClientRect();
+    if (!fr.width) return;
+    const cls = eff >= 2 ? 'good' : eff === 0 ? 'none' : eff < 1 ? 'bad' : '';
+    const d = h('div', { class: `dmgpop ${cls}`, style: { left: `${((r.left + r.width / 2 - fr.left) / fr.width) * 100}%`, top: `${((r.top + r.height * 0.25 - fr.top) / fr.height) * 100}%` } },
+      eff === 0 ? '0' : `-${n}`);
+    fx.append(d);
+    setTimeout(() => d.remove(), 1500 * speed());
   }
   function anim(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); return wait(ms * speed()); }
   function pop(text, cls) {
@@ -429,6 +439,7 @@ export default function battle(root, { go, S, app, params }) {
         app.sfx(e.eff >= 2 ? 'grab' : 'shake');
         if (my.perfect && !my.fin) { pop(my.blind ? '✨ 혼자 썼어요!' : '완벽!', 'perfect'); app.voice('perfect'); }
         if (e.eff > 0) anim(isMe ? foeImg : meImg, 'hurt', 400);
+        dmgPop(isMe ? foeImg : meImg, e.dmg, e.eff);
         setHp(isMe ? 'e' : 'p', e.hp, e.max);
         if (my.fin) setTimeout(() => { meImg.classList.remove('gmax'); field.classList.remove('gmax-sky'); }, 900 * speed());
         await wait(300 * speed());

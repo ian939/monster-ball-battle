@@ -127,7 +127,7 @@ STATES = [
     ('dex-modal', lambda p: (go(p, 'dex'), p.locator('.dex-cell').first.click(), time.sleep(0.4))),
     ('team', lambda p: go(p, 'team')),
     ('team-modal', lambda p: (go(p, 'team'), p.evaluate('__team.detail(6)'), time.sleep(0.3))),
-    ('practice', lambda p: (go(p, 'team'), p.evaluate('__team.detail(6)'), p.locator('.mon-modal .mrow:not(.locked) .btn:has-text("연습")').first.click(), p.wait_for_selector('.practice-modal .stile'))),
+    ('move-info', lambda p: (go(p, 'team'), p.evaluate('__team.detail(6)'), p.locator('.mon-modal .mrow').first.click(), p.wait_for_selector('.move-info'))),
     ('adventure', lambda p: go(p, 'adventure')),
     ('adventure-league', lambda p: (p.evaluate('(() => { const s = __T.S(); s.prog.badges = 8; __T.save(); })()'), go(p, 'adventure'))),
     ('battle-intro', battle_menu),

@@ -213,8 +213,6 @@
 .mrow .btn { margin-left: auto; }
 .expbar { width: 100%; height: 10px; background: var(--edge); border: 2px solid #3a3566; }
 .expbar i { display: block; height: 100%; background: #7ef0ff; }
-.practice-modal { min-width: min(760px, 100%); }
-.practice-host { min-height: 300px; }
 
 /* 엔딩 */
 .scene.ending { align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
@@ -545,14 +543,10 @@
 /* 기술 수첩 */
 .wordv { display: inline-flex; gap: 2px; margin: 0 8px; }
 .wordv i { font-style: normal; font-size: 15px; font-weight: 700; background: var(--ink); color: #2a2440; padding: 1px 5px; }
-.practice-host { --ctlh: 200px; }
-.prac { display: flex; flex-direction: column; gap: 12px; }
-.prac .row { align-items: center; gap: 12px; }
 /* 글자 칸은 또렷한 고딕 (픽셀 글꼴은 받침이 뭉개져 "불"이 "붇"처럼 보임) */
 .stile, .sname, .fslot, .wordv i { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: 0; }
 .menu.spell .side .hintbtn { display: flex; flex-direction: column; line-height: 1.1; min-height: 52px; }
 .menu.spell .side .hintbtn small { font-size: 12px; opacity: .8; }
-.practice-host .spad { --st: 68px; } .practice-host { min-height: 0; }
 /* 글자 판 2판 (2026-12-06): 왼쪽 기술 카드(이름·특징) · 오른쪽 모든 글자를 섞은 판 */
 .spad { --st: clamp(44px, calc((var(--ctlh) - 30px) / 3), 64px); flex: 1; min-width: 0; display: flex; flex-direction: row; gap: 8px; }
 .scards { width: clamp(230px, 36%, 360px); flex: none; display: flex; flex-direction: column; gap: 4px; min-height: 0; }
@@ -579,8 +573,6 @@
 .spool-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .spool { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px; }
 .stile .hno { position: absolute; right: 3px; bottom: 0; font-size: 12px; color: #a06000; }
-.practice-host .spad { --st: 64px; }
-.practice-host .scards { width: 220px; }
 .sc-t { display: inline-block; font-size: 11px; line-height: 1.3; padding: 0 3px; margin-right: 2px; color: #fff; text-shadow: 1px 1px 0 #0008; border: 1px solid var(--edge); }
 .scard { padding: 1px 8px; gap: 0; }
 .sc-name { font-size: clamp(15px, 2.5vh, 20px); line-height: 1.1; }
@@ -590,10 +582,6 @@
 .qz-board h2 { font-size: clamp(24px, 4vh, 32px); }
 .qz-brow { padding: 4px 12px; }
 .qz-slots i { aspect-ratio: auto; height: clamp(18px, calc((var(--vh) - 380px) / 8), 44px); font-size: clamp(12px, 2vh, 18px); }
-/* 연습 창: 카드 위, 글자 판 아래 */
-.practice-host .spad { flex-direction: column; }
-.practice-host .scards { width: auto; }
-.practice-host .scard { flex: none; padding: 4px 10px; }
 .qz-slots i { height: clamp(16px, calc((var(--vh) - 430px) / 8), 44px); }
 
 /* 관장 뒤 퀴즈 잠금 (2026-12-06) */
@@ -714,3 +702,21 @@
 .fi-row.x4 b, .fi-row.x2 b { color: #7dff9a; } .fi-row.half b { color: #ffb38a; } .fi-row.zero b { color: #aab; }
 .fi-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .fi-mine { margin-top: 6px; font-size: 17px; color: var(--yellow); }
+
+/* 📖 기술 설명 (2026-12-08) — 기술 수첩 줄을 누르면 */
+button.mrow { width: 100%; text-align: left; color: inherit; font: inherit; border: 2px solid transparent; cursor: pointer; min-height: 44px; }
+button.mrow:active { border-color: var(--yellow); }
+.mrow .mi-go { margin-left: auto; opacity: .8; }
+.move-info { max-width: min(600px, 96vw); }
+.mi-top { display: flex; align-items: center; gap: 10px; }
+.mi-pow { font-size: 20px; }
+.mi-bar { flex: 1; height: 14px; background: rgba(255,255,255,.12); border: 2px solid var(--edge); }
+.mi-bar i { display: block; height: 100%; background: var(--yellow); }
+.mi-pts { margin: 0; padding-left: 4px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.4; }
+
+/* 💢 입힌 데미지 숫자 (2026-12-08) */
+.dmgpop { position: absolute; transform: translate(-50%, -50%); font-size: clamp(30px, 5vh, 44px); font-weight: 800; color: #fff; text-shadow: 3px 3px 0 var(--edge), -2px -2px 0 var(--edge), 2px -2px 0 var(--edge), -2px 2px 0 var(--edge); pointer-events: none; z-index: 7; animation: dmgUp 1.4s ease-out forwards; white-space: nowrap; }
+.dmgpop.good { color: #ff5a3c; font-size: clamp(38px, 6.5vh, 58px); }
+.dmgpop.bad { color: #b8c0d8; font-size: clamp(24px, 4vh, 34px); }
+.dmgpop.none { color: #8a8aa0; }
+@keyframes dmgUp { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); } 30% { transform: translate(-50%, -70%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -140%); } }
