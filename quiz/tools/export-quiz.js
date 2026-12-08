@@ -38,7 +38,9 @@ for (const [k, name] of Object.entries(NAMES)) {
   for (let l = 1; l <= D.MAX_STAGE; l++) {
     if (k === 'math') {
       const seen = new Set(); let n = 0, tries = 0;
-      while (n < (D.MATH[l].length > 7 ? 24 : 12) && tries < 800) {
+      // 3단계(7살 = 보통 아이의 레벨 1)는 60문제로 더 다양하게 (2026-12-08 사용자 요청)
+      const want = l === 3 ? 60 : D.MATH[l].length > 7 ? 24 : 12;
+      while (n < want && tries < 3000) {
         tries++;
         const gens = D.MATH[l]; const gi = n % gens.length;
         const q = gens[gi]();

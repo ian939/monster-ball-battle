@@ -672,3 +672,4 @@
 .chg-full { position: absolute; top: 40%; font-size: 34px; color: var(--yellow); text-shadow: 3px 3px 0 var(--edge); animation: chgUp .7s; z-index: 2; }
 .chg-chal { font-size: clamp(15px, 2.4vh, 20px); font-weight: 800; color: #3a2600; background: linear-gradient(#ffe680, #ffc233); border: 3px solid var(--edge); padding: 2px 12px; animation: chgUp .6s; }
 .chg-pow b { line-height: 1.15; } .chg-emo { line-height: 1.25; }
+.dex-own { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; } .dex-own .expbar { width: 200px; }
