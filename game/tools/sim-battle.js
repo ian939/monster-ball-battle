@@ -11,6 +11,7 @@ const FIN = process.argv[4] !== 'off'; // 필살기·상성 퀴즈 켜기 (끄�
 const QUIZ = FIN;
 const HINT = Number(process.argv[5] || 0.5); // 힌트를 보는 비율 (첫 글자·이름 반반)
 const RUNS = 200;
+const LIGHTUSE = Number(process.env.LIGHT || 0);
 const CHARGE = Number(process.env.CHARGE || 0); // 0 이면 문장·글자 방식, 0.85 처럼 주면 영어 충전 (한 문제 맞힐 확률)
 
 function bestMove(me, foe) {
@@ -30,7 +31,20 @@ function fight(S, opp, rng, seed) {
       continue;
     }
     const me = B.p[B.pi], foe = B.e[B.ei];
-    const mv = bestMove(me, foe);
+    let mv = bestMove(me, foe);
+    // 🪶 가벼운 기술로 기 모으기 (2026-12-08): LIGHT=0.5 처럼 주면 그 비율로 "가벼운 기술 → 센 기술" 순서로 씀
+    // LIGHT=smart: 상대가 더 빠르고 가벼운 기술로 쓰러뜨릴 수 있으면 먼저 쳐서 끝냄, 상대 HP 가 많으면 기 모으기
+    if (process.env.LIGHT === 'smart') {
+      const lt = Gr.movesAt(me.id, me.lv).filter((m) => Bt.light(m) && Bt.eff(m, foe.id) > 0);
+      const est = (m, x) => Bt.damage(me, foe, m, x * (me.ki && !Bt.light(m) ? Bt.KI : 1)).dmg;
+      const ko = lt.find((m) => est(m, 1.4) >= foe.hp);
+      if (ko && foe.st.spe >= me.st.spe && est(mv, 1.6) >= foe.hp) mv = ko;
+      else if (lt.length && !me.ki && est(mv, 1.6) * 2 < foe.hp) mv = lt[0];
+    } else
+    if (LIGHTUSE && !me.ki && !Bt.light(mv) && rng() < LIGHTUSE) {
+      const lt = Gr.movesAt(me.id, me.lv).filter((m) => Bt.light(m) && Bt.eff(m, foe.id) > 0);
+      if (lt.length) mv = lt.sort((a, b) => MBB.MOVES[b].p * Bt.eff(b, foe.id) - MBB.MOVES[a].p * Bt.eff(a, foe.id))[0];
+    }
     // 아이 모델 (2026-12-06 글자 배틀): 힌트 HINT(첫 글자·이름 반반), 걸린 시간 = 기본 시간 × 0.4~1.6, 틀림 MISS(힌트면 절반)
     let mult, gain;
     if (CHARGE) { // 영어 충전 (2026-12-08): 한 문제 맞힐 확률 CHARGE, 틀리거나 8개까지 계속 (순발형은 3개쯤에서 발사)

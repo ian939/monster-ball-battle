@@ -1,7 +1,7 @@
 // 영어 충전 판 (2026-12-08 사용자 결정 — 배틀 방식 "🇬🇧 영어 충전"). 규칙은 js/charge.js
 // 왼쪽 = 기술 카드(성장 유형·위력 그래프), 오른쪽 = 충전: 영어 단어 문제를 계속 풀며 위력을 모으고 🚀 발사.
 // 틀리면 모은 위력으로 바로 발사, 8개 다 맞히면 자동 발사. 거다이맥스면 오르는 폭 2배 + 맞힐 때마다 포켓몬이 커진다
-import { h } from './ui.js?v=2026-12-08d';
+import { h } from './ui.js?v=2026-12-08e';
 const MBB = window.MBB;
 const speed = () => MBB.SPEED || 1;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms * speed()));
@@ -10,7 +10,8 @@ export const wordSrc = (w) => `assets/voice/word/${w.id}.mp3`;
 /**
  * o: moves [[mid, 배우는 레벨]] · lv(내 포켓몬 레벨) · wordLv(1~3) · info(mid, locked) · rng · play(srcs) · sfx(k)
  *    recent(이번 배틀에 낸 단어 id, 고쳐 씀) · miss(틀렸던 단어 id, 고쳐 씀) · gmax · onGrow(k) · onDone(mid, sc)
- *    rule { forgive, boost, weakStart, noPic, n(보기 수), qSec(문제당 초), wave(보기 섞임) }
+ *    rule { forgive, boost, noPic, n(보기 수), qSec(문제당 초), wave(보기 섞임) }
+ *    vs(mid) → 이 상대에게 곱해지는 배수 (상성 × 💫기 모으기). 1 이 아니면 위력 아래에 "상대에겐 N" (상성 퀴즈 중엔 null)
  */
 export function chargeBoard(o) {
   const C = MBB.Charge;
@@ -35,6 +36,9 @@ export function chargeBoard(o) {
   right.replaceChildren(h('div', { class: 'sent-prompt' }, o.gmax ? '🌀 거다이맥스 충전! 기술을 고르면 영어 문제가 나와요. 맞힐 때마다 포켓몬이 커져요!' : '👈 기술을 고르면 영어 충전 시작! 맞힐수록 위력이 세져요.'));
 
   const powNow = () => C.power(cur.c.mid, cur.st.k, po);
+  const vsNow = () => (o.vs ? o.vs(cur.c.mid) : 1);
+  const realTxt = () => `${vsNow() >= 2 ? '👍' : vsNow() < 1 ? '👎' : '💫'}상대에겐 ${Math.round(powNow() * vsNow())}`;
+  const realEl = () => (vsNow() !== 1 ? h('em', { class: `chg-real ${vsNow() >= 2 ? 'good' : vsNow() < 1 ? 'bad' : 'ki'}` }, realTxt()) : null);
   function select(c) {
     if (done || c.locked) return;
     if (cur && cur.st.k > 0) return; // 충전을 시작했으면 기술을 못 바꿈
@@ -47,7 +51,7 @@ export function chargeBoard(o) {
   function head() {
     const p = powNow();
     return h('div', { class: 'chg-head' },
-      h('div', { class: 'chg-pow' }, h('small', {}, '위력'), h('b', {}, String(p))),
+      h('div', { class: 'chg-pow' }, h('small', {}, '위력'), h('b', {}, String(p)), realEl()),
       h('div', { class: 'chg-bar' }, h('i', { style: { width: `${(p / cur.max) * 100}%` } })),
       h('div', { class: 'chg-dots' }, Array.from({ length: C.MAX_Q }, (_, i) => h('i', { class: i < cur.st.k ? 'on' : '' }))),
       h('button', { class: 'btn red chg-fire', onclick: () => fire('stop') }, `🚀 발사!`));
@@ -93,6 +97,7 @@ export function chargeBoard(o) {
       o.sfx('right'); o.play([wordSrc(q.w)]);
       if (o.gmax && o.onGrow) o.onGrow(cur.st.k);
       const pw = right.querySelector('.chg-pow b'); if (pw) { pw.textContent = String(powNow()); pw.parentNode.classList.add('up'); }
+      const rl = right.querySelector('.chg-real'); if (rl) rl.textContent = realTxt();
       await wait(650);
       if (r === 'full') { right.prepend(h('div', { class: 'chg-full' }, '✨ 만점 충전!')); await wait(700); return fire('full'); }
       return ask();

@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08d';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08d';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-08d';
-import { chargeBoard } from '../chargepad.js?v=2026-12-08d';
-import { evolveFlow } from './evolve.js?v=2026-12-08d';
-import { VFX } from '../vfx.js?v=2026-12-08d';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08e';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08e';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-08e';
+import { chargeBoard } from '../chargepad.js?v=2026-12-08e';
+import { evolveFlow } from './evolve.js?v=2026-12-08e';
+import { VFX } from '../vfx.js?v=2026-12-08e';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -205,14 +205,24 @@ export default function battle(root, { go, S, app, params }) {
       return h('div', { class: 'sc-info' },
         h('div', { class: 'sc-l1' }, typeChip(mv.t), h('span', { class: 'sc-pow' }, `위력 ${mv.p}`), h('span', { class: 'sc-cat' }, mv.c === 'p' ? '👊물리' : '✨특수'),
           locked ? null : effMark(mid),
-          Bt.prio(mid) > 0 ? h('span', { class: 'priotag fast' }, '⏩먼저') : Bt.prio(mid) < 0 ? h('span', { class: 'priotag slow' }, '⏪나중') : null,
+          Bt.light(mid) ? h('span', { class: 'priotag fast light' }, '🪶먼저') : Bt.prio(mid) > 0 ? h('span', { class: 'priotag fast' }, '⏩먼저') : Bt.prio(mid) < 0 ? h('span', { class: 'priotag slow' }, '⏪나중') : null,
+          !locked && me.ki && !Bt.light(mid) ? h('span', { class: 'sc-ki' }, '💫1.5배') : null,
           !locked && mid === MBB.MONS[me.id].sig ? h('span', { class: 'sigst' }, '★') : null,
           !locked && Bt.fatigue(me, mid) < 1 ? h('span', { class: 'sc-tired' }, `😮‍💨${Math.round(Bt.fatigue(me, mid) * 100)}%`) : null, st ? h('span', { class: 'mst' }, '✦'.repeat(st)) : null),
-        h('div', { class: 'sc-l2' }, strong.length ? ['강해요 ', ...strong.map((t) => h('span', { class: 'sc-t', style: { background: MBB.TYPES[t].c } }, MBB.TYPES[t].n))] : '잘 듣는 타입이 없어요'));
+        h('div', { class: 'sc-l2' }, ...l2(mid, locked, strong)));
     };
+    // 5. 이 상대에게 실제로 몇이 되는지 (2026-12-08 사용자 결정): 위력 30 👍 → 75, 위력 90 👎 → 31
+    const real = (mid) => Math.round(MBB.MOVES[mid].p * Bt.eff(mid, foe.id));
+    function l2(mid, locked, strong) {
+      const e = Bt.eff(mid, foe.id), out = [];
+      if (!locked && !quiz && e !== 1) out.push(h('b', { class: `sc-real ${e >= 2 ? 'good' : e === 0 ? 'none' : 'bad'}` }, e === 0 ? '✖ 이 상대에겐 0' : `${e >= 2 ? '👍' : '👎'} 이 상대에겐 ${real(mid)}${e >= 2 ? '!' : ''}`));
+      if (Bt.light(mid)) out.push(h('span', { class: 'sc-light' }, out.length ? ' 💫다음 1.5배' : '🪶 먼저 치고 💫 다음 기술 1.5배'));
+      if (out.length) return out;
+      return strong.length ? ['강해요 ', ...strong.map((t) => h('span', { class: 'sc-t', style: { background: MBB.TYPES[t].c } }, MBB.TYPES[t].n))] : ['잘 듣는 타입이 없어요'];
+    }
     const sentBase = (n) => Se.baseSec(n, opp.stage, spellMul());
     const pad = chargeMode
-      ? chargeBoard({ moves: MBB.MONS[me.id].mv, lv: me.lv, wordLv, info, rng: srng, recent: recentWords, miss: S.wordMiss, stats: wordStat,
+      ? chargeBoard({ moves: MBB.MONS[me.id].mv, lv: me.lv, wordLv, info, rng: srng, vs: quiz ? null : (mid) => Bt.eff(mid, foe.id) * (me.ki && !Bt.light(mid) ? Bt.KI : 1), recent: recentWords, miss: S.wordMiss, stats: wordStat,
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: chargeRule, onDone: (mid, sc) => doMove(mid, sc) })
       : sentMode
       ? sentenceBoard({ moves: MBB.MONS[me.id].mv, lv: me.lv, monId: foe.id, info, base: sentBase, rng: srng, avoid: usedSent,
@@ -221,6 +231,8 @@ export default function battle(root, { go, S, app, params }) {
         moves: MBB.MONS[me.id].mv, lv: me.lv, nFake, rng: srng, base: (n) => Sp.baseSec(n, opp.stage, spellMul()), info,
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: spellRule, onDone: (mid, sc) => doMove(mid, sc),
       });
+    // 5. 효과 굉장한 카드는 반짝, 약한 카드는 흐리게
+    if (!quiz) pad.cards.forEach((c) => { const e = Bt.eff(c.mid, foe.id); const k = c.locked ? '' : e >= 2 ? 'eff-good' : e === 0 ? 'eff-none' : e < 1 ? 'eff-bad' : ''; if (k) c.el.classList.add(k); });
     const free = sentMode ? sentRule.free : spellRule.free;
     const hintLabel = () => chargeMode ? ['🔊 다시 듣기', null] : sentMode
       ? (pad.hint >= 2 ? ['🔊 다시 듣기', null] : [pad.hint === 1 ? '🔊 문장 듣기' : '💡 놓을 칩', h('small', {}, free ? '위력 그대로' : pad.hint === 1 ? '1배까지' : '1.2배까지')])
@@ -292,7 +304,7 @@ export default function battle(root, { go, S, app, params }) {
   // 누가 먼저 치나 (상대가 보통 기술을 쓴다고 보고)
   function speedLine(me, foe, moves) {
     const f = Bt.first(me, null, foe, null);
-    const hasFast = moves.some((m) => Bt.prio(m) > 0);
+    const hasFast = moves.some((m) => Bt.myPrio(m) > 0);
     if (f === 'p') return h('span', { class: 'spdline fast' }, '⚡ 내가 더 빨라서 먼저 공격해요!');
     if (f === 'e') return h('span', { class: 'spdline slow' }, hasFast ? '🐢 상대가 더 빨라요. ⏩ 기술은 먼저 나가요!' : '🐢 상대가 더 빨라서 먼저 공격해요.');
     return h('span', { class: 'spdline' }, '⚖️ 빠르기가 같아요. 누가 먼저일까?');
@@ -360,13 +372,15 @@ export default function battle(root, { go, S, app, params }) {
         const isMe = e.side === 'p';
         const att = isMe ? B.p[B.pi] : B.e[B.ei];
         const mv = MBB.MOVES[e.move];
-        const jumped = e === events.find((x) => x.t === 'hit') && Bt.prio(e.move) > 0 && att.st.spe <= (isMe ? B.e[B.ei] : B.p[B.pi]).st.spe;
-        if (jumped) pop('⏩ 먼저!', 'super');
-        await say(`${isMe ? '' : '상대 '}${name(att.id)}의 ${mv.n}!${jumped ? ' (⏩ 선제 기술)' : ''}`, 600);
+        const jumped = e === events.find((x) => x.t === 'hit') && (isMe ? Bt.myPrio : Bt.prio)(e.move) > 0 && att.st.spe <= (isMe ? B.e[B.ei] : B.p[B.pi]).st.spe;
+        const feather = isMe && Bt.light(e.move);
+        if (jumped) pop(feather ? '🪶 가벼워서 먼저!' : '⏩ 먼저!', 'super');
+        await say(`${isMe ? '' : '상대 '}${name(att.id)}의 ${mv.n}!${jumped ? (feather ? ' (🪶 가벼운 기술은 먼저!)' : ' (⏩ 선제 기술)') : ''}`, 600);
         anim(isMe ? meImg : foeImg, 'lunge', 300);
         // 이펙트가 날아가 맞는 순간에 결과가 나온다 (누른 순간이 아니라)
         const my = isMe ? B.my || {} : {};
         if (isMe && e.entry > 1) pop('🔁 등장 공격! 1.3배', 'super');
+        if (isMe && e.ki > 1) pop('💫 기 모은 공격! 1.5배', 'super');
         if (isMe && e.tired < 1) await say(`${mv.n}, 지쳤어요! 위력 ${Math.round(e.tired * 100)}%. 다른 기술도 써 봐요!`, 1000);
         if (my.fin) { // 🌀 거다이맥스: 내 포켓몬이 거대해졌다가 공격 뒤 돌아온다
           meImg.style.transform = ''; meImg.classList.add('gmax'); field.classList.add('gmax-sky');
@@ -387,6 +401,7 @@ export default function battle(root, { go, S, app, params }) {
         else if (e.eff === 0) await say('효과가 없어요…', 800);
         else if (e.eff < 1) await say('별로 효과가 없어요…', 700);
         else await wait(350 * speed());
+        if (isMe && e.kiNext && !e.faint) { pop('💫 기를 모았어요!', 'perfect'); await say('💫 기를 모았어요! 다음 기술은 1.5배!', 900); }
       } else if (e.t === 'faint') {
         const isMe = e.side === 'p';
         const m = isMe ? B.p[e.idx] : B.e[e.idx];

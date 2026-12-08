@@ -77,7 +77,8 @@ const Bt = MBB.Battle, Gr = MBB.Growth, P = MBB.Progress;
 {
   const slow = Bt.makeMon({ id: 7, lv: 10 }), fast = Bt.makeMon({ id: 25, lv: 30 });
   const QA = Object.keys(MBB.MOVES).map(Number).find((m) => MBB.MOVES[m].n === '전광석화');
-  const TK = 33, ES = Object.keys(MBB.MOVES).map(Number).find((m) => MBB.MOVES[m].n === '신속');
+  const TK = 34, // 누르기(85) — 위력 50 이하는 🪶 내 쪽이 먼저라 센 기술로
+    ES = Object.keys(MBB.MOVES).map(Number).find((m) => MBB.MOVES[m].n === '신속');
   ok(Bt.first(fast, TK, slow, TK) === 'p' && Bt.first(slow, TK, fast, TK) === 'e', '스피드 높은 쪽이 먼저');
   ok(Bt.first(slow, QA, fast, TK) === 'p', '느려도 전광석화(⏩+1)는 먼저');
   ok(Bt.first(slow, QA, fast, ES) === 'e', '상대가 신속(+2)이면 상대가 먼저');
