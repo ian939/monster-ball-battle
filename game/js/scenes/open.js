@@ -1,5 +1,5 @@
 // 볼 열기 연출: 흔들흔들 ×3 → 펑 → 그림자 "누구일까?" → 짠! (plan §5.5)
-import { h, sprite, stars, typeChip, ballImg, wait, GRADE_NAME } from '../ui.js?v=2026-12-08l';
+import { h, sprite, stars, typeChip, ballImg, wait, GRADE_NAME } from '../ui.js?v=2026-12-08m';
 const MBB = window.MBB;
 
 export async function showOpen(r, app, { again, dex }) {
@@ -46,7 +46,7 @@ export async function showOpen(r, app, { again, dex }) {
     h('button', { class: 'btn ghost big', onclick: () => { wrap.remove(); dex && dex(); } }, '도감 보기'));
 }
 
-// 🎯 레벨 돌림판 (2026-12-08 사용자 결정): 가진 포켓몬 최고 레벨 −12 ~ −2 (마스터볼은 +1 칸 더). 아이가 "멈춰!"를 누른다
+// 🎯 레벨 돌림판 (2026-12-08 사용자 결정): 가진 포켓몬 최고 레벨 −20 −15 −10 −5 −4 −3 −2 −1 (마스터볼은 +1 칸 더). 아이가 "멈춰!"를 누른다
 function lvWheel(r, app, wrap) {
   const G = MBB.Gacha, Store = MBB.Store, S = Store.get();
   if (!S.mons[r.id]) return Promise.resolve(null);
@@ -58,7 +58,7 @@ function lvWheel(r, app, wrap) {
   const grad = roll.wheel.map((d, i) => `${col(d)} ${i * seg}deg ${(i + 1) * seg}deg`).join(', ');
   const disc = h('div', { class: 'lvw-disc', style: { background: `conic-gradient(${grad})` } },
     roll.wheel.map((d, i) => h('div', { class: 'lvw-lab', style: { transform: `rotate(${(i + 0.5) * seg}deg)` } },
-      h('b', { class: d > 0 ? 'plus' : d === top ? 'top' : '' }, String(G.wheelLv(roll.base, d))))),
+      h('b', { class: d > 0 ? 'plus' : d === top ? 'best' : '' }, String(G.wheelLv(roll.base, d))))),
     h('div', { class: 'lvw-hub' }, 'Lv'));
   const res = h('div', { class: 'lvw-res' }, r.isNew ? '몇 레벨일까?' : `지금 Lv${roll.was}. 더 높게 나오면 올라가요!`);
   const stopBtn = h('button', { class: 'btn red big lvw-stop' }, '🎯 멈춰!');

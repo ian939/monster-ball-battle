@@ -213,7 +213,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .lvw-disc { position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--edge); box-shadow: 0 0 0 4px #fff6e0, 4px 6px 0 4px rgba(0,0,0,.4); }
 .lvw-lab { position: absolute; inset: 0; display: flex; justify-content: center; pointer-events: none; }
 .lvw-lab b { margin-top: 5%; font-size: clamp(12px, 2.3vh, 17px); color: #fff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000; font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 800; }
-.lvw-lab b.top, .lvw-lab b.plus { font-size: clamp(14px, 2.7vh, 20px); }
+.lvw-lab b.best, .lvw-lab b.plus { font-size: clamp(14px, 2.7vh, 20px); }
 .lvw-hub { position: absolute; left: 50%; top: 50%; width: 26%; height: 26%; transform: translate(-50%, -50%); border-radius: 50%; background: #fff6e0; color: #222; border: 3px solid var(--edge); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: clamp(13px, 2.4vh, 18px); }
 .lvw-ptr { position: absolute; left: 50%; top: -6%; transform: translateX(-50%); font-style: normal; font-size: clamp(26px, 5vh, 38px); color: var(--red); text-shadow: 2px 2px 0 var(--edge); z-index: 1; }
 .lvw-res { font-size: 18px; font-weight: 700; text-align: center; min-height: 2.6em; line-height: 1.3; }
