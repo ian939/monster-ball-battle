@@ -1,5 +1,5 @@
 // 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
-import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-07e';
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-08a';
 const MBB = window.MBB;
 
 const TABS = [
@@ -61,7 +61,12 @@ export default function help(root, { go, params }) {
         h('p', {}, '👍 = 2.5배로 세요!'), h('p', {}, '👎 = 조금밖에 안 들어가요'), h('p', {}, '✖ = 하나도 안 통해요'),
         h('p', {}, '🤔 상성 퀴즈: 표시가 ? 로 가려지면 잘 듣는 기술을 맞혀요. 맞히면 1.2배!'),
         h('p', {}, '😮‍💨 같은 기술을 연달아 쓰면 지쳐요 (70% → 50%). 다른 기술을 섞어 써요!')),
-      (MBB.Store.get().settings.battleMode || 'sentence') === 'sentence' ? h('div', { class: 'hcard' }, h('h3', {}, '2. 문장을 맞춰 기술을 써요'),
+      (MBB.Store.get().settings.battleMode || 'charge') === 'charge' ? h('div', { class: 'hcard' }, h('h3', {}, '2. 영어로 위력을 모아요'),
+        h('p', {}, '기술 카드를 누르면 영어 단어 문제가 계속 나와요. 맞힐 때마다 위력이 올라요! 🚀 발사를 누르면 공격.'),
+        h('p', {}, '⚡순발형은 처음부터 세고, 🌱대기만성형은 많이 맞히면 제일 세요. 틀리면 모은 위력으로 바로 발사돼요.'),
+        h('p', {}, '8개 다 맞히면 ✨ 만점 충전! 3개 이상 맞히면 거다이맥스 게이지가 차요.'),
+        h('p', {}, '🌀 거다이맥스: 맞힐 때마다 포켓몬이 커지고 위력이 2배로 올라요!')) :
+      (MBB.Store.get().settings.battleMode || 'charge') === 'sentence' ? h('div', { class: 'hcard' }, h('h3', {}, '2. 문장을 맞춰 기술을 써요'),
         h('p', {}, '왼쪽 기술 카드를 누르면 상대 포켓몬의 도감 문장이 나와요. 낱말 칩을 순서대로 눌러요! 끝말은 미리 놓여 있어요.'),
         h('p', {}, '센 기술일수록 문장이 길어요. 빨리 맞히면 ⚡ 최대 1.5배, 틀리면 위력이 반!'),
         h('p', {}, '💡 한 번 = 놓을 칩 반짝 (1.2배까지), 두 번 = 🔊 문장 듣기 (1배까지).'),

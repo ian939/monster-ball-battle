@@ -1,9 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-07e';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-07e';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-07e';
-import { evolveFlow } from './evolve.js?v=2026-12-07e';
-import { VFX } from '../vfx.js?v=2026-12-07e';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08a';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08a';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-08a';
+import { chargeBoard } from '../chargepad.js?v=2026-12-08a';
+import { evolveFlow } from './evolve.js?v=2026-12-08a';
+import { VFX } from '../vfx.js?v=2026-12-08a';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -162,7 +163,18 @@ export default function battle(root, { go, S, app, params }) {
   const nFake = (opp.stage === 'league' || opp.stage === 'master' ? 4 : 2) + (rk === 'trick' ? 3 : 0); // 판은 10칸이 안 되면 가짜로 채움
   const srng = Store.rng('spell');
   // 배틀 방식 (부모 모드 ③): 📝 문장 맞추기(기본, 2026-12-07) · 🔤 글자 찾기
-  const sentMode = (S.settings.battleMode || 'sentence') === 'sentence';
+  const bmode = S.settings.battleMode || 'charge'; // 🇬🇧 영어 충전이 기본 (2026-12-08)
+  const sentMode = bmode === 'sentence', chargeMode = bmode === 'charge';
+  const Ch = MBB.Charge;
+  const chargeRule = { forgive: rk === 'calm', boost: rk === 'focus' ? 1.5 : 1, weakStart: rk === 'heavy', noPic: rk === 'dark', n: rk === 'trick' || rk === 'storm' ? 4 : 3, qSec: rk === 'hot' || rk === 'storm' ? 7 : 0, wave: rk === 'wave' };
+  const wordLv = S.settings.wordLv || 1; // 배틀 영어 단어 레벨 (부모 모드 ③, 기본 Lv1)
+  const recentWords = [];
+  S.wordMiss = S.wordMiss || [];
+  const wordStat = (ok, w) => {
+    S.stats.words = S.stats.words || { c: 0, n: 0 }; S.stats.words.n++; if (ok) S.stats.words.c++;
+    S.wordMiss = S.wordMiss.filter((x) => x !== w.id); if (!ok) { S.wordMiss.push(w.id); if (S.wordMiss.length > 40) S.wordMiss.shift(); }
+  };
+  let testWrong = false; // 시험용
   const Se = MBB.Sent;
   const sentRule = { free: rk === 'calm', top: rk === 'focus' ? 1.8 : 1.5, reshuffle: rk === 'wave' || rk === 'storm', hintSec: rk === 'dark' ? 2 : 0, longer: rk === 'heavy' ? 1 : 0, fakes: rk === 'trick' ? 2 : 0 };
   const usedSent = [];
@@ -179,8 +191,8 @@ export default function battle(root, { go, S, app, params }) {
     const full = (B.gauge || 0) >= GAUGE_MAX;
     const tip = !quiz && (lostBefore || B.p.some((m) => m.hp <= 0)) ? Tips.during(S, B) : null;
     if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술은? 그 기술을 쓰면 1.2배!`);
-    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스 준비 완료! '), '🌀 버튼을 누르면 포켓몬이 거대해져요. 성공하면 2배!');
-    else msg.replaceChildren(sentMode ? `${name(me.id)}, 기술을 고르고 상대 ${name(foe.id)}의 도감 문장을 맞춰요! ` : `${name(me.id)}, 기술을 골라 글자를 찾아 눌러요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
+    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스 준비 완료! '), chargeMode ? '🌀 버튼을 누르면 영어 충전이 2배! 맞힐수록 포켓몬이 커져요!' : '🌀 버튼을 누르면 포켓몬이 거대해져요. 성공하면 2배!');
+    else msg.replaceChildren(chargeMode ? `${name(me.id)}, 기술을 고르고 영어 단어로 위력을 모아요! ` : sentMode ? `${name(me.id)}, 기술을 고르고 상대 ${name(foe.id)}의 도감 문장을 맞춰요! ` : `${name(me.id)}, 기술을 골라 글자를 찾아 눌러요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
 
     // 기술 카드 특징 (2026-12-06 사용자 요청: 스킬명·데미지·어떤 타입에 강한지)
     const effMark = (mid) => {
@@ -199,7 +211,10 @@ export default function battle(root, { go, S, app, params }) {
         h('div', { class: 'sc-l2' }, strong.length ? ['강해요 ', ...strong.map((t) => h('span', { class: 'sc-t', style: { background: MBB.TYPES[t].c } }, MBB.TYPES[t].n))] : '잘 듣는 타입이 없어요'));
     };
     const sentBase = (n) => Se.baseSec(n, opp.stage, spellMul());
-    const pad = sentMode
+    const pad = chargeMode
+      ? chargeBoard({ moves: MBB.MONS[me.id].mv, lv: me.lv, wordLv, info, rng: srng, recent: recentWords, miss: S.wordMiss, stats: wordStat,
+        play: (l) => app.play(l, 120), sfx: app.sfx, rule: chargeRule, onDone: (mid, sc) => doMove(mid, sc) })
+      : sentMode
       ? sentenceBoard({ moves: MBB.MONS[me.id].mv, lv: me.lv, monId: foe.id, info, base: sentBase, rng: srng, avoid: usedSent,
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: sentRule, onDone: (mid, sc, sent) => { usedSent.push(sent.text); doMove(mid, sc); } })
       : spellBoard({
@@ -207,12 +222,13 @@ export default function battle(root, { go, S, app, params }) {
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: spellRule, onDone: (mid, sc) => doMove(mid, sc),
       });
     const free = sentMode ? sentRule.free : spellRule.free;
-    const hintLabel = () => sentMode
+    const hintLabel = () => chargeMode ? ['🔊 다시 듣기', null] : sentMode
       ? (pad.hint >= 2 ? ['🔊 다시 듣기', null] : [pad.hint === 1 ? '🔊 문장 듣기' : '💡 놓을 칩', h('small', {}, free ? '위력 그대로' : pad.hint === 1 ? '1배까지' : '1.2배까지')])
       : (pad.hint >= 2 ? ['💡 다 보여 줬어요', null] : [pad.hint === 1 ? '💡 이름 보기' : '💡 첫 글자', h('small', {}, free ? '위력 그대로' : pad.hint === 1 ? '1배까지' : '1.2배까지')]);
     const hintBtn = h('button', { class: 'btn small gold hintbtn', onclick: () => moreHint() }, ...hintLabel());
     const moreHint = () => {
-      if (sentMode && !pad.cur) { toast('먼저 왼쪽 기술 카드를 눌러요!'); return; }
+      if ((sentMode || chargeMode) && !pad.cur) { toast('먼저 왼쪽 기술 카드를 눌러요!'); return; }
+      if (chargeMode) { pad.moreHint(); return; }
       if (sentMode && pad.hint >= 2) { if (pad.cur.sent.audio) app.play([pad.cur.sent.audio]); return; }
       pad.moreHint(); hintBtn.replaceChildren(...hintLabel().filter(Boolean)); hintBtn.classList.toggle('off', !sentMode && pad.hint >= 2);
     };
@@ -221,20 +237,35 @@ export default function battle(root, { go, S, app, params }) {
       gaugeEl(),
       full ? h('button', { class: 'btn red finbtn', onclick: () => openFinisher(moves) }, '🌀 거다이맥스!') : null,
       hintBtn,
-      h('button', { class: 'btn small ghost', onclick: () => pad.reset() }, '↩ 처음부터'),
+      chargeMode ? null : h('button', { class: 'btn small ghost', onclick: () => pad.reset() }, '↩ 처음부터'),
       h('button', { class: `btn small ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
       opp.kind === 'practice' ? h('button', { class: 'btn small ghost', onclick: () => go('adventure') }, '그만하기') : null);
     ctl.replaceChildren(h('div', { class: 'menu spell' }, pad.el, side));
     root.firstChild.classList.add('spell-mode');
-    window.__spell = { mode: sentMode ? 'sentence' : 'letter', press: (s) => pad.press(s), hint: () => moreHint(), get wrong() { return pad.wrong; }, seqOf: (i) => Sp.word(moves[i]), pad,
+    window.__spell = { mode: bmode, press: (s) => (chargeMode ? (testWrong = true) : pad.press(s)), hint: () => moreHint(), get wrong() { return chargeMode ? 'x' : pad.wrong; }, seqOf: (i) => Sp.word(moves[i]), pad,
       rule: sentMode ? sentRule : spellRule, nFake, base: sentMode ? sentBase : (n) => Sp.baseSec(n, opp.stage, spellMul()) };
-    window.__battle.menu = { moves, quiz: !!quiz, pad, pick: (i) => (sentMode ? pad.solve(i) : Sp.word(moves[i]).forEach((s) => pad.press(s))), finisher: () => openFinisher(moves) }; // 시험용으로도 열 수 있게 (화면엔 게이지가 차야 버튼이 보임)
+    window.__battle.menu = { moves, quiz: !!quiz, pad, pick: (i) => (chargeMode ? (pad.select(i), pad.cur.st.k = testWrong ? 0 : 5, testWrong = false, pad.fire()) : sentMode ? pad.solve(i) : Sp.word(moves[i]).forEach((s) => pad.press(s))), finisher: () => openFinisher(moves) }; // 시험용으로도 열 수 있게 (화면엔 게이지가 차야 버튼이 보임)
   }
 
   // 🌀 거다이맥스 (2026-12-07 사용자 결정 — 필살기 이름을 바꾸고 쓸 때 포켓몬이 거대해짐) = 받아쓰기 / 소리 듣고 긴 문장
   function openFinisher(moves) {
     window.__spell = null;
     const foe = B.e[B.ei];
+    if (chargeMode) { // 🌀 거다이맥스 충전: 오르는 폭 2배 + 맞힐 때마다 포켓몬이 커짐
+      const me = B.p[B.pi];
+      const info = (mid) => h('div', { class: 'sc-info' }, h('div', { class: 'sc-l1' }, typeChip(MBB.MOVES[mid].t), h('span', { class: 'sc-pow' }, `위력 ${MBB.MOVES[mid].p}`),
+        Bt.eff(mid, foe.id) >= 2 ? h('span', { class: 'effb good' }, '👍2.5배') : null));
+      const fb = chargeBoard({ moves: moves.map((m) => [m, 0]), lv: me.lv, wordLv, info, rng: srng, recent: recentWords, miss: S.wordMiss, stats: wordStat, gmax: true,
+        onGrow: (k) => { meImg.style.transform = `translateX(-${50 - 20 * (k / Ch.MAX_Q)}%) scale(${(2.8 + 2.4 * (k / Ch.MAX_Q)).toFixed(2)})`; field.classList.toggle('gmax-sky', k > 0); },
+        play: (l) => app.play(l, 120), sfx: app.sfx, rule: chargeRule, onDone: (mid, sc) => doMove(mid, sc) });
+      msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스! '), '영어 문제를 맞힐 때마다 포켓몬이 커지고 위력이 2배로 올라요!');
+      ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl(),
+        h('button', { class: 'btn small gold hintbtn', onclick: () => fb.moreHint() }, '🔊 다시 듣기'),
+        h('button', { class: 'btn small ghost', onclick: () => { meImg.style.transform = ''; field.classList.remove('gmax-sky'); menu(); } }, '보통 공격으로'))));
+      window.__battle.menu = null;
+      window.__fin = fb;
+      return;
+    }
     if (sentMode) { // 🌀 거다이맥스 = 소리 듣고 가장 긴 문장 맞추기
       const me = B.p[B.pi];
       const info = (mid) => h('div', { class: 'sc-info' }, h('div', { class: 'sc-l1' }, typeChip(MBB.MOVES[mid].t), h('span', { class: 'sc-pow' }, `위력 ${MBB.MOVES[mid].p}`),
@@ -309,7 +340,8 @@ export default function battle(root, { go, S, app, params }) {
     window.__battle.lastSc = { mid, ...sc, bonus };
     // 결과 한 줄
     const pct = Math.round(sc.mult * bonus * 100);
-    msg.textContent = sc.fin ? (sc.perfect ? `🔥 받아쓰기 성공! ${mv.n}! 위력 2배!` : `${mv.n}! 틀린 게 있어서 보통 위력이에요.`)
+    msg.textContent = sc.k != null ? `${sc.why === 'full' ? '✨ 만점 충전! ' : ''}${mv.n}! 영어 ${sc.k}개 맞혀서 위력 ${Math.round(sc.power * bonus)}${sc.fin ? ' (거다이맥스)' : ''}`
+      : sc.fin ? (sc.perfect ? `🔥 받아쓰기 성공! ${mv.n}! 위력 2배!` : `${mv.n}! 틀린 게 있어서 보통 위력이에요.`)
       : !sc.perfect ? `${mv.n}! 틀린 게 있어서 위력 ${pct}%`
       : sc.fast && !sc.hint ? `⚡ 빨라요! ${mv.n}! 위력 ${pct}%` : `${mv.n}! 위력 ${pct}%`;
     B.my = { perfect: sc.perfect && !sc.fin, blind: sc.perfect && !sc.hint, fin: !!sc.fin, quiz: bonus > 1 };
@@ -337,7 +369,7 @@ export default function battle(root, { go, S, app, params }) {
         if (isMe && e.entry > 1) pop('🔁 등장 공격! 1.3배', 'super');
         if (isMe && e.tired < 1) await say(`${mv.n}, 지쳤어요! 위력 ${Math.round(e.tired * 100)}%. 다른 기술도 써 봐요!`, 1000);
         if (my.fin) { // 🌀 거다이맥스: 내 포켓몬이 거대해졌다가 공격 뒤 돌아온다
-          meImg.classList.add('gmax'); field.classList.add('gmax-sky');
+          meImg.style.transform = ''; meImg.classList.add('gmax'); field.classList.add('gmax-sky');
           pop('🌀 거다이맥스!!', 'finisher'); app.voice('finisher');
           await say(`${name(att.id)}이(가) 거다이맥스! 엄청 커졌다!`, 900);
         }

@@ -3,7 +3,7 @@
 // 목표 (plan §14): 관장 첫 도전 승률 50~80%, 챔피언까지 배틀 60~110판 안팎.
 'use strict';
 const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js',
-  'js/spell.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
+  'js/spell.js', 'data/move-pp.js', 'js/charge.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
 const { Battle: Bt, Growth: Gr, Progress: P, Gacha: G } = MBB;
 const MISS = Number(process.argv[2] || 0.3); // 한 낱말에서 한 번이라도 틀릴 확률 (힌트 보면 절반)
 const PULL = Number(process.argv[3] || 0.6);
@@ -11,6 +11,7 @@ const FIN = process.argv[4] !== 'off'; // 필살기·상성 퀴즈 켜기 (끄�
 const QUIZ = FIN;
 const HINT = Number(process.argv[5] || 0.5); // 힌트를 보는 비율 (첫 글자·이름 반반)
 const RUNS = 200;
+const CHARGE = Number(process.env.CHARGE || 0); // 0 이면 문장·글자 방식, 0.85 처럼 주면 영어 충전 (한 문제 맞힐 확률)
 
 function bestMove(me, foe) {
   const ms = Gr.movesAt(me.id, me.lv);
@@ -31,12 +32,19 @@ function fight(S, opp, rng, seed) {
     const me = B.p[B.pi], foe = B.e[B.ei];
     const mv = bestMove(me, foe);
     // 아이 모델 (2026-12-06 글자 배틀): 힌트 HINT(첫 글자·이름 반반), 걸린 시간 = 기본 시간 × 0.4~1.6, 틀림 MISS(힌트면 절반)
-    const hint = rng() < HINT ? (rng() < 0.5 ? 1 : 2) : 0;
-    const sc = MBB.Spell.judge({ sec: 0.4 + rng() * 1.2, base: 1, mistakes: rng() < (hint ? MISS / 2 : MISS) ? 1 : 0, hint });
-    let mult = sc.mult;
+    let mult, gain;
+    if (CHARGE) { // 영어 충전 (2026-12-08): 한 문제 맞힐 확률 CHARGE, 틀리거나 8개까지 계속 (순발형은 3개쯤에서 발사)
+      let k = 0; const stopAt = MBB.Charge.kindOf(mv) === 'quick' ? 3 + Math.floor(rng() * 3) : 8;
+      while (k < stopAt && rng() < CHARGE) k++;
+      mult = MBB.Charge.mult(mv, k); gain = MBB.Charge.gaugeGain(k);
+    } else {
+      const hint = rng() < HINT ? (rng() < 0.5 ? 1 : 2) : 0;
+      const sc = MBB.Spell.judge({ sec: 0.4 + rng() * 1.2, base: 1, mistakes: rng() < (hint ? MISS / 2 : MISS) ? 1 : 0, hint });
+      mult = sc.mult; gain = sc.gauge;
+    }
     // F. 필살기: ⚡3칸이면 받아쓰기 (65% 성공 2배, 아니면 1배)
     const fin = FIN && (B.gauge || 0) >= 3;
-    if (fin) { B.gauge = 0; mult = rng() < 0.65 ? 2 : 1; } else B.gauge = Math.min(3, (B.gauge || 0) + sc.gauge);
+    if (fin) { B.gauge = 0; if (CHARGE) { let k = 0; while (k < 8 && rng() < CHARGE) k++; mult = MBB.Charge.mult(mv, k, { gmax: true }); } else mult = rng() < 0.65 ? 2 : 1; } else B.gauge = Math.min(3, (B.gauge || 0) + gain);
     // D. 상성 퀴즈: 새 상대마다 한 번, 👍 와 아닌 기술이 섞여 있으면 70% 로 맞혀 1.2배
     B.asked = B.asked || {};
     const ms = Gr.movesAt(me.id, me.lv), goods = ms.filter((m) => Bt.eff(m, foe.id) >= 2);

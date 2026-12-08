@@ -22,7 +22,7 @@ with sync_playwright() as p:
     page = b.new_page(viewport={'width': 1180, 'height': 820}, has_touch=True)
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(URL)
-    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, mons: {4: {lv: 40, exp: 0}}, team: [4], dex: {4: {n: 1}}}))')
+    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {battleMode: "sentence"}, mons: {4: {lv: 40, exp: 0}}, team: [4], dex: {4: {n: 1}}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     to_menu(page, PRACTICE)
     ok(page.evaluate('__spell.mode') == 'sentence', '기본 배틀 방식 = 문장 맞추기')

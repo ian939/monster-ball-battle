@@ -18,7 +18,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(URL)
     today = page.evaluate('MBB.Store.today()')
-    page.evaluate(f'''localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({{starter: true, healDay: "{today}", mons: {{25: {{lv: 8, exp: 0}}, 4: {{lv: 8, exp: 0}}, 7: {{lv: 8, exp: 0}}}}, team: [25, 4, 7], dex: {{25: {{n: 1}}}},
+    page.evaluate(f'''localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({{starter: true, settings: {{battleMode: "sentence"}}, healDay: "{today}", mons: {{25: {{lv: 8, exp: 0}}, 4: {{lv: 8, exp: 0}}, 7: {{lv: 8, exp: 0}}}}, team: [25, 4, 7], dex: {{25: {{n: 1}}}},
       prog: {{badges: 2, gymStep: 1, league: {{cls: "normal", rank: 3200, wins: 0}}, master: 0, champion: false, defenses: 0, losses: {{"gym2-leader": 3}}}}, stats: {{battles: 2, wins: 0, perfect: 0, lastAcc: 0.4}}}}))''')
     page.reload(); page.wait_for_selector('.scene.home')
     page.evaluate('__T.go("adventure")'); page.wait_for_selector('.scene.adventure')

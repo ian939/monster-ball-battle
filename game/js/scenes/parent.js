@@ -1,6 +1,6 @@
 // 🔒 부모 모드 — 5탭: 기록 · 코인·보상 · 난이도·설정 · 놀이 시간 · 저장·초기화
 // 되돌릴 수 없는 일은 모두 글자를 직접 써야 실행 (typedConfirm)
-import { h, toast, typedConfirm } from '../ui.js?v=2026-12-07e';
+import { h, toast, typedConfirm } from '../ui.js?v=2026-12-08a';
 const MBB = window.MBB;
 
 const TABS = [['rec', '① 기록'], ['coin', '② 코인·보상'], ['set', '③ 난이도·설정'], ['time', '④ 놀이 시간'], ['data', '⑤ 저장·초기화']];
@@ -44,7 +44,7 @@ export default function parent(root, { go, S, app, params }) {
       sec('오늘', h('p', {}, `놀이 시간 ${Math.round(play().sec / 60)}분${S.settings.dailyMin ? ` / ${S.settings.dailyMin + play().extra}분` : ' (제한 없음)'}`),
         h('p', {}, `퀴즈 코인 판 ${rounds}/${S.settings.quizRounds == null ? MBB.Quiz.ROUNDS_PER_DAY : S.settings.quizRounds || '∞'}`), h('p', {}, `코인 ${S.coins} · 🎟 ${S.tickets.free} · ✨ ${S.tickets.gold} · 🍬 ${S.candy}`)),
       sec('게임 진행', h('p', {}, where), h('p', {}, `배틀 ${S.stats.battles}번 · 이긴 판 ${S.stats.wins}번`), h('p', {}, `도감 ${dexN}/649 · 가진 포켓몬 ${Object.keys(S.mons).length}마리`),
-        h('p', {}, `상성 퀴즈 ${pct(tq.c, tq.n)} · 완벽 입력 ${S.stats.perfect}번`), h('p', {}, `최근 글자 배틀 안 틀린 비율 ${S.stats.lastAcc != null ? Math.round(S.stats.lastAcc * 100) + '%' : '-'}`)),
+        h('p', {}, `상성 퀴즈 ${pct(tq.c, tq.n)} · 완벽 입력 ${S.stats.perfect}번 · 배틀 영어 단어 ${pct((S.stats.words || {}).c || 0, (S.stats.words || {}).n || 0)}`), h('p', {}, `최근 글자 배틀 안 틀린 비율 ${S.stats.lastAcc != null ? Math.round(S.stats.lastAcc * 100) + '%' : '-'}`)),
       sec('과목별 실력', h('table', { class: 'ptable' }, h('tr', {}, h('th', {}, '과목'), h('th', {}, '기준 단계'), h('th', {}, '레벨'), h('th', {}, '정답률'), h('th', {}, '스탬프')), ...subjRows)),
       sec('최근 퀴즈', hist.length ? h('table', { class: 'ptable' }, ...hist) : h('p', { class: 'muted' }, '아직 없어요')),
       sec('최근 뽑기', pulls.length ? h('div', { class: 'row' }, ...pulls) : h('p', { class: 'muted' }, '아직 없어요')));
@@ -79,7 +79,8 @@ export default function parent(root, { go, S, app, params }) {
       }), 'ghost')));
     return h('div', { class: 'pcol' },
       sec('뽑기 난이도 (맞추는 범위 ×1.15 / ×1 / ×0.85)', pick(S.settings.craneDiff, [['easy', '쉬움'], ['normal', '보통'], ['hard', '어려움']], (v, n) => { S.settings.craneDiff = v; save(`뽑기 난이도: ${n}`); })),
-      sec('배틀 방식 — 기술을 쓰는 방법', pick(S.settings.battleMode || 'sentence', [['sentence', '📝 문장 맞추기 (도감 문장 순서)'], ['letter', '🔤 글자 찾기 (기술 이름)']], (v, n) => { S.settings.battleMode = v; save(`배틀 방식: ${n}`); })),
+      sec('배틀 방식 — 기술을 쓰는 방법', pick(S.settings.battleMode || 'charge', [['charge', '🇬🇧 영어 충전 (단어로 위력 모으기)'], ['sentence', '📝 문장 맞추기 (도감 문장)'], ['letter', '🔤 글자 찾기 (기술 이름)']], (v, n) => { S.settings.battleMode = v; save(`배틀 방식: ${n}`); })),
+      sec('배틀 영어 단어 레벨 (🇬🇧 영어 충전) — 충전의 마지막 문제는 한 단계 위 레벨', pick(S.settings.wordLv || 1, [[1, 'Lv1 영어유치원'], [2, 'Lv2 초등 1학년'], [3, 'Lv3 초등 2학년']], (v, n) => { S.settings.wordLv = v; save(`단어 레벨: ${n}`); })),
       sec('배틀 시간 (길수록 쉬워요)', pick(S.settings.showMul || 1, [[0.7, '×0.7'], [1, '×1'], [1.5, '×1.5'], [2, '×2']], (v, n) => { S.settings.showMul = v; save(`글자 시간 ${n}`); })),
       sec('관장을 이기면 퀴즈 한 판을 해야 다음 배틀 (끄면 계속 배틀 가능)', pick(S.settings.quizGate === false ? 'off' : 'on', [['on', '켜기'], ['off', '끄기']], (v) => { S.settings.quizGate = v === 'on'; if (v === 'off') delete S.quizGate; save(v === 'on' ? '관장 뒤 퀴즈 켬' : '관장 뒤 퀴즈 끔'); })),
       sec('소리', pick(S.settings.sound === false ? 'off' : 'on', [['on', '🔊 켜기'], ['off', '🔇 끄기']], (v) => { S.settings.sound = v === 'on'; app.setMuted(!S.settings.sound); save(v === 'on' ? '소리 켬' : '소리 끔'); })),

@@ -50,7 +50,7 @@ for (const kind of G.ORDER) {
   ok(j({ kind: 'master', dist: 0.19 }).grip && j({ kind: 'master', dist: 0.21 }).why === 'off', '마스터볼 허용 0.2');
   ok(j({ kind: 'monster', dist: 0, covered: true }).why === 'covered', '덮이면 정중앙이어도 못 듦');
   ok(j({ kind: 'master', dist: 0.6, covered: true, gold: true }).grip, '황금 집게 = 무조건');
-  ok(j({ kind: 'monster', dist: 0 }).slip === 0 && j({ kind: 'master', dist: 0 }).slip === 0.15, '미끄러짐: 몬스터 0, 마스터 15%');
+  ok(j({ kind: 'monster', dist: 0 }).slip === 0 && j({ kind: 'master', dist: 0 }).slip === 0.4, '미끄러짐: 몬스터 0, 마스터 40%');
   ok(j({ kind: 'hyper', dist: 0.3, diff: 'easy' }).grip && !j({ kind: 'hyper', dist: 0.3 }).grip, '쉬움이면 허용 오차가 넓다');
 }
 // 채우기

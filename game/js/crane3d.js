@@ -1,7 +1,7 @@
 // 3D 인형뽑기 (plan §5). 볼 더미 = cannon-es 물리, 집게 = 스크립트 연출, 그림 = three.js 저해상도 + 툰 셰이딩 (도트 느낌).
 // 집게는 좌우(x)·앞뒤(z) 로 움직이고 내려간다. 7살이 깊이를 맞출 수 있게 바로 아래 조준점·그림자·위에서 본 지도를 같이 그린다.
-import * as THREE from '../vendor/three.module.min.js?v=2026-12-07e';
-import * as CANNON from '../vendor/cannon-es.js?v=2026-12-07e';
+import * as THREE from '../vendor/three.module.min.js?v=2026-12-08a';
+import * as CANNON from '../vendor/cannon-es.js?v=2026-12-08a';
 const MBB = window.MBB;
 
 export const W = 480, H = 360; // 내부 해상도 (정수배로 키워 보여 줌)
@@ -260,8 +260,12 @@ export class Crane3D {
   // 쌓다가 위로 밀려 올라간 마스터·하이퍼볼을 바닥층 몬스터볼과 자리 바꿈 → 늘 맨 아래 (처음 채울 때만)
   sinkHeavy(all) {
     if (!all) return;
-    const bodies = this.bodies();
-    for (const heavy of bodies.filter((b) => (b.kind === 'master' || b.kind === 'hyper') && b.position.y > R + 0.3)) {
+    // 배출구로 굴러떨어진 볼은 더미 위로 돌려놓고, 자리 바꾸기에서도 뺀다 (2026-12-08 — 배출구 안 몬스터볼이 '가장 낮은 볼'로 뽑혀 마스터볼이 배출구로 들어갔음)
+    const inChute = (b) => (b.position.x < CHUTE.x1 + 0.1 && b.position.z > CHUTE.z0 - 0.1) || b.position.y < R - 0.25;
+    for (const b of this.bodies().filter(inChute)) { b.position.set(rnd(0, 4), 3.2, rnd(-2, 2)); b.velocity.set(0, 0, 0); b.wakeUp(); }
+    if (this.bodies().some((b) => b.position.y > 3)) this.settle(120);
+    const bodies = this.bodies().filter((b) => !inChute(b));
+    for (const heavy of bodies.filter((b) => (b.kind === 'master' || b.kind === 'hyper') && b.position.y > R + 0.25).sort((a, b) => (a.kind === 'master' ? -1 : 1) - (b.kind === 'master' ? -1 : 1))) {
       const low = bodies.filter((b) => b.kind === 'monster' && b.position.y < R + 0.2).sort((a, b) => a.position.y - b.position.y)[0];
       if (!low) break;
       [heavy.kind, low.kind] = [low.kind, heavy.kind];
@@ -392,6 +396,7 @@ export class Crane3D {
         if (k >= 0 && k < 1) m.position.y = b.position.y + (1 - k * k) * 6;
       }
       if (this.t >= this.dropEnd) {
+        this.sinkHeavy(true); // 떨어지는 동안 물리로 조금 움직였어도 무거운 볼은 맨 아래로 (한 번 더)
         for (const m of this.meshes.values()) m.visible = true;
         this.drop = null; this.claw.st = 'idle';
         const f = this.dropDone; this.dropDone = null;

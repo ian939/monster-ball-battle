@@ -38,7 +38,7 @@ with sync_playwright() as p:
     ok(hidden > 20, f'볼이 아래부터 차례로 떨어짐 (아직 안 떨어진 볼 {hidden}개)')
     shot(page, 'filling')
     page.wait_for_function('__crane.state === "idle"', timeout=15000)
-    st = page.evaluate('(() => { const b = __crane.bodies(); const m = b.filter((x) => x.kind === "master"); return { n: b.length, m: m.length, low: m.every((x) => x.position.y < 0.9) }; })()')
+    st = page.evaluate('(() => { const b = __crane.bodies(); const m = b.filter((x) => x.kind === "master"); return { n: b.length, m: m.length, low: m.every((x) => x.position.y < 0.9), ys: m.map((x) => +x.position.y.toFixed(2)) }; })()')
     ok(st['n'] == 60 and st['m'] == 2 and st['low'], f'싹 비우고 처음부터 60개, 마스터볼 2개 모두 맨 아래 ({st})')
     ok(page.locator('.btn.refill').count() == 0 and page.evaluate('__T.S().machine.length') == 60, '버튼 사라지고 저장됨')
     # 잡기 잠금

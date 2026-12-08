@@ -85,6 +85,9 @@ def go(page, name, params='{}'):
 
 def battle_menu(page):
     go(page, 'battle', '{ opp: MBB.Progress.gymOpponent(3, 1) }'); page.wait_for_selector('.scene.battle .intro'); time.sleep(0.3)
+def sentence(page):
+    page.evaluate('(() => { const s = __T.S(); s.settings.battleMode = "sentence"; __T.save(); })()')
+
 def letter(page):
     page.evaluate('(() => { const s = __T.S(); s.settings.battleMode = "letter"; __T.save(); })()')
 
@@ -130,10 +133,14 @@ STATES = [
     ('battle-intro', battle_menu),
     ('battle-menu', to_menu),
     # 📝 문장 맞추기 (기본)
-    ('battle-sent', lambda p: (to_menu(p), p.locator('.scard.pick:not([disabled])').last.click(), time.sleep(0.2))),
-    ('battle-sent-hint', lambda p: (to_menu(p), p.locator('.scard.pick:not([disabled])').last.click(), p.evaluate('__spell.hint(); __spell.hint()'))),
+    ('battle-sent', lambda p: (sentence(p), to_menu(p), p.locator('.scard.pick:not([disabled])').last.click(), time.sleep(0.2))),
+    ('battle-sent-hint', lambda p: (sentence(p), to_menu(p), p.locator('.scard.pick:not([disabled])').last.click(), p.evaluate('__spell.hint(); __spell.hint()'))),
     ('battle-finisher', lambda p: (to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), time.sleep(0.2))),
-    ('battle-finisher-sent', lambda p: (to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), p.locator('.sentpad .scard.pick').first.click(), time.sleep(0.2))),
+    ('battle-finisher-sent', lambda p: (sentence(p), to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), p.locator('.sentpad .scard.pick').first.click(), time.sleep(0.2))),
+    # 🇬🇧 영어 충전 (기본, 2026-12-08)
+    ('battle-charge', lambda p: (to_menu(p), p.locator('.scard.pick:not([disabled])').last.click(), p.wait_for_function('__battle.menu.pad.cur && __battle.menu.pad.cur.q'), time.sleep(0.3))),
+    ('battle-charge-4', lambda p: (p.evaluate('(() => { const s = __T.S(); s.settings.wordLv = 3; __T.save(); })()'), go(p, 'battle', '{ opp: MBB.Progress.gymOpponent(4, 1) }'), p.wait_for_selector('.scene.battle .intro'), p.click('.start'), p.wait_for_function('window.__battle && __battle.menu', timeout=20000), p.locator('.scard.pick:not([disabled])').last.click(), p.wait_for_function('__battle.menu.pad.cur && __battle.menu.pad.cur.q'), time.sleep(0.3))),
+    ('battle-charge-gmax', lambda p: (to_menu(p), p.evaluate('__battle.B.gauge = 3'), p.evaluate('__battle.menu.finisher()'), p.locator('.chgpad .scard.pick').first.click(), p.wait_for_function('__fin.cur && __fin.cur.q'), time.sleep(0.3))),
     # 🔤 글자 찾기 (부모 모드에서 고름)
     ('battle-letter', lambda p: (letter(p), to_menu(p))),
     ('battle-letter-hint', lambda p: (letter(p), to_menu(p), p.evaluate('__spell.hint(); __spell.hint()'))),
