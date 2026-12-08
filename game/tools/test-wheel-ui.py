@@ -25,7 +25,7 @@ with sync_playwright() as p:
         open_ball(page, 7, 'master', '{25: {lv: 30, exp: 0}, 4: {lv: 12, exp: 0}}')
         ok(page.locator('.lvw-lab').count() == 12, f'[{W}] 마스터볼 돌림판 12칸')
         labs = page.locator('.lvw-lab b').all_inner_texts()
-        ok(labs[0] == '20' and labs[-2] == '30' and labs[-1] == '31', f'[{W}] 칸 글자 Lv20 ~ 30, +1 칸 31 ({labs[0]}…{labs[-1]})')
+        ok(labs[0] == '18' and labs[-2] == '28' and labs[-1] == '31', f'[{W}] 칸 글자 Lv18 ~ 28, +1 칸 31 ({labs[0]}…{labs[-1]})')
         ok(page.locator('.open-btns.hide').count() == 1, f'[{W}] 멈추기 전엔 "한 번 더" 버튼 숨김')
         page.screenshot(path=os.path.join(OUT, f'wheel-spin-{W}.png'))
         # 겹침: 돌림판이 포켓몬 그림·이름과 겹치지 않음
@@ -41,7 +41,7 @@ with sync_playwright() as p:
           const a = ((Math.atan2(m.b, m.a) * 180 / Math.PI) + 360) % 360; const n = __wheel.roll.wheel.length; return Math.floor((((360 - a) % 360) + 360) % 360 / (360 / n)); })()''')
         ok(under == roll['idx'], f'[{W}] 바늘이 가리킨 칸 = 결과 칸 ({under} / {roll["idx"]})')
         lv = page.evaluate('MBB.Store.get().mons[7].lv')
-        ok(lv == roll['lv'] and 20 <= lv <= 31, f'[{W}] 새 포켓몬 레벨 = 돌림판 결과 Lv{lv}')
+        ok(lv == roll['lv'] and 18 <= lv <= 31, f'[{W}] 새 포켓몬 레벨 = 돌림판 결과 Lv{lv}')
         ok(f'Lv{lv}' in page.locator('.lvw-res').inner_text(), f'[{W}] 결과 글: {page.locator(".lvw-res").inner_text()}')
         page.wait_for_selector('.open-btns:not(.hide)')
         ok(True, f'[{W}] 멈춘 뒤 버튼이 나옴')
@@ -52,7 +52,7 @@ with sync_playwright() as p:
         ok('지금 Lv12' in page.locator('.lvw-res').inner_text(), f'[{W}] 가진 포켓몬: "지금 Lv12. 더 높게 나오면 올라가요!"')
         page.wait_for_function('window.__wheel && __wheel.done', timeout=20000)  # 안 눌러도 저절로 멈춤
         roll = page.evaluate('__wheel.roll'); lv = page.evaluate('MBB.Store.get().mons[4].lv')
-        ok(roll['up'] and lv == roll['lv'] and '올랐어요' in page.locator('.lvw-res').inner_text(), f'[{W}] 안 눌러도 멈추고, 20~30 이 나와 Lv12 → Lv{lv}')
+        ok(roll['up'] and lv == roll['lv'] and '올랐어요' in page.locator('.lvw-res').inner_text(), f'[{W}] 안 눌러도 멈추고, 18~28 이 나와 Lv12 → Lv{lv}')
         # 3) 가진 포켓몬이 이미 최고(Lv30)면 그대로
         open_ball(page, 25, 'monster', '{25: {lv: 30, exp: 5}}')
         page.click('.lvw-stop'); page.wait_for_function('window.__wheel && __wheel.done', timeout=15000)

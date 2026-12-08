@@ -1,5 +1,5 @@
 // 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
-import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-08g';
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-08h';
 const MBB = window.MBB;
 
 const TABS = [
@@ -54,7 +54,7 @@ export default function help(root, { go, params }) {
             h('td', {}, tolName(G.BALLS[k].tol)), h('td', {}, G.BALLS[k].slip ? `${Math.round(G.BALLS[k].slip * 100)}%` : '없음')))),
         h('p', {}, '★1 흔해요 · ★2 드물어요 · ★3 귀해요 · ★4 영웅 · ★5 전설. 같은 등급이면 아직 못 만난 포켓몬이 2배 더 잘 나와요.'),
         h('p', {}, `기계에는 몬스터볼 ${G.FULL.monster} · 슈퍼볼 ${G.FULL.super} · 하이퍼볼 ${G.FULL.hyper} · 마스터볼 ${G.FULL.master}개. ${G.REFILL_BELOW}개보다 적으면 새로 채워요. 🔄 버튼으로 언제든 다시 채울 수 있어요. 볼을 뽑으면 🍬 사탕도 받아요 (몬스터볼 ${G.BALL_CANDY.monster} · 슈퍼볼 ${G.BALL_CANDY.super} · 하이퍼볼 ${G.BALL_CANDY.hyper} · 마스터볼 ${G.BALL_CANDY.master}개).`),
-        h('p', {}, '🎡 레벨 돌림판: 볼에서 나온 포켓몬은 돌림판으로 레벨을 정해요. 내 포켓몬 중 가장 높은 레벨에서 −10 ~ 0. 🌈 마스터볼은 +1 칸이 더 있어요! 이미 가진 포켓몬은 더 높게 나오면 레벨이 올라가요.'));
+        h('p', {}, '🎡 레벨 돌림판: 볼에서 나온 포켓몬은 돌림판으로 레벨을 정해요. 내 포켓몬 중 가장 높은 레벨에서 −12 ~ −2. 🌈 마스터볼은 +1 칸이 더 있어요! 이미 가진 포켓몬은 더 높게 나오면 레벨이 올라가요.'));
     },
 
     battle: () => h('div', { class: 'hgrid' },
