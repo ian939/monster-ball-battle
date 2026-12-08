@@ -79,8 +79,16 @@ function pull(S, rng) {
   const kind = r < 0.6 ? 'monster' : r < 0.9 ? 'super' : r < 0.99 ? 'hyper' : 'master';
   const o = G.open(kind, S.dex, rng);
   S.dex[o.id] = 1;
-  if (!S.mons[o.id]) S.mons[o.id] = { lv: Math.max(5, P.teamAvg(S) - 2), exp: 0 };
-  else S.candy += o.candy;
+  if (process.env.WHEEL === '0') { // 예전: 팀 평균 −2
+    if (!S.mons[o.id]) S.mons[o.id] = { lv: Math.max(5, P.teamAvg(S) - 2), exp: 0 };
+    else S.candy += o.candy;
+    return;
+  }
+  // 🎡 레벨 돌림판 (2026-12-08): 최고 레벨 −10~0, 마스터볼 +1. 가진 포켓몬은 높게 나오면 올림
+  const isNew = !S.mons[o.id];
+  if (isNew) S.mons[o.id] = { lv: 5, exp: 0 }; else S.candy += o.candy;
+  const roll = G.rollLv(S, o.id, kind, isNew, rng);
+  if (roll.up) { S.mons[o.id].lv = roll.lv; S.mons[o.id].exp = 0; }
 }
 const power = (S, id) => S.mons[id].lv * 10 + MBB.MONS[id].s.reduce((a, b) => a + b, 0) / 10;
 function pickTeam(S) {

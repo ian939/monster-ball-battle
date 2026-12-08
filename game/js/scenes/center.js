@@ -1,7 +1,7 @@
 // 포켓몬 센터. 규칙은 js/center.js
 // 2026-12-06 두 번째 결정: 다친 포켓몬(HP 남음)은 공짜로 모두 치료, 쓰러진 포켓몬(HP 0)은 한 마리에 코인 1개. 다음 날 자동 회복
 // params: { back: { name, params } } — 치료한 뒤 돌아갈 곳 (배틀이면 "다시 도전!")
-import { h, bgStyle, spriteSrc, resources, wait } from '../ui.js?v=2026-12-08e';
+import { h, bgStyle, spriteSrc, resources, wait } from '../ui.js?v=2026-12-08g';
 const MBB = window.MBB;
 
 export default function center(root, { go, S, app, params }) {

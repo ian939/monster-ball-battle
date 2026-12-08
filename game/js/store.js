@@ -83,6 +83,14 @@
     const avg = lv.length ? lv.reduce((a, b) => a + b, 0) / lv.length : 5;
     return Math.max(5, Math.round(avg) - 2);
   };
+  // 레벨 돌림판 결과 적용 (Gacha.rollLv). 올라갈 때만 바꾸고 경험치는 0 부터
+  Store.applyLv = function (id, roll) {
+    const s = Store.get(), m = s.mons[id];
+    if (!m || !roll.up) return false;
+    m.lv = roll.lv; m.exp = 0;
+    Store.save();
+    return true;
+  };
   // 도감 이정표 보상 (plan §8)
   const MILESTONES = [[10, { free: 1 }], [30, { free: 2 }], [50, { free: 2 }], [100, { free: 3 }], [151, { gold: 2 }], [251, { gold: 2 }], [386, { gold: 3 }], [649, { gold: 5 }]];
   Store.addMon = function (id, kind) {

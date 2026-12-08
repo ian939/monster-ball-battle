@@ -85,5 +85,23 @@
     return add;
   }
 
-  MBB.Gacha = { BALLS, ORDER, FULL, CANDY, BALL_CANDY, SHARDS_FOR_GOLD, PRICE, REFILL_BELOW, rollGrade, pickMon, open, judge, tolOf, refill, pools };
+  // ---------- 레벨 돌림판 (2026-12-08 사용자 결정) ----------
+  // 볼에서 나온 포켓몬의 레벨 = 가진 포켓몬 최고 레벨 + 돌림판 칸 (−10 ~ 0, 칸 크기 모두 같음). 마스터볼만 +1 칸 하나 더. 최소 Lv5
+  // 이미 가진 포켓몬이면 지금보다 높게 나올 때만 올려 줌. 새 포켓몬은 기준에서 자기를 뺀다
+  const WHEEL_MIN = -10, LV_FLOOR = 5;
+  const wheelOf = (kind) => { const w = []; for (let d = WHEEL_MIN; d <= 0; d++) w.push(d); if (kind === 'master') w.push(1); return w; };
+  function wheelBase(S, id, isNew) {
+    const lv = Object.entries(S.mons || {}).filter(([k]) => !(isNew && +k === +id)).map(([, m]) => m.lv || 5);
+    return lv.length ? Math.max(...lv) : LV_FLOOR;
+  }
+  const wheelLv = (base, d) => Math.max(LV_FLOOR, Math.min(100, base + d));
+  // → { wheel, base, idx(멈출 칸), d, lv, was(가진 레벨·새 포켓몬은 null), up(레벨이 바뀜) }
+  function rollLv(S, id, kind, isNew, rng) {
+    const wheel = wheelOf(kind), base = wheelBase(S, id, isNew);
+    const idx = Math.floor(rng() * wheel.length), d = wheel[idx], lv = wheelLv(base, d);
+    const was = isNew ? null : (S.mons[id] || {}).lv || null;
+    return { wheel, base, idx, d, lv, was, up: was == null || lv > was };
+  }
+
+  MBB.Gacha = { BALLS, ORDER, FULL, CANDY, BALL_CANDY, SHARDS_FOR_GOLD, PRICE, REFILL_BELOW, rollGrade, pickMon, open, judge, tolOf, refill, pools, WHEEL_MIN, LV_FLOOR, wheelOf, wheelBase, wheelLv, rollLv };
 })();

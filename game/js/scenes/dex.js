@@ -1,6 +1,6 @@
 // 도감 (plan §8)
-import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, filterBar, passFilter } from '../ui.js?v=2026-12-08e';
-import { evolveFlow } from './evolve.js?v=2026-12-08e';
+import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, filterBar, passFilter } from '../ui.js?v=2026-12-08g';
+import { evolveFlow } from './evolve.js?v=2026-12-08g';
 const MBB = window.MBB;
 
 export default function dex(root, { go, S, app }) {

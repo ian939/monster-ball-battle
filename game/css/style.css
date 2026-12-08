@@ -205,3 +205,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .card-ic { line-height: 1.25; }
 .scene.catch .minimap { width: auto; max-width: 100%; aspect-ratio: 200 / 120; align-self: center; } /* 높이만 줄이면 가로로 늘어남 — 비율 고정 */
 .scene.catch .grab.off { font-size: clamp(18px, 2.8vh, 24px); } .scene.catch .refill { font-size: clamp(14px, 2.2vh, 18px); min-height: 48px; }
+
+/* 🎡 레벨 돌림판 (2026-12-08) */
+.lvw-box { position: absolute; right: 3vw; top: 50%; transform: translateY(-50%); width: min(290px, 30vw, 44vh); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2; }
+.lvw-title { font-size: 22px; font-weight: 700; text-shadow: 2px 2px 0 var(--edge); white-space: nowrap; }
+.lvw-wheel { position: relative; width: 100%; aspect-ratio: 1; }
+.lvw-disc { position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--edge); box-shadow: 0 0 0 4px #fff6e0, 4px 6px 0 4px rgba(0,0,0,.4); }
+.lvw-lab { position: absolute; inset: 0; display: flex; justify-content: center; pointer-events: none; }
+.lvw-lab b { margin-top: 5%; font-size: clamp(12px, 2.3vh, 17px); color: #fff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000; font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 800; }
+.lvw-lab b.top, .lvw-lab b.plus { font-size: clamp(14px, 2.7vh, 20px); }
+.lvw-hub { position: absolute; left: 50%; top: 50%; width: 26%; height: 26%; transform: translate(-50%, -50%); border-radius: 50%; background: #fff6e0; color: #222; border: 3px solid var(--edge); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: clamp(13px, 2.4vh, 18px); }
+.lvw-ptr { position: absolute; left: 50%; top: -6%; transform: translateX(-50%); font-style: normal; font-size: clamp(26px, 5vh, 38px); color: var(--red); text-shadow: 2px 2px 0 var(--edge); z-index: 1; }
+.lvw-res { font-size: 18px; font-weight: 700; text-align: center; min-height: 2.6em; line-height: 1.3; }
+.lvw-box.won .lvw-res { color: var(--yellow); } .lvw-box.big .lvw-res { animation: lvwPop .6s; }
+.lvw-stop { min-width: 180px; min-height: 56px; }
+@keyframes lvwPop { 40% { transform: scale(1.25); } }
+.open-wrap.with-wheel { padding-right: calc(min(290px, 30vw, 44vh) + 5vw); transition: padding .3s; }
