@@ -97,7 +97,8 @@ with sync_playwright() as p:
     page.evaluate('''(() => { const o = MBB.Progress.gymOpponent(2, 1); o.team = o.team.map((t) => Object.assign({}, t, { hpMul: 6 })); window.__o2 = o; })()''')
     to_menu(page, 'window.__o2')
     page.locator('.scard.pick:not([disabled])').first.click(); wait_q(page)
-    ok(page.locator('.chg-time').count() == 1 and '7초' in page.locator('.field .rulechip').inner_text(), '🔥 순무: 문제마다 시간 막대 (7초)')
+    ok(page.locator('.chg-time').count() == 0 and page.locator('.chg-opt').count() == 4, '🔥 순무: 시간 제한 없음, 보기 4개')
+    time.sleep(1.5); ok(not page.evaluate('__battle.menu.pad.cur.st.done'), '가만히 있어도 시간 때문에 발사되지 않음')
     # 부모 모드 ③ 세 방식
     page.evaluate('__T.go("parent")'); page.wait_for_selector('.scene.parent')
     page.locator('.help-tabs .btn').nth(2).click()

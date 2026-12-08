@@ -6,8 +6,21 @@ import json, os, re, sys
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 SRC = os.path.join(ROOT, '..', '영어유치원-단어.md')
+EXTRA = os.path.join(ROOT, '..', '영어유치원-단어-추가.md')  # Lv1 쉬운 낱말 더하기 (2026-12-08 사용자 요청 — Lv2 가 어려워 Lv1 을 늘림)
 
 EMO = {
+    # 2026-12-08 추가 (영어유치원-단어-추가.md)
+    'one': '1️⃣', 'two': '2️⃣', 'three': '3️⃣', 'four': '4️⃣', 'five': '5️⃣', 'six': '6️⃣', 'seven': '7️⃣', 'eight': '8️⃣', 'nine': '9️⃣', 'ten': '🔟',
+    'squirrel': '🐿️', 'hamster': '🐹', 'goat': '🐐', 'unicorn': '🦄', 'dragon': '🐉', 'ladybug': '🐞', 'worm': '🪱', 'chick': '🐤', 'peacock': '🦚',
+    'flamingo': '🦩', 'seal': '🦭', 'hippo': '🦛', 'rhino': '🦏', 'gorilla': '🦍', 'pear': '🍐', 'kiwi': '🥝', 'pineapple': '🍍', 'melon': '🍈',
+    'coconut': '🥥', 'pumpkin': '🎃', 'cucumber': '🥒', 'broccoli': '🥦', 'donut': '🍩', 'popcorn': '🍿', 'hot dog': '🌭', 'french fries': '🍟',
+    'pie': '🥧', 'tea': '🍵', 'bell': '🔔', 'gift': '🎁', 'balloon': '🎈', 'candle': '🕯️', 'crown': '👑', 'ring': '💍', 'watch': '⌚',
+    'camera': '📷', 'toothbrush': '🪥', 'soap': '🧼', 'broom': '🧹', 'basket': '🧺', 'ladder': '🪜', 'hammer': '🔨', 'map': '🗺️', 'flag': '🚩',
+    'letter': '✉️', 'coin': '🪙', 'magnet': '🧲', 'helicopter': '🚁', 'tractor': '🚜', 'ambulance': '🚑', 'fire truck': '🚒', 'police car': '🚓',
+    'scooter': '🛴', 'motorcycle': '🏍️', 'ice': '🧊', 'volcano': '🌋', 'earth': '🌍', 'planet': '🪐', 'tongue': '👅', 'tooth': '🦷', 'bone': '🦴',
+    'toes': '🦶', 'tie': '👔', 'ribbon': '🎀', 'sunglasses': '🕶️', 'trumpet': '🎺', 'violin': '🎻', 'yo-yo': '🪀', 'dice': '🎲', 'tent': '⛺',
+    'castle': '🏰', 'slide': '🛝', 'swing': '🎠', 'wave': '👋', 'hug': '🤗', 'kiss': '😘', 'think': '🤔', 'look': '👀', 'fly': '🕊️', 'wash': '🧼',
+    'cook': '🧑‍🍳',
     # 색깔·모양
     'red': '🟥', 'orange': '🟧', 'yellow': '🟨', 'green': '🟩', 'blue': '🟦', 'purple': '🟪', 'brown': '🟫', 'black': '⬛', 'white': '⬜',
     'circle': '⚪', 'square': '🔳', 'triangle': '🔺', 'star': '⭐', 'heart': '❤️', 'diamond': '🔷',
@@ -58,7 +71,8 @@ EMO = {
 def slug(w): return re.sub(r'[^a-z0-9]+', '-', w.lower()).strip('-')
 
 text = open(SRC, encoding='utf-8').read()
-WORDS, seen, skipped = [], set(), 0
+if os.path.exists(EXTRA): text += chr(10) + open(EXTRA, encoding='utf-8').read()
+WORDS, seen, skipped = [], {}, 0
 lv, in_table = 0, False
 for line in text.splitlines():
     m = re.match(r'^# Lv(\d)', line)
@@ -73,8 +87,10 @@ for line in text.splitlines():
         mm = re.match(r"^([A-Za-z][A-Za-z' .\-]*?)\s+([가-힣0-9][^,]*)$", item)
         if not mm: skipped += 1; continue
         en, ko = mm.group(1).strip(), mm.group(2).strip()
-        if en.lower() in seen: continue
-        seen.add(en.lower())
+        if en.lower() in seen: continue  # 원본에 있던 단어는 원본 레벨 그대로 (Lv2 를 비우지 않게)
+        w = {'en': en, 'ko': ko, 'lv': lv, 'topic': topic, 'emo': EMO.get(en, ''), 'id': slug(en)}
+        seen[en.lower()] = w
+        WORDS.append(w); continue
         WORDS.append({'en': en, 'ko': ko, 'lv': lv, 'topic': topic, 'emo': EMO.get(en, ''), 'id': slug(en)})
 
 with open(os.path.join(ROOT, 'data', 'words.js'), 'w', encoding='utf-8') as f:

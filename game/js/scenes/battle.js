@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08a';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08a';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-08a';
-import { chargeBoard } from '../chargepad.js?v=2026-12-08a';
-import { evolveFlow } from './evolve.js?v=2026-12-08a';
-import { VFX } from '../vfx.js?v=2026-12-08a';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08b';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08b';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-08b';
+import { chargeBoard } from '../chargepad.js?v=2026-12-08b';
+import { evolveFlow } from './evolve.js?v=2026-12-08b';
+import { VFX } from '../vfx.js?v=2026-12-08b';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -166,7 +166,7 @@ export default function battle(root, { go, S, app, params }) {
   const bmode = S.settings.battleMode || 'charge'; // 🇬🇧 영어 충전이 기본 (2026-12-08)
   const sentMode = bmode === 'sentence', chargeMode = bmode === 'charge';
   const Ch = MBB.Charge;
-  const chargeRule = { forgive: rk === 'calm', boost: rk === 'focus' ? 1.5 : 1, weakStart: rk === 'heavy', noPic: rk === 'dark', n: rk === 'trick' || rk === 'storm' ? 4 : 3, qSec: rk === 'hot' || rk === 'storm' ? 7 : 0, wave: rk === 'wave' };
+  const chargeRule = { forgive: rk === 'calm', boost: rk === 'focus' ? 1.5 : 1, weakStart: rk === 'heavy', noPic: rk === 'dark', n: rk === 'trick' || rk === 'storm' || rk === 'hot' ? 4 : 3, qSec: 0, wave: rk === 'wave' || rk === 'storm' }; // 문제당 시간 제한은 없앰 (2026-12-08 사용자 요청 — 너무 짧았음)
   const wordLv = S.settings.wordLv || 1; // 배틀 영어 단어 레벨 (부모 모드 ③, 기본 Lv1)
   const recentWords = [];
   S.wordMiss = S.wordMiss || [];

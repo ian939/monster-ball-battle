@@ -1,6 +1,6 @@
 // 글자 판 (2026-12-06 — 화살표 입력판 대신). 규칙은 js/spell.js, plan §6.2·6.3
 // 기술 카드(이름·특징) + 모든 기술 글자를 섞은 판. 아이는 판에서 글자를 찾아 차례로 누른다 → 다 쓰면 onDone(mid, 판정)
-import { h, wait } from './ui.js?v=2026-12-08a';
+import { h, wait } from './ui.js?v=2026-12-08b';
 const MBB = window.MBB;
 
 export const speed = () => MBB.SPEED || 1; // ?fast 시험용
