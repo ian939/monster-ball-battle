@@ -1,5 +1,5 @@
 // 엔딩: 챔피언 (plan §7.3)
-import { h, bgStyle, spriteSrc } from '../ui.js?v=2026-12-08h';
+import { h, bgStyle, spriteSrc } from '../ui.js?v=2026-12-08i';
 const MBB = window.MBB;
 
 export default function ending(root, { go, S, app }) {

@@ -1,6 +1,6 @@
 // 도감 (plan §8)
-import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, filterBar, passFilter } from '../ui.js?v=2026-12-08h';
-import { evolveFlow } from './evolve.js?v=2026-12-08h';
+import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, GRADE_NAME, filterBar, passFilter } from '../ui.js?v=2026-12-08i';
+import { evolveFlow } from './evolve.js?v=2026-12-08i';
 const MBB = window.MBB;
 
 export default function dex(root, { go, S, app }) {
@@ -25,6 +25,22 @@ export default function dex(root, { go, S, app }) {
     }));
   }
 
+  // 📊 능력치 (2026-12-08 사용자 요청): 타고난 힘(기본 능력치) 6가지 막대 + 합계를 같은 등급 평균과 비교
+  const STAT = [['❤️', '체력'], ['⚔️', '공격'], ['🛡️', '방어'], ['✨', '특수공격'], ['🔰', '특수방어'], ['💨', '스피드']];
+  const STAT_MAX = 150; // 막대가 꽉 차는 값 (넘으면 꽉 참)
+  const sum = (m) => m.s.reduce((a, b) => a + b, 0);
+  const gradeAvg = {};
+  for (const id of ids) { const m = MBB.MONS[id], g = (gradeAvg[m.g] = gradeAvg[m.g] || { t: 0, n: 0 }); g.t += sum(m); g.n++; }
+  function statBox(m) {
+    const t = sum(m), avg = Math.round(gradeAvg[m.g].t / gradeAvg[m.g].n);
+    const cmp = t > avg + 10 ? '보다 세요 💪' : t < avg - 10 ? '보다 약해요' : '쯤이에요';
+    return h('div', { class: 'dex-stats' },
+      STAT.map(([ic, nm], i) => h('div', { class: 'dst' }, h('span', { class: 'dst-n' }, `${ic} ${nm}`),
+        h('div', { class: 'dst-bar' }, h('i', { style: { width: `${Math.min(100, (m.s[i] / STAT_MAX) * 100)}%`, background: m.s[i] >= 100 ? '#3ec46d' : m.s[i] >= 70 ? '#ffc233' : '#ff7a5c' } })),
+        h('b', { class: 'dst-v' }, String(m.s[i])))),
+      h('div', { class: 'dst-sum' }, h('b', {}, `합계 ${t}`), h('small', {}, `${GRADE_NAME[m.g]} 평균 ${avg}${cmp}`)));
+  }
+
   function detail(id) {
     const m = MBB.MONS[id], d = S.dex[id], own = S.mons[id];
     const Gr = MBB.Growth;
@@ -42,7 +58,7 @@ export default function dex(root, { go, S, app }) {
     modal({
       cls: 'dex-modal',
       title: `No.${String(id).padStart(3, '0')} ${m.n}`,
-      body: h('div', { class: 'dex-detail' }, sprite(id, 'front', 'spr big'),
+      body: h('div', { class: 'dex-detail' }, h('div', { class: 'dex-left' }, sprite(id, 'front', 'spr big'), statBox(m)),
         h('div', {}, h('div', { class: 'meta' }, stars(m.g), ...m.t.map(typeChip)),
           h('p', {}, `처음 만난 날 ${d.first}`), h('p', {}, `만난 횟수 ${d.n}번`),
           own ? h('div', { class: 'dex-own' }, h('b', {}, `레벨 ${own.lv}`), h('div', { class: 'expbar' }, h('i', { style: { width: `${(own.exp / need) * 100}%` } })),

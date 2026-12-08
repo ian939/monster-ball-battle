@@ -1,7 +1,7 @@
 // 영어 충전 판 (2026-12-08 사용자 결정 — 배틀 방식 "🇬🇧 영어 충전"). 규칙은 js/charge.js
 // 왼쪽 = 기술 카드(성장 유형·위력 그래프), 오른쪽 = 충전: 영어 단어 문제를 계속 풀며 위력을 모으고 🚀 발사.
 // 틀리면 모은 위력으로 바로 발사, 8개 다 맞히면 자동 발사. 거다이맥스면 오르는 폭 2배 + 맞힐 때마다 포켓몬이 커진다
-import { h } from './ui.js?v=2026-12-08h';
+import { h } from './ui.js?v=2026-12-08i';
 const MBB = window.MBB;
 const speed = () => MBB.SPEED || 1;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms * speed()));
