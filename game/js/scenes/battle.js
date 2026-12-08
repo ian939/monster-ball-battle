@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08i';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08i';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-08i';
-import { chargeBoard } from '../chargepad.js?v=2026-12-08i';
-import { evolveFlow } from './evolve.js?v=2026-12-08i';
-import { VFX } from '../vfx.js?v=2026-12-08i';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08j';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08j';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-08j';
+import { chargeBoard } from '../chargepad.js?v=2026-12-08j';
+import { evolveFlow } from './evolve.js?v=2026-12-08j';
+import { VFX } from '../vfx.js?v=2026-12-08j';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -57,7 +57,7 @@ export default function battle(root, { go, S, app, params }) {
     const pct = (m.hp / m.max) * 100;
     box.classList.remove('hide');
     box.replaceChildren(...[
-      h('div', { class: 'hpn' }, h('b', {}, name(m.id)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null, fastTag(side)),
+      h('div', { class: 'hpn' }, isMe ? null : h('span', { class: 'fi-hint' }, '🔍'), h('b', {}, name(m.id)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null, fastTag(side)),
       h('div', { class: 'hpbar' }, h('span', {}, 'HP'), h('div', { class: 'hpt' }, h('i', { style: { width: `${pct}%` }, class: pct > 50 ? 'g' : pct > 20 ? 'y' : 'r' }))),
       isMe ? h('div', { class: 'hpnum' }, `${m.hp} / ${m.max}`) : null,
       balls(isMe ? B.p : B.e)].filter(Boolean));
@@ -78,6 +78,41 @@ export default function battle(root, { go, S, app, params }) {
     const num = box.querySelector('.hpnum');
     if (num) num.textContent = `${hp} / ${max}`;
   }
+  // 🔍 상대 포켓몬 정보 (2026-12-08 사용자 요청): 상대 그림·이름 상자를 누르면 타입·설명·약점.
+  //    정답이 보이지 않게: 상성 퀴즈 중엔 약점을, 문장 배틀에선 도감 설명을 숨긴다
+  function foeInfo() {
+    if (!B || !alive) return;
+    const foe = B.e[B.ei], m = MBB.MONS[foe.id], me = B.p[B.pi];
+    if (!foe || foe.hp <= 0) return;
+    app.sfx('tap');
+    const by = { x4: [], x2: [], half: [], zero: [] };
+    for (const t of Object.keys(MBB.TYPES)) { const e = MBB.typeMult(t, m.t); (e >= 4 ? by.x4 : e >= 2 ? by.x2 : e === 0 ? by.zero : e < 1 ? by.half : []).push(t); }
+    const chips = (list) => (list.length ? list.map(typeChip) : [h('span', { class: 'muted' }, '없어요')]);
+    const row = (label, list, cls) => h('div', { class: `fi-row ${cls}` }, h('b', {}, label), h('div', { class: 'fi-chips' }, chips(list)));
+    const sent = (MBB.SENT && MBB.SENT[foe.id]) || {};
+    const desc = [6, 5, 4, 3].map((n) => (sent[n] || [])[0]).find(Boolean);
+    const mine = Gr.movesAt(me.id, me.lv).filter((mid) => Bt.eff(mid, foe.id) >= 2).map((mid) => MBB.MOVES[mid].n);
+    const hideWeak = !!B.quizNow;
+    modal({
+      cls: 'foe-info',
+      title: `🔍 ${m.n} Lv${foe.lv}`,
+      body: h('div', { class: 'fi' },
+        h('div', { class: 'fi-top' }, h('img', { class: 'spr', src: spriteSrc(foe.id, 'front'), alt: '' }),
+          h('div', {}, h('div', { class: 'meta' }, stars(m.g), ...m.t.map(typeChip)),
+            h('p', { class: 'fi-desc' }, sentMode ? '📝 문장 배틀 중이라 설명은 숨겨 둘게요!' : desc || '아직 설명이 없어요.'))),
+        hideWeak ? h('div', { class: 'fi-row quiz' }, '🤔 지금은 상성 퀴즈 중! 약점은 퀴즈가 끝나면 보여 줄게요.')
+          : h('div', {},
+            by.x4.length ? row('👍 아주 잘 들어요 (5배)', by.x4, 'x4') : null,
+            row('👍 잘 들어요 (2.5배)', by.x2, 'x2'),
+            row('👎 잘 안 들어요', by.half, 'half'),
+            by.zero.length ? row('✖ 안 들어요', by.zero, 'zero') : null,
+            h('div', { class: 'fi-mine' }, mine.length ? `💡 ${name(me.id)}의 기술 중 잘 듣는 것: ${mine.join(', ')}` : `💡 ${name(me.id)}에게는 잘 듣는 기술이 없어요. 교체해 볼까요?`))),
+      buttons: [{ label: '알겠어요!', cls: 'red' }],
+    });
+  }
+  foeImg.addEventListener('click', foeInfo);
+  foeBox.addEventListener('click', foeInfo);
+
   function showMon(side) {
     const isMe = side === 'p';
     const m = isMe ? B.p[B.pi] : B.e[B.ei];

@@ -1,5 +1,5 @@
 // 처음 화면 (볼 연구소)
-import { h, bgStyle, sprite, resources, modal, ballImg, parentGate } from '../ui.js?v=2026-12-08i';
+import { h, bgStyle, sprite, resources, modal, ballImg, parentGate } from '../ui.js?v=2026-12-08j';
 const MBB = window.MBB;
 
 export default function home(root, { go, S, app }) {
