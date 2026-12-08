@@ -7,21 +7,22 @@
   const MAX_Q = 8;
 
   const KIND = {
-    quick: { ic: '⚡', n: '순발형', d: '처음부터 세요. 조금씩 올라요' },
-    even: { ic: '⚖️', n: '균형형', d: '맞힐수록 고르게 올라요' },
-    slow: { ic: '🌱', n: '대기만성형', d: '처음엔 약해도 많이 맞히면 제일 세요' },
+    quick: { ic: '⚡', n: '순발형', d: '처음 몇 문제에 확 세져요' },
+    even: { ic: '⚖️', n: '균형형', d: '맞힐수록 고르게 세져요' },
+    slow: { ic: '🌱', n: '대기만성형', d: '처음엔 조금씩, 많이 맞히면 제일 세요' },
   };
   const kindOf = (mid) => { const pp = (MBB.MOVE_PP && MBB.MOVE_PP[mid]) || 20; return pp >= 25 ? 'quick' : pp <= 10 ? 'slow' : 'even'; };
 
-  // k 개 맞혔을 때 위력. o: gmax(오르는 폭 2배), boost(👊 정답 위력 ×1.5), weakStart(🪨 시작 위력 절반)
+  // k 개 맞혔을 때 위력 = 원래 위력 + 맞힌 만큼 더하기 (2026-12-08 사용자 결정: 낮은 데서 시작하면 아이가 어려워함)
+  // ⚡ 처음 3개 +20%씩 그 뒤 +5% (8개 1.85배) · ⚖️ +12%씩 (1.96배) · 🌱 갈수록 많이 (+1·+2·+3… × P/30, 2.2배)
+  // o: gmax(오르는 폭 2배), boost(👊 1.5 · 🪨 0.7 — 오르는 폭에 곱함)
   function power(mid, k, o = {}) {
     const P = MBB.MOVES[mid].p, kind = kindOf(mid), g = (o.gmax ? 2 : 1) * (o.boost || 1);
-    let start, add;
-    if (kind === 'quick') { start = P; add = 0.15 * P * k; }
-    else if (kind === 'even') { start = 0.5 * P; add = (P / 9) * k; }
-    else { start = 0.2 * P; add = (P / 30) * (k * (k + 1)) / 2; } // 갈수록 많이 오름 (+1·+2·+3… 칸)
-    if (o.weakStart) start *= 0.5;
-    return Math.round(start + add * g);
+    let add;
+    if (kind === 'quick') add = 0.2 * P * Math.min(k, 3) + 0.05 * P * Math.max(0, k - 3);
+    else if (kind === 'even') add = 0.12 * P * k;
+    else add = (P / 30) * (k * (k + 1)) / 2;
+    return Math.round(P + add * g);
   }
   const mult = (mid, k, o) => power(mid, k, o) / MBB.MOVES[mid].p;
   const curve = (mid, o) => Array.from({ length: MAX_Q + 1 }, (_, k) => power(mid, k, o));
