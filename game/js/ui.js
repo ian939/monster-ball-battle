@@ -169,3 +169,11 @@ export function passFilter(st, id) {
   const m = MBB.MONS[id];
   return (!st.g || m.g === st.g) && (!st.t || m.t.includes(st.t));
 }
+
+// 💎 메가진화할 수 있는 포켓몬 표시 (2026-12-10): 메가 모습 그림 + 이름. 배틀에서 필살기 게이지가 차면 쓸 수 있다
+export function megaLine(id) {
+  const forms = (MBB.MEGA || {})[id];
+  if (!forms) return null;
+  return h('div', { class: 'mega-line' }, h('b', {}, '💎 메가진화할 수 있어요!'),
+    h('div', { class: 'mega-forms' }, forms.map((f) => h('span', { class: 'mega-f' }, h('img', { src: spriteSrc(f.f, 'still'), alt: '' }), f.n))));
+}

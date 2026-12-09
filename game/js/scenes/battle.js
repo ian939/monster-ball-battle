@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-09e';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-09e';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-09e';
-import { chargeBoard } from '../chargepad.js?v=2026-12-09e';
-import { evolveFlow } from './evolve.js?v=2026-12-09e';
-import { VFX } from '../vfx.js?v=2026-12-09e';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10a';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10a';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-10a';
+import { chargeBoard } from '../chargepad.js?v=2026-12-10a';
+import { evolveFlow } from './evolve.js?v=2026-12-10a';
+import { VFX } from '../vfx.js?v=2026-12-10a';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -17,6 +17,9 @@ export default function battle(root, { go, S, app, params }) {
   const party = practice ? S.team.slice(0, opp.party).filter((id) => S.mons[id]) : Ctr.ready(S, opp.party);
   const toCenter = () => go('center', { back: { name: 'battle', params } });
   const name = (id) => MBB.MONS[id].n;
+  // 💎 메가진화한 포켓몬은 메가 이름·그림으로
+  const mName = (m) => (m.mega ? m.mega.n : name(m.id));
+  const mSpr = (m) => (m.mega ? m.mega.f : m.id);
   let B = null;
   let alive = true;
 
@@ -43,7 +46,7 @@ export default function battle(root, { go, S, app, params }) {
     if (window.__battle && window.__battle.result) return;
     modal({ title: '🏠 집으로 갈까요?', body: practice ? '연습 배틀을 그만두고 집으로 가요.' : '배틀을 그만두고 집으로 가요. 진 것으로 치지 않지만, 다친 포켓몬의 HP는 그대로예요.',
       buttons: [{ label: '계속 싸울래요', cls: 'ghost' }, { label: '집으로', cls: 'red', onClick: (c) => {
-        c(); if (!practice) { Ctr.afterBattle(S, opp, party, B); Store.save(); } alive = false; go('home'); } }] });
+        c(); B.p.forEach((m) => Bt.gmaxOff(m)); if (!practice) { Ctr.afterBattle(S, opp, party, B); Store.save(); } alive = false; go('home'); } }] });
   }
   const vfx = new VFX(field); // 도트 이펙트 (js/vfx.js)
 
@@ -57,10 +60,22 @@ export default function battle(root, { go, S, app, params }) {
     const pct = (m.hp / m.max) * 100;
     box.classList.remove('hide');
     box.replaceChildren(...[
-      h('div', { class: 'hpn' }, isMe ? null : h('span', { class: 'fi-hint' }, '🔍'), h('b', {}, name(m.id)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null, fastTag(side)),
+      h('div', { class: 'hpn' }, isMe ? null : h('span', { class: 'fi-hint' }, '🔍'), h('b', {}, mName(m)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null, fastTag(side), ...(isMe ? powTags(m) : [])),
       h('div', { class: 'hpbar' }, h('span', {}, 'HP'), h('div', { class: 'hpt' }, h('i', { style: { width: `${pct}%` }, class: pct > 50 ? 'g' : pct > 20 ? 'y' : 'r' }))),
       h('div', { class: 'hpnum' }, `${m.hp} / ${m.max}`), // 상대 HP 숫자도 (2026-12-09 사용자 요청)
       balls(isMe ? B.p : B.e)].filter(Boolean));
+  }
+  // 켜져 있는 필살기 표시 (남은 차례)
+  function powTags(m) {
+    return [m.gmax ? h('span', { class: 'powtag gmax' }, `🌀${m.gmax}`) : null, m.mega ? h('span', { class: 'powtag mega' }, '💎') : null,
+      Bt.zOn(B) ? h('span', { class: 'powtag z' }, `⚡Z${B.z}`) : null].filter(Boolean);
+  }
+  // 필살기 모습: 🌀 커진 채로 · 💎 반짝 · ⚡ 노란 기운
+  function auras() {
+    const me = B.p[B.pi];
+    meImg.classList.toggle('gmaxon', !!me.gmax);
+    meImg.classList.toggle('megaon', !!me.mega);
+    field.classList.toggle('zon', Bt.zOn(B));
   }
   // 먼저 공격 표시: 두 포켓몬이 다 나와 있을 때 스피드가 더 높은 쪽에 ⚡ 빠름
   function fastTag(side) {
@@ -117,8 +132,9 @@ export default function battle(root, { go, S, app, params }) {
     const isMe = side === 'p';
     const m = isMe ? B.p[B.pi] : B.e[B.ei];
     const img = isMe ? meImg : foeImg;
-    img.src = spriteSrc(m.id, isMe ? 'back' : 'front');
+    img.src = spriteSrc(isMe ? mSpr(m) : m.id, isMe ? 'back' : 'front');
     img.className = `bspr ${isMe ? 'me' : 'foe'} appear${m.big ? ' big' : ''}`;
+    if (isMe) auras();
     drawBox(side);
     drawBox(isMe ? 'e' : 'p'); // ⚡ 빠름 표시를 양쪽 다시
   }
@@ -236,8 +252,8 @@ export default function battle(root, { go, S, app, params }) {
     const full = (B.gauge || 0) >= GAUGE_MAX;
     const tip = !quiz && (lostBefore || B.p.some((m) => m.hp <= 0)) ? Tips.during(S, B) : null;
     if (quiz) msg.replaceChildren(h('b', { class: 'tq' }, '🤔 상성 퀴즈! '), `상대 `, ...MBB.MONS[foe.id].t.map(typeChip), ` 에 가장 잘 듣는 기술은? 그 기술을 쓰면 1.2배!`);
-    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스 준비 완료! '), chargeMode ? '🌀 버튼을 누르면 영어 충전이 2배! 맞힐수록 포켓몬이 커져요!' : '🌀 버튼을 누르면 포켓몬이 거대해져요. 성공하면 2배!');
-    else msg.replaceChildren(chargeMode ? `${name(me.id)}, 기술을 고르고 영어 단어로 위력을 모아요! ` : sentMode ? `${name(me.id)}, 기술을 고르고 상대 ${name(foe.id)}의 도감 문장을 맞춰요! ` : `${name(me.id)}, 기술을 골라 글자를 찾아 눌러요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
+    else if (full) msg.replaceChildren(h('b', { class: 'fin-t' }, '✨ 필살기 준비 완료! '), '✨ 버튼을 눌러 🌀 거다이맥스 · 💎 메가진화 · ⚡ Z기술 중 하나를 골라요!');
+    else msg.replaceChildren(chargeMode ? `${mName(me)}, 기술을 고르고 영어 단어로 위력을 모아요! ` : sentMode ? `${mName(me)}, 기술을 고르고 상대 ${name(foe.id)}의 도감 문장을 맞춰요! ` : `${mName(me)}, 기술을 골라 글자를 찾아 눌러요! `, speedLine(me, foe, moves), tip ? h('span', { class: 'tipline' }, ` 💡 ${tip.text}`) : '');
 
     // 기술 카드 특징 (2026-12-06 사용자 요청: 스킬명·데미지·어떤 타입에 강한지)
     const effMark = (mid) => {
@@ -292,7 +308,7 @@ export default function battle(root, { go, S, app, params }) {
     const canSwap = Bt.alive(B.p).length > 1;
     const side = h('div', { class: 'side' },
       gaugeEl(),
-      full ? h('button', { class: 'btn red finbtn', onclick: () => openFinisher(moves) }, '🌀 거다이맥스!') : null,
+      full ? h('button', { class: 'btn red finbtn', onclick: () => pickPower(moves) }, '✨ 필살기!') : null,
       hintBtn,
       chargeMode ? null : h('button', { class: 'btn small ghost', onclick: () => pad.reset() }, '↩ 처음부터'),
       h('button', { class: `btn small ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
@@ -301,24 +317,54 @@ export default function battle(root, { go, S, app, params }) {
     root.firstChild.classList.add('spell-mode');
     window.__spell = { mode: bmode, press: (s) => (chargeMode ? (testWrong = true) : pad.press(s)), hint: () => moreHint(), get wrong() { return chargeMode ? 'x' : pad.wrong; }, seqOf: (i) => Sp.word(moves[i]), pad,
       rule: sentMode ? sentRule : spellRule, nFake, base: sentMode ? sentBase : (n) => Sp.baseSec(n, opp.stage, spellMul()) };
-    window.__battle.menu = { moves, quiz: !!quiz, pad, pick: (i) => (chargeMode ? (pad.select(i), pad.cur.st.k = testWrong ? 0 : 5, testWrong = false, pad.fire()) : sentMode ? pad.solve(i) : Sp.word(moves[i]).forEach((s) => pad.press(s))), finisher: () => openFinisher(moves) }; // 시험용으로도 열 수 있게 (화면엔 게이지가 차야 버튼이 보임)
+    window.__battle.menu = { moves, quiz: !!quiz, pad, pick: (i) => (chargeMode ? (pad.select(i), pad.cur.st.k = testWrong ? 0 : 5, testWrong = false, pad.fire()) : sentMode ? pad.solve(i) : Sp.word(moves[i]).forEach((s) => pad.press(s))), finisher: (p = 'gmax', form = 0) => { finPow = mkPow(p, form); openFinisher(moves); }, power: () => pickPower(moves) }; // 시험용으로도 열 수 있게 (화면엔 게이지가 차야 버튼이 보임)
   }
 
-  // 🌀 거다이맥스 (2026-12-07 사용자 결정 — 필살기 이름을 바꾸고 쓸 때 포켓몬이 거대해짐) = 받아쓰기 / 소리 듣고 긴 문장
-  function openFinisher(moves) {
+  // ✨ 필살기 고르기 (2026-12-10 사용자 결정): 게이지 ⚡3칸이 차면 셋 중 하나. 쓰는 차례는 셋 다 아래 문제로 위력 2배
+  const POWERS = {
+    gmax: { ic: '🌀', n: '거다이맥스', d: `HP가 2배! (${Bt.GMAX_TURNS}차례)` },
+    mega: { ic: '💎', n: '메가진화', d: '공격력 1.3배! (배틀 끝까지)' },
+    z: { ic: '⚡', n: 'Z기술', d: `내 기술이 모두 먼저! (${Bt.Z_TURNS}차례)` },
+  };
+  let finPow = null; // { power, form, title }
+  const mkPow = (power, form = 0) => ({ power, form, title: `${POWERS[power].ic} ${POWERS[power].n}` });
+  function pickPower(moves) {
     window.__spell = null;
+    const me = B.p[B.pi];
+    const forms = (MBB.MEGA || {})[me.id] || [];
+    const why = { gmax: me.gmax ? '지금 거다이맥스 중이에요' : '', mega: me.mega ? '벌써 메가진화했어요' : !forms.length ? '메가스톤이 없어요' : '', z: Bt.zOn(B) ? '지금 Z기술 중이에요' : '' };
+    const go = (p, form) => { app.sfx('tap'); finPow = mkPow(p, form); openFinisher(moves); };
+    const card = (p, extra) => h('div', { class: `pw-card ${p} ${why[p] ? 'off' : ''}` },
+      h('div', { class: 'pw-ic' }, POWERS[p].ic), h('b', {}, POWERS[p].n), h('div', { class: 'pw-d' }, why[p] ? `🔒 ${why[p]}` : POWERS[p].d), extra || null);
+    const megaPick = forms.length && !why.mega
+      ? h('div', { class: 'pw-forms' }, forms.map((fm, i) => h('button', { class: 'pw-form', onclick: () => go('mega', i) },
+        h('img', { src: spriteSrc(fm.f, 'still'), alt: '' }), h('span', {}, fm.k ? `${fm.k}` : fm.n))))
+      : null;
+    const btn = (p, el) => (why[p] ? el : (el.addEventListener('click', (ev) => { if (!ev.target.closest('.pw-form')) { if (p === 'mega') { if (forms.length === 1) go('mega', 0); } else go(p, 0); } }), el));
+    msg.replaceChildren(h('b', { class: 'fin-t' }, '✨ 필살기! '), forms.length > 1 && !why.mega ? '하나를 골라요! 💎 메가진화는 X 와 Y 중 골라요.' : '하나를 골라요!');
+    ctl.replaceChildren(h('div', { class: 'menu spell' }, h('div', { class: 'pw-pick' }, btn('gmax', card('gmax')), btn('mega', card('mega', megaPick)), btn('z', card('z'))),
+      h('div', { class: 'side' }, gaugeEl(), h('button', { class: 'btn small ghost', onclick: () => menu() }, '보통 공격으로'))));
+    window.__battle.menu = null;
+    window.__power = { why, forms, pick: (p, form = 0) => !why[p] && go(p, form) };
+  }
+
+  // 🌀💎⚡ 필살기 문제 (2026-12-07 거다이맥스로 시작) = 영어 충전 2배 / 소리 듣고 긴 문장 / 받아쓰기
+  function openFinisher(moves) {
+    window.__spell = null; window.__power = null;
+    finPow = finPow || mkPow('gmax');
+    const T = finPow.title, isG = finPow.power === 'gmax';
     const foe = B.e[B.ei];
     if (chargeMode) { // 🌀 거다이맥스 충전: 오르는 폭 2배 + 맞힐 때마다 포켓몬이 커짐
       const me = B.p[B.pi];
       const info = (mid) => h('div', { class: 'sc-info' }, h('div', { class: 'sc-l1' }, typeChip(MBB.MOVES[mid].t), h('span', { class: 'sc-pow' }, `위력 ${MBB.MOVES[mid].p}`),
         Bt.eff(mid, foe.id) >= 2 ? h('span', { class: 'effb good' }, '👍2.5배') : null));
-      const fb = chargeBoard({ moves: moves.map((m) => [m, 0]), lv: me.lv, wordLv, info, rng: srng, recent: recentWords, miss: S.wordMiss, stats: wordStat, gmax: true,
-        onGrow: (k) => { meImg.style.transform = `translateX(-${50 - 20 * (k / Ch.MAX_Q)}%) scale(${(2.8 + 2.4 * (k / Ch.MAX_Q)).toFixed(2)})`; field.classList.toggle('gmax-sky', k > 0); },
+      const fb = chargeBoard({ moves: moves.map((m) => [m, 0]), lv: me.lv, wordLv, info, rng: srng, recent: recentWords, miss: S.wordMiss, stats: wordStat, gmax: true, title: T,
+        onGrow: (k) => { if (!isG) { meImg.classList.toggle('charging', k > 0); return; } meImg.style.transform = `translateX(-${50 - 20 * (k / Ch.MAX_Q)}%) scale(${(2.8 + 2.4 * (k / Ch.MAX_Q)).toFixed(2)})`; field.classList.toggle('gmax-sky', k > 0); },
         play: (l) => app.play(l, 120), sfx: app.sfx, rule: chargeRule, onDone: (mid, sc) => doMove(mid, sc) });
-      msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스! '), '영어 문제를 맞힐 때마다 포켓몬이 커지고 위력이 2배로 올라요!');
+      msg.replaceChildren(h('b', { class: 'fin-t' }, `${T}! `), isG ? '영어 문제를 맞힐 때마다 포켓몬이 커지고 위력이 2배로 올라요!' : '영어 문제를 맞힐 때마다 위력이 2배로 올라요!');
       ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl(),
         h('button', { class: 'btn small gold hintbtn', onclick: () => fb.moreHint() }, '🔊 다시 듣기'),
-        h('button', { class: 'btn small ghost', onclick: () => { meImg.style.transform = ''; field.classList.remove('gmax-sky'); menu(); } }, '보통 공격으로'))));
+        h('button', { class: 'btn small ghost', onclick: () => { meImg.style.transform = ''; meImg.classList.remove('charging'); field.classList.remove('gmax-sky'); finPow = null; menu(); } }, '보통 공격으로'))));
       window.__battle.menu = null;
       window.__fin = fb;
       return;
@@ -328,19 +374,19 @@ export default function battle(root, { go, S, app, params }) {
       const info = (mid) => h('div', { class: 'sc-info' }, h('div', { class: 'sc-l1' }, typeChip(MBB.MOVES[mid].t), h('span', { class: 'sc-pow' }, `위력 ${MBB.MOVES[mid].p}`),
         Bt.eff(mid, foe.id) >= 2 ? h('span', { class: 'effb good' }, '👍2.5배') : null));
       const fb = sentenceBoard({ moves: moves.map((m) => [m, 0]), lv: me.lv, monId: foe.id, info, base: (n) => Se.baseSec(n, opp.stage, spellMul()), rng: srng, avoid: usedSent,
-        play: (l) => app.play(l, 120), sfx: app.sfx, rule: {}, finisher: true, onDone: (mid, sc, sent) => { usedSent.push(sent.text); doMove(mid, sc); } });
-      msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스! '), '기술을 고르면 긴 문장을 들려줘요. 듣고 순서대로! 안 틀리면 2배!');
+        play: (l) => app.play(l, 120), sfx: app.sfx, rule: {}, finisher: true, title: T, onDone: (mid, sc, sent) => { usedSent.push(sent.text); doMove(mid, sc); } });
+      msg.replaceChildren(h('b', { class: 'fin-t' }, `${T}! `), '기술을 고르면 긴 문장을 들려줘요. 듣고 순서대로! 안 틀리면 2배!');
       ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl(),
         h('button', { class: 'btn small gold hintbtn', onclick: () => fb.cur && fb.cur.sent.audio && app.play([fb.cur.sent.audio]) }, '🔊 다시 듣기'),
-        h('button', { class: 'btn small ghost', onclick: () => menu() }, '보통 공격으로'))));
+        h('button', { class: 'btn small ghost', onclick: () => { finPow = null; menu(); } }, '보통 공격으로'))));
       window.__battle.menu = null;
       window.__fin = fb;
       return;
     }
     const badge = (mid) => { const e = Bt.eff(mid, foe.id); return h('span', { class: 'sbadge-in' }, typeChip(MBB.MOVES[mid].t), e >= 2 ? h('span', { class: 'effb good' }, '👍') : e === 0 ? h('span', { class: 'effb none' }, '✖') : e < 1 ? h('span', { class: 'effb bad' }, '👎') : null); };
-    const fb = finisherBoard({ words: moves, badge, play: (l) => app.play(l, 120), sfx: app.sfx, rng: srng,
-      onDone: (mid, mistakes) => doMove(mid, { mult: Sp.finisher(mistakes), perfect: !mistakes, hint: 0, gauge: 0, fin: true }), onCancel: () => menu() });
-    msg.replaceChildren(h('b', { class: 'fin-t' }, '🌀 거다이맥스! '), '소리를 듣고 기술 이름을 써요. 안 틀리면 2배!');
+    const fb = finisherBoard({ words: moves, badge, title: T, play: (l) => app.play(l, 120), sfx: app.sfx, rng: srng,
+      onDone: (mid, mistakes) => doMove(mid, { mult: Sp.finisher(mistakes), perfect: !mistakes, hint: 0, gauge: 0, fin: true }), onCancel: () => { finPow = null; menu(); } });
+    msg.replaceChildren(h('b', { class: 'fin-t' }, `${T}! `), '소리를 듣고 기술 이름을 써요. 안 틀리면 2배!');
     ctl.replaceChildren(h('div', { class: 'menu spell' }, fb.el, h('div', { class: 'side' }, gaugeEl())));
     window.__battle.menu = null;
     window.__fin = fb;
@@ -348,6 +394,7 @@ export default function battle(root, { go, S, app, params }) {
 
   // 누가 먼저 치나 (상대가 보통 기술을 쓴다고 보고)
   function speedLine(me, foe, moves) {
+    if (Bt.zOn(B)) return h('span', { class: 'spdline fast' }, `⚡ Z기술 ${B.z}차례 더! 내 기술이 모두 먼저!`);
     const f = Bt.first(me, null, foe, null);
     const hasFast = moves.some((m) => Bt.myPrio(m) > 0);
     if (f === 'p') return h('span', { class: 'spdline fast' }, '⚡ 내가 더 빨라서 먼저 공격해요!');
@@ -357,7 +404,7 @@ export default function battle(root, { go, S, app, params }) {
 
   // ---------- 거다이맥스 게이지 ----------
   const GAUGE_MAX = 3; // 힌트 없이 안 틀리면 2칸, 힌트 보고 안 틀리면 1칸
-  const gaugeEl = () => h('div', { class: `gauge ${(B.gauge || 0) >= GAUGE_MAX ? 'full' : ''}` }, h('small', {}, '거다이맥스'),
+  const gaugeEl = () => h('div', { class: `gauge ${(B.gauge || 0) >= GAUGE_MAX ? 'full' : ''}` }, h('small', {}, '필살기'),
     h('div', { class: 'gpips' }, Array.from({ length: GAUGE_MAX }, (_, i) => h('i', { class: i < (B.gauge || 0) ? 'on' : '' }, '⚡'))));
 
   // 다 썼다 → 공격. sc = Spell.judge 결과 (거다이맥스면 fin)
@@ -391,22 +438,25 @@ export default function battle(root, { go, S, app, params }) {
     else {
       const was = B.gauge || 0;
       B.gauge = Math.min(GAUGE_MAX, was + sc.gauge);
-      if (was < GAUGE_MAX && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 거다이맥스 준비 완료! 🌀 버튼을 눌러 봐요!', 2200);
+      if (was < GAUGE_MAX && B.gauge >= GAUGE_MAX) toast('⚡⚡⚡ 필살기 준비 완료! ✨ 버튼을 눌러 봐요!', 2200);
     }
     window.__battle.gauge = B.gauge;
     window.__battle.lastSc = { mid, ...sc, bonus };
     // 결과 한 줄
     const pct = Math.round(sc.mult * bonus * 100);
-    msg.textContent = sc.k != null ? `${sc.why === 'full' ? '✨ 만점 충전! ' : ''}${mv.n}! 영어 ${sc.k}개 맞혀서 위력 ${Math.round(sc.power * bonus)}${sc.fin ? ' (거다이맥스)' : ''}`
+    msg.textContent = sc.k != null ? `${sc.why === 'full' ? '✨ 만점 충전! ' : ''}${mv.n}! 영어 ${sc.k}개 맞혀서 위력 ${Math.round(sc.power * bonus)}${sc.fin ? ` (${POWERS[(finPow || mkPow('gmax')).power].n})` : ''}`
       : sc.fin ? (sc.perfect ? `🔥 받아쓰기 성공! ${mv.n}! 위력 2배!` : `${mv.n}! 틀린 게 있어서 보통 위력이에요.`)
       : !sc.perfect ? `${mv.n}! 틀린 게 있어서 위력 ${pct}%`
       : sc.fast && !sc.hint ? `⚡ 빨라요! ${mv.n}! 위력 ${pct}%` : `${mv.n}! 위력 ${pct}%`;
-    B.my = { perfect: sc.perfect && !sc.fin, blind: sc.perfect && !sc.hint, fin: !!sc.fin, quiz: bonus > 1 };
+    const pw = sc.fin ? finPow || mkPow('gmax') : null;
+    finPow = null;
+    B.my = { perfect: sc.perfect && !sc.fin, blind: sc.perfect && !sc.hint, fin: !!sc.fin, pw: pw && pw.power, quiz: bonus > 1 };
     await wait((sentMode ? 1400 : 700) * speed()); // 문장은 다 맞힌 문장을 잠깐 보여 준다
     if (!alive) return;
     ctl.replaceChildren();
     root.firstChild.classList.remove('spell-mode');
-    await play(Bt.turn(B, { move: mid, mult: sc.mult * bonus }));
+    meImg.classList.remove('charging');
+    await play(Bt.turn(B, { move: mid, mult: sc.mult * bonus, ...(pw ? { power: pw.power, form: pw.form } : {}) }));
     next();
   }
 
@@ -417,20 +467,20 @@ export default function battle(root, { go, S, app, params }) {
         const isMe = e.side === 'p';
         const att = isMe ? B.p[B.pi] : B.e[B.ei];
         const mv = MBB.MOVES[e.move];
-        const jumped = e === events.find((x) => x.t === 'hit') && (isMe ? Bt.myPrio : Bt.prio)(e.move) > 0 && att.st.spe <= (isMe ? B.e[B.ei] : B.p[B.pi]).st.spe;
+        const jumped = e === events.find((x) => x.t === 'hit') && (isMe ? Bt.myPrio(e.move, Bt.zOn(B) || B.my && B.my.pw === 'z') : Bt.prio(e.move)) > 0 && att.st.spe <= (isMe ? B.e[B.ei] : B.p[B.pi]).st.spe;
         const feather = isMe && Bt.light(e.move);
-        if (jumped) pop(feather ? '🪶 가벼워서 먼저!' : '⏩ 먼저!', 'super');
-        await say(`${isMe ? '' : '상대 '}${name(att.id)}의 ${mv.n}!${jumped ? (feather ? ' (🪶 가벼운 기술은 먼저!)' : ' (⏩ 선제 기술)') : ''}`, 600);
+        const zj = jumped && isMe && Bt.zOn(B);
+        if (jumped) pop(zj ? '⚡ Z기술로 먼저!' : feather ? '🪶 가벼워서 먼저!' : '⏩ 먼저!', 'super');
+        await say(`${isMe ? '' : '상대 '}${isMe ? mName(att) : name(att.id)}의 ${mv.n}!${jumped ? (zj ? ' (⚡ Z기술은 먼저!)' : feather ? ' (🪶 가벼운 기술은 먼저!)' : ' (⏩ 선제 기술)') : ''}`, 600);
         anim(isMe ? meImg : foeImg, 'lunge', 300);
         // 이펙트가 날아가 맞는 순간에 결과가 나온다 (누른 순간이 아니라)
         const my = isMe ? B.my || {} : {};
         if (isMe && e.entry > 1) pop('🔁 등장 공격! 1.3배', 'super');
         if (isMe && e.ki > 1) pop('💫 기 모은 공격! 1.5배', 'super');
         if (isMe && e.tired < 1) await say(`${mv.n}, 지쳤어요! 위력 ${Math.round(e.tired * 100)}%. 다른 기술도 써 봐요!`, 1000);
-        if (my.fin) { // 🌀 거다이맥스: 내 포켓몬이 거대해졌다가 공격 뒤 돌아온다
+        if (my.fin && isMe) { // 필살기 한 방: 내 포켓몬이 크게 부풀었다가 공격 뒤 돌아온다 (🌀 이면 커진 채로 남음)
           meImg.style.transform = ''; meImg.classList.add('gmax'); field.classList.add('gmax-sky');
-          pop('🌀 거다이맥스!!', 'finisher'); app.voice('finisher');
-          await say(`${name(att.id)}이(가) 거다이맥스! 엄청 커졌다!`, 900);
+          pop(`${my.pw === 'mega' ? '💎' : my.pw === 'z' ? '⚡' : '🌀'} 필살기 2배!!`, 'finisher');
         }
         const shot = vfx.attack(mv.t, isMe ? meImg : foeImg, isMe ? foeImg : meImg,
           { strong: mv.p >= 90 || my.fin, perfect: my.perfect || my.fin, eff: my.fin ? 2 : e.eff });
@@ -439,6 +489,7 @@ export default function battle(root, { go, S, app, params }) {
         app.sfx(e.eff >= 2 ? 'grab' : 'shake');
         if (my.perfect && !my.fin) { pop(my.blind ? '✨ 혼자 썼어요!' : '완벽!', 'perfect'); app.voice('perfect'); }
         if (e.eff > 0) anim(isMe ? foeImg : meImg, 'hurt', 400);
+        if (isMe && e.mega > 1) pop('💎 메가 공격 1.3배', 'perfect');
         dmgPop(isMe ? foeImg : meImg, e.dmg, e.eff);
         setHp(isMe ? 'e' : 'p', e.hp, e.max);
         if (my.fin) setTimeout(() => { meImg.classList.remove('gmax'); field.classList.remove('gmax-sky'); }, 900 * speed());
@@ -448,13 +499,38 @@ export default function battle(root, { go, S, app, params }) {
         else if (e.eff < 1) await say('별로 효과가 없어요…', 700);
         else await wait(350 * speed());
         if (isMe && e.kiNext && !e.faint) { pop('💫 기를 모았어요!', 'perfect'); await say('💫 기를 모았어요! 다음 기술은 1.5배!', 900); }
+      } else if (e.t === 'power') {
+        const me = B.p[B.pi];
+        app.voice(e.kind === 'mega' ? 'mega' : e.kind === 'z' ? 'zmove' : 'finisher');
+        if (e.kind === 'gmax') {
+          meImg.style.transform = ''; meImg.classList.add('gmax'); field.classList.add('gmax-sky');
+          pop('🌀 거다이맥스!!', 'finisher'); app.sfx('grab');
+          await wait(500 * speed());
+          meImg.classList.remove('gmax'); field.classList.remove('gmax-sky'); auras(); setHp('p', e.hp, e.max); drawBox('p');
+          await say(`${mName(me)}이(가) 거다이맥스! HP가 2배 ${e.hp}! (${Bt.GMAX_TURNS}차례)`, 1200);
+        } else if (e.kind === 'mega') {
+          meImg.style.transform = ''; meImg.classList.add('megaflash'); pop('💎 메가진화!!', 'finisher'); app.sfx('grab');
+          await wait(700 * speed());
+          meImg.src = spriteSrc(e.form.f, 'back');
+          await wait(500 * speed());
+          meImg.classList.remove('megaflash'); auras(); drawBox('p');
+          await say(`${name(me.id)}이(가) ${e.form.n}(으)로 메가진화! 공격력 1.3배! (배틀 끝까지)`, 1300);
+        } else if (e.kind === 'z') {
+          auras(); drawBox('p'); pop('⚡ Z기술!!', 'finisher'); app.sfx('grab');
+          await say(`⚡ Z기술! ${Bt.Z_TURNS}차례 동안 내 기술이 모두 먼저 나가요!`, 1200);
+        }
+      } else if (e.t === 'powerEnd') {
+        auras();
+        if (B.p[B.pi] && !meBox.classList.contains('hide')) drawBox('p');
+        if (e.kind === 'gmax' && !B.over) await say(`🌀 거다이맥스가 끝났어요. HP가 반으로 (${e.hp}).`, 1000);
+        else if (e.kind === 'z' && !B.over) await say('⚡ Z기술이 끝났어요.', 800);
       } else if (e.t === 'faint') {
         const isMe = e.side === 'p';
         const m = isMe ? B.p[e.idx] : B.e[e.idx];
         app.sfx('miss');
         await anim(isMe ? meImg : foeImg, 'faint', 600);
         drawBox(isMe ? 'p' : 'e');
-        await say(`${isMe ? '' : '상대 '}${name(m.id)}, 쓰러졌어요!`);
+        await say(`${isMe ? '' : '상대 '}${isMe ? mName(m) : name(m.id)}, 쓰러졌어요!`);
       } else if (e.t === 'send') {
         showMon('e');
         app.sfx('pop');
@@ -462,7 +538,7 @@ export default function battle(root, { go, S, app, params }) {
       } else if (e.t === 'swap') {
         showMon('p');
         app.sfx('pop');
-        await say(`가랏, ${name(B.p[e.idx].id)}!`);
+        await say(`가랏, ${mName(B.p[e.idx])}!`);
       } else if (e.t === 'needSwap') {
         const i = await pickSwap(true);
         await play(Bt.swapAfterFaint(B, i));
@@ -490,7 +566,7 @@ export default function battle(root, { go, S, app, params }) {
           next();
           res(i);
         },
-      }, h('img', { src: spriteSrc(m.id, 'still'), alt: '' }), h('div', {}, h('b', {}, name(m.id)), h('div', {}, `Lv${m.lv} · HP ${m.hp}/${m.max}`))));
+      }, h('img', { src: spriteSrc(mSpr(m), 'still'), alt: '' }), h('div', {}, h('b', {}, mName(m)), h('div', {}, `Lv${m.lv} · HP ${m.hp}/${m.max}`))));
       ctl.replaceChildren(h('div', { class: 'swaps' }, list, forced ? null : h('button', { class: 'btn ghost', onclick: () => menu() }, '취소')));
       window.__battle.swap = (i) => list[i].click();
     });

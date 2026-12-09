@@ -1,6 +1,6 @@
 // 도감 (plan §8)
-import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, GRADE_NAME, filterBar, passFilter } from '../ui.js?v=2026-12-09e';
-import { evolveFlow } from './evolve.js?v=2026-12-09e';
+import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, GRADE_NAME, filterBar, passFilter, megaLine } from '../ui.js?v=2026-12-10a';
+import { evolveFlow } from './evolve.js?v=2026-12-10a';
 const MBB = window.MBB;
 
 export default function dex(root, { go, S, app }) {
@@ -59,7 +59,7 @@ export default function dex(root, { go, S, app }) {
       cls: 'dex-modal',
       title: `No.${String(id).padStart(3, '0')} ${m.n}`,
       body: h('div', { class: 'dex-detail' }, h('div', { class: 'dex-left' }, sprite(id, 'front', 'spr big'), statBox(m)),
-        h('div', {}, h('div', { class: 'meta' }, stars(m.g), ...m.t.map(typeChip)),
+        h('div', {}, h('div', { class: 'meta' }, stars(m.g), ...m.t.map(typeChip)), megaLine(id),
           h('p', {}, `처음 만난 날 ${d.first}`), h('p', {}, `만난 횟수 ${d.n}번`),
           own ? h('div', { class: 'dex-own' }, h('b', {}, `레벨 ${own.lv}`), h('div', { class: 'expbar' }, h('i', { style: { width: `${(own.exp / need) * 100}%` } })),
             h('small', {}, `다음 레벨까지 ${need - own.exp} · 🍬 사탕 ${S.candy}개`)) : h('p', { class: 'muted' }, '아직 가지고 있지 않아요'),

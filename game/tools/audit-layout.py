@@ -162,7 +162,7 @@ STATES = [
     ('ending', lambda p: go(p, 'ending')),
     ('open', lambda p: (go(p, 'home'), p.evaluate(f'void import("./js/scenes/open.js?v=" + APP_VERSION).then((m) => {{ m.showOpen({{ id: 150, kind: "master", grade: 5, candy: 3 }}, {STUB}, {{ again: false, dex: {{}} }}); }})'), time.sleep(4))),
     ('evolve', lambda p: (go(p, 'home'), p.evaluate(f'void import("./js/scenes/evolve.js?v=" + APP_VERSION).then((m) => {{ m.evolveFlow(__T.S(), 4, {STUB}); }})'), time.sleep(1))),
-] + [(f'help-{i}', (lambda i: lambda p: (go(p, 'help'), p.locator('.help-tabs .btn').nth(i).click()))(i)) for i in range(5)] \
+] + [(f'help-{i}', (lambda i: lambda p: (go(p, 'help'), p.locator('.help-tabs .btn').nth(i).click()))(i)) for i in range(7)] \
   + [(f'parent-{i}', (lambda i: lambda p: (go(p, 'parent'), p.locator('.help-tabs .btn').nth(i).click()))(i)) for i in range(5)]
 
 problems = {}

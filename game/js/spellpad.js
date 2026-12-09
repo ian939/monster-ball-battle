@@ -1,6 +1,6 @@
 // 글자 판 (2026-12-06 — 화살표 입력판 대신). 규칙은 js/spell.js, plan §6.2·6.3
 // 기술 카드(이름·특징) + 모든 기술 글자를 섞은 판. 아이는 판에서 글자를 찾아 차례로 누른다 → 다 쓰면 onDone(mid, 판정)
-import { h, wait } from './ui.js?v=2026-12-09e';
+import { h, wait } from './ui.js?v=2026-12-10a';
 const MBB = window.MBB;
 
 export const speed = () => MBB.SPEED || 1; // ?fast 시험용
@@ -144,14 +144,14 @@ export function spellBoard(o) {
 
 /**
  * 🌀 거다이맥스 — 받아쓰기. 기술 카드(이름 없이)를 고르면 이름 소리만 듣고 글자를 눌러 쓴다.
- * o: words [mid] · badge(mid) · play · sfx · rng · onDone(mid, mistakes) · onCancel
+ * o: words [mid] · badge(mid) · play · sfx · rng · onDone(mid, mistakes) · onCancel · title
  */
 export function finisherBoard(o) {
   const Sp = MBB.Spell;
   const el = h('div', { class: 'fpad' });
   let cur = null;
   function cards() {
-    el.replaceChildren(h('div', { class: 'fhead' }, '🌀 거다이맥스! 기술을 고르면 이름을 들려줄게요. 듣고 글자를 눌러 써요!'),
+    el.replaceChildren(h('div', { class: 'fhead' }, `${o.title || '🌀 거다이맥스'}! 기술을 고르면 이름을 들려줄게요. 듣고 글자를 눌러 써요!`),
       h('div', { class: 'fcards' }, o.words.map((mid) => h('button', { class: 'fcard', style: { '--mc': MBB.TYPES[MBB.MOVES[mid].t].c }, onclick: () => pick(mid) },
         o.badge(mid), h('span', { class: 'fsay' }, '🔊')))),
       h('button', { class: 'btn ghost', onclick: () => o.onCancel() }, '보통 공격으로'));

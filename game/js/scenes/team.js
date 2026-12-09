@@ -1,7 +1,7 @@
 // 내 포켓몬: 팀 꾸리기·사탕·진화·기술 수첩 (plan §8). params.back = { name, params } 돌아갈 곳
-import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter } from '../ui.js?v=2026-12-09e';
-import { wordView, moveSrc } from '../spellpad.js?v=2026-12-09e';
-import { evolveFlow } from './evolve.js?v=2026-12-09e';
+import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter, megaLine } from '../ui.js?v=2026-12-10a';
+import { wordView, moveSrc } from '../spellpad.js?v=2026-12-10a';
+import { evolveFlow } from './evolve.js?v=2026-12-10a';
 const MBB = window.MBB;
 
 export default function team(root, { go, S, app, params }) {
@@ -62,7 +62,7 @@ export default function team(root, { go, S, app, params }) {
       title: `${m.n}  Lv${me.lv}`,
       body: h('div', { class: 'mon-detail' },
         h('div', { class: 'md-l' }, h('img', { class: 'spr big', src: spriteSrc(id, 'front'), alt: '' }),
-          h('div', { class: 'meta' }, stars(m.g), ...m.t.map(typeChip)),
+          h('div', { class: 'meta' }, stars(m.g), ...m.t.map(typeChip)), megaLine(id),
           h('div', { class: 'expbar' }, h('i', { style: { width: `${(me.exp / need) * 100}%` } })), h('small', {}, `다음 레벨까지 ${need - me.exp}`),
           hasEv ? h('small', { class: 'muted' }, `진화: ${(m.ev || []).map((e) => `${MBB.MONS[e.to].n} Lv${e.lv}`).join(' / ')}`) : null),
         h('div', { class: 'md-r' }, h('div', { class: 'label' }, '기술 수첩 — 기술을 누르면 설명이 나와요'), moves)),

@@ -30,6 +30,12 @@
   //    (센 기술만 쓰지 않게: "작은 기술로 기 모으고 큰 기술 쾅!"). 교체하면 모은 기는 사라진다
   const LIGHT = 50, KI = 1.5;
   const light = (m) => !!m && MBB.MOVES[m].p <= LIGHT;
+  // 필살기 세 가지 (2026-12-10 사용자 결정, 게이지 ⚡3칸이 차면 하나 고름 — 쓰는 차례는 셋 다 위력 2배 공격)
+  //   🌀 거다이맥스: HP·최대 HP 2배, 쓰는 차례 포함 2차례. 끝나거나 교체·쓰러지면 둘 다 반으로
+  //   💎 메가진화: 메가스톤이 있는 포켓몬(data/mega.js)만, 이 배틀 끝까지 공격력 1.3배 (교체해도 유지)
+  //   ⚡ Z기술: 쓰는 차례 포함 3차례 동안 내 기술이 모두 먼저 나감 (교체해도 유지)
+  const GMAX_TURNS = 2, MEGA_ATK = 1.3, Z_TURNS = 3, Z_PRIO = 5;
+  const canMega = (m) => !!(MBB.MEGA && MBB.MEGA[m.id]) && !m.mega;
 
   // 피해 (난수 0.9~1.0). mult = 글자 배틀 배수
   function damage(att, def, moveId, mult, rng) {
@@ -82,9 +88,10 @@
     // 모은 기는 센 기술(가벼운 기술이 아닌 것)에만 쓰인다. 가벼운 기술을 또 쓰면 그대로 남음
     const ki = side === 'p' && att.ki && !light(moveId) ? KI : 1;
     att.ki = side === 'p' && light(moveId);
-    const r = damage(att, def, moveId, mult * tired * entry * ki, B.rng);
+    const mega = att.mega ? MEGA_ATK : 1;
+    const r = damage(att, def, moveId, mult * tired * entry * ki * mega, B.rng);
     def.hp = Math.max(0, def.hp - r.dmg);
-    ev.push({ t: 'hit', side, move: moveId, mult, tired, entry, ki, kiNext: att.ki, dmg: r.dmg, eff: r.eff, hp: def.hp, max: def.max, faint: def.hp === 0 });
+    ev.push({ t: 'hit', side, move: moveId, mult, tired, entry, ki, mega, kiNext: att.ki, dmg: r.dmg, eff: r.eff, hp: def.hp, max: def.max, faint: def.hp === 0 });
   }
 
   function afterHits(B, ev) {
@@ -107,12 +114,43 @@
     }
   }
 
-  // action: { move, mult } 또는 { swap: i }
+  // 필살기 켜기 (power: 'gmax' | 'mega' | 'z', form = 메가 모습 번호 0/1)
+  function powerOn(B, P, power, form, ev) {
+    if (power === 'gmax') {
+      gmaxOff(P, null);
+      P.gmax = GMAX_TURNS; P.gmaxBase = P.max;
+      P.max *= 2; P.hp *= 2;
+      ev.push({ t: 'power', kind: 'gmax', hp: P.hp, max: P.max });
+    } else if (power === 'mega' && canMega(P)) {
+      const forms = MBB.MEGA[P.id];
+      P.mega = forms[Math.min(forms.length - 1, form || 0)];
+      ev.push({ t: 'power', kind: 'mega', form: P.mega });
+    } else if (power === 'z') {
+      B.z = Z_TURNS;
+      ev.push({ t: 'power', kind: 'z' });
+    }
+  }
+  // 거다이맥스 끝: HP·최대 HP 반으로 (남은 HP 는 올림, 쓰러졌으면 0 그대로)
+  function gmaxOff(m, ev) {
+    if (m.gmaxBase == null) return;
+    m.gmax = 0; m.max = m.gmaxBase; m.gmaxBase = null;
+    m.hp = Math.min(m.max, Math.ceil(m.hp / 2));
+    if (ev) ev.push({ t: 'powerEnd', kind: 'gmax', hp: m.hp, max: m.max });
+  }
+  // 차례가 끝날 때 남은 차례 세기
+  function tick(B, P, ev) {
+    if (P.gmaxBase != null && (P.hp <= 0 || B.over || --P.gmax <= 0)) gmaxOff(P, ev);
+    if (B.z > 0 && --B.z <= 0) ev.push({ t: 'powerEnd', kind: 'z' });
+  }
+  const zOn = (B) => (B.z || 0) > 0;
+
+  // action: { move, mult, power?, form? } 또는 { swap: i }
   function turn(B, action) {
     if (B.over || B.needSwap) return [];
     const ev = [];
     // 교체는 차례를 쓰지 않는다 — 상대가 공격하지 않음 (2026-12-06 사용자 결정)
     if (action.swap != null) {
+      gmaxOff(B.p[B.pi], ev);
       B.pi = action.swap;
       enter(B.p[action.swap]);
       B.used.add(action.swap);
@@ -122,22 +160,23 @@
     B.turnNo++;
     const eMove = enemyMove(B);
     const eMult = enemyMult(B, eMove);
-    {
-      const P = B.p[B.pi], E = B.e[B.ei];
-      // 순서: 기술 우선도(선제 기술 ⏩) → 스피드 → 같으면 반반 (2026-12-06)
-      const pFirst = first(P, action.move, E, eMove, B.rng) === 'p';
-      if (pFirst) { hit(B, 'p', action.move, action.mult, ev); hit(B, 'e', eMove, eMult, ev); }
-      else { hit(B, 'e', eMove, eMult, ev); hit(B, 'p', action.move, action.mult, ev); }
-    }
+    const P = B.p[B.pi], E = B.e[B.ei];
+    if (action.power) powerOn(B, P, action.power, action.form, ev);
+    // 순서: 기술 우선도(선제 기술 ⏩, ⚡ Z기술) → 스피드 → 같으면 반반 (2026-12-06)
+    const pFirst = first(P, action.move, E, eMove, B.rng, zOn(B)) === 'p';
+    if (pFirst) { hit(B, 'p', action.move, action.mult, ev); hit(B, 'e', eMove, eMult, ev); }
+    else { hit(B, 'e', eMove, eMult, ev); hit(B, 'p', action.move, action.mult, ev); }
     afterHits(B, ev);
+    tick(B, P, ev);
     return ev;
   }
 
   // 누가 먼저 치나: 'p' | 'e'. rng 가 없으면 같은 스피드는 'tie'
   const prio = (m) => (m && MBB.MOVES[m].pr) || 0;
-  const myPrio = (m) => (light(m) ? Math.max(1, prio(m)) : prio(m)); // 내 🪶 가벼운 기술은 ⏩
-  function first(P, pMove, E, eMove, rng) {
-    const a = myPrio(pMove), b = prio(eMove);
+  // 내 🪶 가벼운 기술은 ⏩, ⚡ Z기술 중엔 모든 기술이 맨 먼저
+  const myPrio = (m, z) => (z ? Z_PRIO : light(m) ? Math.max(1, prio(m)) : prio(m));
+  function first(P, pMove, E, eMove, rng, z) {
+    const a = myPrio(pMove, z), b = prio(eMove);
     if (a !== b) return a > b ? 'p' : 'e';
     if (P.st.spe !== E.st.spe) return P.st.spe > E.st.spe ? 'p' : 'e';
     return rng ? (rng() < 0.5 ? 'p' : 'e') : 'tie';
@@ -175,5 +214,5 @@
     return rec.map((r) => ({ ...r, exp: Math.round((pool * r.w) / sum) }));
   }
 
-  MBB.Battle = { stats, makeMon, damage, eff, amp, fatigue, REP, ENTRY, LIGHT, KI, light, myPrio, create, turn, swapAfterFaint, expShares, catchUp, ROLE, POOL, CATCH_MAX, alive, enemyMove, first, prio };
+  MBB.Battle = { GMAX_TURNS, MEGA_ATK, Z_TURNS, canMega, zOn, gmaxOff, stats, makeMon, damage, eff, amp, fatigue, REP, ENTRY, LIGHT, KI, light, myPrio, create, turn, swapAfterFaint, expShares, catchUp, ROLE, POOL, CATCH_MAX, alive, enemyMove, first, prio };
 })();

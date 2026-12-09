@@ -3,7 +3,7 @@
 // 목표 (plan §14): 관장 첫 도전 승률 50~80%, 챔피언까지 배틀 60~110판 안팎.
 'use strict';
 const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js',
-  'js/spell.js', 'data/move-pp.js', 'js/charge.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
+  'js/spell.js', 'data/move-pp.js', 'data/mega.js', 'js/charge.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
 const { Battle: Bt, Growth: Gr, Progress: P, Gacha: G } = MBB;
 if (process.env.POOL) MBB.EXP_POOL = Number(process.env.POOL); // 시험: 한 판 경험치 총량 = 한 마리 몫 × POOL (기본 Battle.POOL)
 const MISS = Number(process.argv[2] || 0.3); // 한 낱말에서 한 번이라도 틀릴 확률 (힌트 보면 절반)
@@ -13,7 +13,17 @@ const QUIZ = FIN;
 const HINT = Number(process.argv[5] || 0.5); // 힌트를 보는 비율 (첫 글자·이름 반반)
 const RUNS = 200;
 const LIGHTUSE = Number(process.env.LIGHT || 0);
-const CHARGE = Number(process.env.CHARGE || 0); // 0 이면 문장·글자 방식, 0.85 처럼 주면 영어 충전 (한 문제 맞힐 확률)
+const CHARGE = Number(process.env.CHARGE || 0);
+// 필살기 고르기 (2026-12-10): POWER=none(예전, 2배 한 방만) | gmax | mega | z | smart(기본: 메가 되면 메가, 상대가 빠르면 Z, 아니면 거다이맥스)
+const POWER = process.env.POWER || 'smart';
+function pickPower(B) {
+  const me = B.p[B.pi], foe = B.e[B.ei];
+  if (POWER === 'none') return null;
+  if (POWER !== 'smart') return POWER === 'mega' && !Bt.canMega(me) ? 'gmax' : POWER;
+  if (Bt.canMega(me)) return 'mega';
+  return foe.st.spe > me.st.spe && !Bt.zOn(B) ? 'z' : 'gmax';
+}
+const powerUse = {}; // 0 이면 문장·글자 방식, 0.85 처럼 주면 영어 충전 (한 문제 맞힐 확률)
 
 function bestMove(me, foe) {
   const ms = Gr.movesAt(me.id, me.lv);
@@ -64,7 +74,9 @@ function fight(S, opp, rng, seed) {
     B.asked = B.asked || {};
     const ms = Gr.movesAt(me.id, me.lv), goods = ms.filter((m) => Bt.eff(m, foe.id) >= 2);
     if (QUIZ && !B.asked[B.ei] && goods.length && goods.length < ms.length) { B.asked[B.ei] = 1; if (rng() < 0.7 && Bt.eff(mv, foe.id) >= 2) mult *= 1.2; }
-    Bt.turn(B, { move: mv, mult });
+    const power = fin ? pickPower(B) : null;
+    if (power) powerUse[power] = (powerUse[power] || 0) + 1;
+    Bt.turn(B, { move: mv, mult, power });
   }
   // 참가 포켓몬 id 는 배틀 시작 때 것으로 (진화하면 S.team 이 바뀐다)
   // 경험치 (2026-12-09): 안 나간 팀 포켓몬도 나눠 가짐. EXP=old 면 예전(나간 포켓몬마다 전부)
@@ -143,3 +155,4 @@ for (const k of Object.keys(firstTry)) {
 }
 totals.sort((a, b) => a - b);
 console.log(`챔피언까지 배틀 수: 평균 ${avg(totals)}, 중앙 ${totals[RUNS >> 1]}, 90% ${totals[Math.floor(RUNS * 0.9)]}, 못 끝냄 ${totals.filter((t) => t >= 600).length}`);
+console.log('필살기 쓴 횟수', JSON.stringify(powerUse));

@@ -37,10 +37,14 @@ with sync_playwright() as p:
     page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRotate: false}, mons: {25: {lv: 5, exp: 0}, 4: {lv: 5, exp: 0}}, team: [25], dex: {25: {n: 1}, 4: {n: 1}}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     page.click('text=❓ 게임 방법'); page.wait_for_selector('.scene.help')
-    for i, name in enumerate(['flow', 'crane', 'odds', 'battle', 'damage', 'types']):
+    for i, name in enumerate(['flow', 'crane', 'odds', 'battle', 'power', 'damage', 'types']):
         page.locator('.help-tabs .btn').nth(i).click(); time.sleep(0.15)
-        o = page.evaluate(OVER)
-        ok(o <= 2, f'게임 방법 {name} 탭이 한 화면에 (넘침 {o}px)')
+        if name == 'battle':  # 2026-12-10: 배틀 방법은 길어서 아래로 넘겨 봄 — 대신 글이 잘리면 안 됨
+            cut = page.evaluate("[...document.querySelectorAll('.help-body .hcard')].filter((c) => c.scrollHeight > c.clientHeight + 2).length")
+            ok(cut == 0, f'게임 방법 battle 탭: 잘린 칸 없음 (넘겨 보기)')
+        else:
+            o = page.evaluate(OVER)
+            ok(o <= 2, f'게임 방법 {name} 탭이 한 화면에 (넘침 {o}px)')
         shot(page, f'help-{name}')
     # 지는 배틀: 8관 금랑에게 Lv5 피카츄 혼자
     page.evaluate('(() => { const S = __T.S(); S.prog = MBB.Progress.fresh(); S.prog.badges = 7; S.prog.gymStep = 1; __T.save(); __T.go("adventure"); })()')
