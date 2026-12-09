@@ -9,11 +9,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "B",
    "D",
-   "C"
+   "C",
+   "B"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "A, B, C, D… A 다음은 B예요.",
   "tag": "알파벳 순서",
   "pic": null,
@@ -28,11 +28,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "O",
+   "N",
    "L",
-   "N"
+   "O"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "…L, M, N, O… M 다음은 N이에요.",
   "tag": "알파벳 순서",
   "pic": null,
@@ -48,10 +48,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "e",
-   "a",
-   "o"
+   "o",
+   "a"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "큰 A, 작은 a. 짝꿍이에요.",
   "tag": "대소문자",
   "pic": null,
@@ -67,8 +67,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "B",
-   "D",
-   "P"
+   "P",
+   "D"
   ],
   "answer": 0,
   "explain": "작은 b, 큰 B. 짝꿍이에요.",
@@ -86,10 +86,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "B",
-   "A",
-   "E"
+   "E",
+   "A"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "apple은 A로 시작해요.",
   "tag": "첫 글자",
   "pic": "🍎",
@@ -104,11 +104,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "P",
    "D",
-   "B"
+   "B",
+   "P"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "dog는 D로 시작해요.",
   "tag": "첫 글자",
   "pic": "🐶",
@@ -123,11 +123,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "3",
    "ㅂ",
-   "B",
-   "3"
+   "B"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "B는 알파벳, ㅂ은 한글, 3은 숫자예요.",
   "tag": "알파벳",
   "pic": null,
@@ -142,8 +142,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "O",
    "G",
+   "O",
    "C"
   ],
   "answer": 2,
@@ -161,11 +161,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "E",
    "C",
-   "F"
+   "F",
+   "E"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "A, B, C, D, E… D 다음은 E예요.",
   "tag": "알파벳 순서",
   "pic": null,
@@ -180,11 +180,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "W",
+   "Z",
    "X",
-   "Z"
+   "W"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "…W, X, Y, Z! Y 다음은 마지막 글자 Z예요.",
   "tag": "알파벳 순서",
   "pic": null,
@@ -199,8 +199,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Z",
    "B",
+   "Z",
    "A"
   ],
   "answer": 2,
@@ -218,11 +218,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "g",
    "j",
-   "q",
-   "g"
+   "q"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "큰 G, 작은 g. q와 헷갈리지 않게 조심해요.",
   "tag": "대소문자",
   "pic": null,
@@ -237,11 +237,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "F",
    "E",
+   "F",
    "A"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "작은 e, 큰 E. E는 가로 막대가 세 개예요.",
   "tag": "대소문자",
   "pic": null,
@@ -275,11 +275,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "T",
    "C",
-   "K"
+   "K",
+   "T"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "cat은 C로 시작해요.",
   "tag": "첫 글자",
   "pic": "🐱",
@@ -294,11 +294,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "F",
    "S",
+   "F",
    "P"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "fish는 F로 시작해요.",
   "tag": "첫 글자",
   "pic": "🐟",
@@ -333,10 +333,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "W",
-   "N",
-   "M"
+   "M",
+   "N"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "moon은 M으로 시작해요.",
   "tag": "첫 글자",
   "pic": "🌙",
@@ -370,11 +370,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "M",
    "ㄱ",
-   "T"
+   "T",
+   "M"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "ㄱ은 한글이에요. T와 M은 알파벳이지요.",
   "tag": "알파벳",
   "pic": null,
@@ -427,11 +427,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "three",
    "ten",
-   "two"
+   "two",
+   "three"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "one, two, three! 3은 three예요.",
   "tag": "낱말",
   "pic": "3️⃣",
@@ -484,11 +484,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "moon",
+   "sun",
    "star",
-   "sun"
+   "moon"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "해는 sun, 달은 moon, 별은 star예요.",
   "tag": "낱말",
   "pic": "🌞",
@@ -503,12 +503,12 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "d",
    "q",
    "p",
+   "d",
    "b"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "d는 동그라미가 왼쪽, 막대가 오른쪽에 있어요. b는 반대예요.",
   "tag": "대소문자",
   "pic": null,
@@ -523,9 +523,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "E",
+   "H",
    "F",
-   "H"
+   "E"
   ],
   "answer": 1,
   "explain": "…E, F, G, H… G 앞은 F예요.",
@@ -542,11 +542,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "green",
    "blue",
-   "black"
+   "black",
+   "green"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "파란색은 blue, 초록색은 green, 검은색은 black이에요.",
   "tag": "낱말",
   "pic": "🔵",
@@ -580,11 +580,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "nine",
    "six",
-   "seven",
-   "nine"
+   "seven"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "five, six, seven! 7은 seven이에요.",
   "tag": "숫자",
   "pic": "7️⃣",
@@ -599,9 +599,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "one",
+   "eight",
    "ten",
-   "eight"
+   "one"
   ],
   "answer": 1,
   "explain": "손가락을 모두 펴면 10, ten이에요.",
@@ -618,11 +618,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "2",
    "3",
+   "2",
    "10"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "one, two! two는 2예요.",
   "tag": "숫자",
   "pic": null,
@@ -637,11 +637,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "cow",
    "hen",
-   "owl"
+   "owl",
+   "cow"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "음메~ 소는 cow예요.",
   "tag": "낱말",
   "pic": "🐮",
@@ -657,8 +657,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "frog",
-   "duck",
-   "fox"
+   "fox",
+   "duck"
   ],
   "answer": 0,
   "explain": "개굴개굴~ 개구리는 frog예요.",
@@ -675,8 +675,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "peach",
    "lemon",
+   "peach",
    "grape"
   ],
   "answer": 2,
@@ -694,11 +694,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "bird",
    "bee",
-   "bear",
-   "bird"
+   "bear"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "짹짹~ 새는 bird예요.",
   "tag": "낱말",
   "pic": "🐦",
@@ -713,12 +713,12 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "q",
-   "b",
    "d",
-   "p"
+   "p",
+   "b",
+   "q"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "b는 막대가 위로 올라가고 동그라미가 오른쪽에 있어요.",
   "tag": "헷갈리는 글자",
   "pic": null,
@@ -733,12 +733,12 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "d",
-   "b",
    "p",
-   "q"
+   "q",
+   "b",
+   "d"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "p는 막대가 아래로 내려가고 동그라미가 오른쪽에 있어요.",
   "tag": "헷갈리는 글자",
   "pic": null,
@@ -754,8 +754,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "q",
-   "b",
    "d",
+   "b",
    "p"
   ],
   "answer": 0,
@@ -774,10 +774,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "미안해!",
-   "고마워!",
-   "안녕!"
+   "안녕!",
+   "고마워!"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "Hello는 만났을 때 하는 인사 \"안녕!\"이에요.",
   "tag": "인사말",
   "pic": "👋",
@@ -793,10 +793,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "잘 자요.",
-   "고마워요.",
-   "미안해요."
+   "미안해요.",
+   "고마워요."
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "Thank you는 \"고마워요\"예요.",
   "tag": "인사말",
   "pic": "🙏",
@@ -811,11 +811,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "box",
    "bus",
-   "bag"
+   "bag",
+   "box"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "버스는 bus예요.",
   "tag": "낱말",
   "pic": "🚌",
@@ -831,10 +831,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "🐶 dog",
-   "🐱 cat",
-   "🐻 bear"
+   "🐻 bear",
+   "🐱 cat"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "bear(곰)는 b로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -868,11 +868,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "i",
    "a",
+   "i",
    "e"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "p-i-g, 가운데는 i예요.",
   "tag": "빈 글자",
   "pic": "🐷",
@@ -887,9 +887,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "four",
+   "six",
    "five",
-   "six"
+   "four"
   ],
   "answer": 1,
   "explain": "손가락 다섯 개, five예요.",
@@ -926,8 +926,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "잘 자요.",
-   "고마워요.",
-   "안녕하세요."
+   "안녕하세요.",
+   "고마워요."
   ],
   "answer": 0,
   "explain": "Good night은 잠자기 전에 하는 인사 \"잘 자요\"예요.",
@@ -944,11 +944,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "반가워요.",
+   "미안해요.",
    "고마워요.",
-   "미안해요."
+   "반가워요."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "I'm sorry는 잘못했을 때 하는 말 \"미안해요\"예요.",
   "tag": "인사말",
   "pic": "🙇",
@@ -963,11 +963,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "잘 먹겠습니다!",
+   "잘 가!",
    "축하해!",
-   "잘 가!"
+   "잘 먹겠습니다!"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "Goodbye는 헤어질 때 하는 인사 \"잘 가!\"예요.",
   "tag": "인사말",
   "pic": "👋",
@@ -982,11 +982,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐝 bee",
+   "🦆 duck",
    "🐸 frog",
-   "🦆 duck"
+   "🐝 bee"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "duck(오리)은 d로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1001,11 +1001,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐟 fish",
    "🌙 moon",
-   "⭐ star"
+   "⭐ star",
+   "🐟 fish"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "star(별)는 s로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1020,11 +1020,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "e",
    "o",
-   "a"
+   "a",
+   "e"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "d-o-g, dog(강아지)예요.",
   "tag": "빈 글자",
   "pic": "🐶",
@@ -1039,11 +1039,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "e",
    "a",
-   "u",
-   "e"
+   "u"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "s-u-n, sun(해)이에요.",
   "tag": "빈 글자",
   "pic": "☀️",
@@ -1058,11 +1058,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "a",
    "i",
-   "e"
+   "e",
+   "a"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "b-e-d, bed(침대)예요.",
   "tag": "빈 글자",
   "pic": "🛏️",
@@ -1077,11 +1077,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "nose",
    "eye",
-   "ear",
-   "nose"
+   "ear"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "코는 nose, 귀는 ear, 눈은 eye예요.",
   "tag": "낱말",
   "pic": "👃",
@@ -1096,11 +1096,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "leg",
    "ear",
-   "hand"
+   "hand",
+   "leg"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "귀는 ear예요. 손은 hand, 다리는 leg지요.",
   "tag": "낱말",
   "pic": "👂",
@@ -1135,10 +1135,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "desk",
-   "book",
-   "pencil"
+   "pencil",
+   "book"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "연필은 pencil이에요. 책은 book, 책상은 desk지요.",
   "tag": "낱말",
   "pic": "✏️",
@@ -1153,11 +1153,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "잘 자요.",
    "미안해요.",
-   "좋은 아침이에요."
+   "좋은 아침이에요.",
+   "잘 자요."
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "Good morning은 아침에 만났을 때 하는 인사예요.",
   "tag": "인사말",
   "pic": null,
@@ -1172,11 +1172,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "또 만나요.",
+   "만나서 반가워요.",
    "고마워요.",
-   "만나서 반가워요."
+   "또 만나요."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "Nice to meet you는 처음 만났을 때 하는 말 \"만나서 반가워요\"예요.",
   "tag": "인사말",
   "pic": null,
@@ -1192,8 +1192,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "또 만나!",
-   "축하해!",
-   "잘 먹겠습니다!"
+   "잘 먹겠습니다!",
+   "축하해!"
   ],
   "answer": 0,
   "explain": "See you!는 헤어질 때 하는 말 \"또 만나!\"예요.",
@@ -1229,8 +1229,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Thank you.",
    "Hello!",
+   "Thank you.",
    "I'm sorry."
   ],
   "answer": 2,
@@ -1248,8 +1248,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Good morning.",
    "Nice to meet you.",
+   "Good morning.",
    "Good night."
   ],
   "answer": 2,
@@ -1268,10 +1268,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "새해 복 많이 받아!",
-   "잘 가!",
-   "생일 축하해!"
+   "생일 축하해!",
+   "잘 가!"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "birthday는 생일이에요. Happy birthday!는 \"생일 축하해!\"지요.",
   "tag": "인사말",
   "pic": null,
@@ -1286,9 +1286,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "몰라요.",
+   "아니요.",
    "네.",
-   "아니요."
+   "몰라요."
   ],
   "answer": 1,
   "explain": "Yes는 \"네\", No는 \"아니요\"예요.",
@@ -1305,11 +1305,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "잘했어!",
    "배고파!",
-   "잘 자!",
-   "잘했어!"
+   "잘 자!"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "Good job!은 칭찬하는 말 \"잘했어!\"예요.",
   "tag": "인사말",
   "pic": null,
@@ -1324,11 +1324,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "I'm sorry.",
    "Hello!",
-   "Good night."
+   "Good night.",
+   "I'm sorry."
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "만났을 때는 Hello!(안녕하세요!)라고 인사해요.",
   "tag": "인사말",
   "pic": null,
@@ -1343,11 +1343,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐶 dog",
    "🚗 car",
-   "🍎 apple"
+   "🍎 apple",
+   "🐶 dog"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "car(자동차)는 c로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1381,11 +1381,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐷 pig",
    "🐱 cat",
+   "🐷 pig",
    "🐝 bee"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "pig(돼지)는 p로 시작해요. bee는 b로 시작하지요.",
   "tag": "첫소리",
   "pic": null,
@@ -1419,11 +1419,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐍 snake",
+   "🐰 rabbit",
    "🐭 mouse",
-   "🐰 rabbit"
+   "🐍 snake"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "rabbit(토끼)은 r로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1438,11 +1438,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐷 pig",
    "🐮 cow",
-   "🐴 horse"
+   "🐴 horse",
+   "🐷 pig"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "horse(말)는 h로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1457,11 +1457,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🦊 fox",
    "🐶 dog",
-   "🐻 bear"
+   "🐻 bear",
+   "🦊 fox"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "fox(여우)는 f로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1476,8 +1476,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🍋 lemon",
    "🍎 apple",
+   "🍋 lemon",
    "🍇 grape"
   ],
   "answer": 2,
@@ -1495,11 +1495,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐯 tiger",
    "🐸 frog",
-   "🦁 lion"
+   "🦁 lion",
+   "🐯 tiger"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "lion(사자)은 l로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1514,11 +1514,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🐜 ant",
    "🐟 fish",
-   "🐶 dog",
-   "🐜 ant"
+   "🐶 dog"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "ant(개미)도 apple처럼 a로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -1571,11 +1571,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "o",
+   "a",
    "i",
-   "a"
+   "o"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "m-a-p, map(지도)예요.",
   "tag": "빈 글자",
   "pic": "🗺️",
@@ -1590,11 +1590,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "o",
    "a",
-   "e",
-   "o"
+   "e"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "r-e-d, red(빨간색)이에요.",
   "tag": "빈 글자",
   "pic": "🔴",
@@ -1609,8 +1609,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "u",
    "i",
+   "u",
    "a"
   ],
   "answer": 2,
@@ -1647,11 +1647,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "a",
    "u",
-   "o"
+   "o",
+   "a"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "c-a-p, cap(모자)예요.",
   "tag": "빈 글자",
   "pic": "🧢",
@@ -1686,8 +1686,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "g",
-   "n",
-   "s"
+   "s",
+   "n"
   ],
   "answer": 0,
   "explain": "b-u-g, bug(벌레)예요.",
@@ -1704,11 +1704,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "s",
    "f",
-   "m",
-   "s"
+   "m"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "s-i-x, six(여섯)이에요.",
   "tag": "빈 글자",
   "pic": "6️⃣",
@@ -1723,11 +1723,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "melon",
    "orange",
-   "lemon",
-   "melon"
+   "lemon"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "귤이나 오렌지는 orange예요.",
   "tag": "낱말",
   "pic": "🍊",
@@ -1742,8 +1742,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "grass",
    "flower",
+   "grass",
    "tree"
   ],
   "answer": 2,
@@ -1761,11 +1761,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "flower",
    "leaf",
-   "star",
-   "flower"
+   "star"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "꽃은 flower예요. 잎은 leaf지요.",
   "tag": "낱말",
   "pic": "🌸",
@@ -1780,11 +1780,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "ear",
    "mouth",
-   "eye"
+   "eye",
+   "ear"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "눈은 eye예요. 입은 mouth지요.",
   "tag": "낱말",
   "pic": "👁️",
@@ -1799,11 +1799,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "house",
+   "mouse",
    "horse",
-   "mouse"
+   "house"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "집은 house예요. horse는 말, mouse는 쥐지요.",
   "tag": "낱말",
   "pic": "🏠",
@@ -1818,11 +1818,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "milk",
    "water",
-   "juice",
-   "milk"
+   "juice"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "우유는 milk예요. 주스는 juice, 물은 water지요.",
   "tag": "낱말",
   "pic": "🥛",
@@ -1837,11 +1837,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "green",
+   "brown",
    "pink",
-   "brown"
+   "green"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "초록색은 green이에요. 갈색은 brown, 분홍색은 pink지요.",
   "tag": "낱말",
   "pic": "🟢",
@@ -1856,11 +1856,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "milk",
    "cake",
-   "bread",
-   "milk"
+   "bread"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "케이크는 cake예요. 빵은 bread지요.",
   "tag": "낱말",
   "pic": "🍰",
@@ -1875,8 +1875,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "five",
    "nine",
+   "five",
    "four"
   ],
   "answer": 2,
@@ -1913,11 +1913,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "desk",
    "duck",
-   "dog"
+   "dog",
+   "desk"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "🦆 오리는 영어로 duck이에요.",
   "tag": "낱말",
   "pic": "🦆",
@@ -1933,10 +1933,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "brown",
-   "clown",
-   "crown"
+   "crown",
+   "clown"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "👑 왕관은 crown이에요.",
   "tag": "낱말",
   "pic": "👑",
@@ -1951,9 +1951,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "cat",
+   "jar",
    "car",
-   "jar"
+   "cat"
   ],
   "answer": 1,
   "explain": "🚗 자동차는 car예요.",
@@ -1971,10 +1971,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "bun",
-   "sun",
-   "run"
+   "run",
+   "sun"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "☀️ 해는 sun이에요.",
   "tag": "낱말",
   "pic": "☀️",
@@ -2009,10 +2009,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "and",
-   "art",
-   "ant"
+   "ant",
+   "art"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "🐜 개미는 ant예요.",
   "tag": "낱말",
   "pic": "🐜",
@@ -2065,11 +2065,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "rat",
    "bat",
+   "rat",
    "hat"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "🦇 박쥐는 bat이에요.",
   "tag": "낱말",
   "pic": "🦇",
@@ -2084,11 +2084,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "bed",
    "bad",
-   "red",
-   "bed"
+   "red"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "🛏️ 침대는 bed예요.",
   "tag": "낱말",
   "pic": "🛏️",
@@ -2141,11 +2141,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "spoon",
    "moon",
-   "noon",
-   "spoon"
+   "noon"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "🌙 달은 moon이에요.",
   "tag": "낱말",
   "pic": "🌙",
@@ -2160,11 +2160,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "moon",
+   "spoon",
    "soon",
-   "spoon"
+   "moon"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "🥄 숟가락은 spoon이에요.",
   "tag": "낱말",
   "pic": "🥄",
@@ -2179,9 +2179,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "car",
+   "stop",
    "star",
-   "stop"
+   "car"
   ],
   "answer": 1,
   "explain": "⭐ 별은 star예요.",
@@ -2198,11 +2198,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "coat",
    "goat",
+   "coat",
    "boat"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "🐐 염소는 goat예요.",
   "tag": "낱말",
   "pic": "🐐",
@@ -2217,11 +2217,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "boat",
+   "coat",
    "goat",
-   "coat"
+   "boat"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "⛵ 배는 boat예요.",
   "tag": "낱말",
   "pic": "⛵",
@@ -2236,11 +2236,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "goat",
    "boat",
-   "coat"
+   "coat",
+   "goat"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "🧥 외투는 coat예요.",
   "tag": "낱말",
   "pic": "🧥",
@@ -2255,11 +2255,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "bee",
+   "key",
    "knee",
-   "key"
+   "bee"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "🔑 열쇠는 key예요.",
   "tag": "낱말",
   "pic": "🔑",
@@ -2274,11 +2274,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "fox",
    "six",
-   "box"
+   "box",
+   "fox"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "🦊 여우는 fox예요.",
   "tag": "낱말",
   "pic": "🦊",
@@ -2293,9 +2293,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐶 dog",
+   "🐱 cat",
    "🐵 monkey",
-   "🐱 cat"
+   "🐶 dog"
   ],
   "answer": 1,
   "explain": "monkey(원숭이)는 m으로 시작해요.",
@@ -2312,11 +2312,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐶 dog",
    "🐘 elephant",
-   "🐱 cat"
+   "🐱 cat",
+   "🐶 dog"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "elephant(코끼리)는 e로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -2331,11 +2331,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🪁 kite",
+   "🐶 dog",
    "🐟 fish",
-   "🐶 dog"
+   "🪁 kite"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "kite(연)는 k로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -2350,11 +2350,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🐋 whale",
    "🐟 fish",
-   "🐻 bear",
-   "🐋 whale"
+   "🐻 bear"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "whale(고래)은 w로 시작해요.",
   "tag": "첫소리",
   "pic": null,
@@ -2388,11 +2388,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "c",
    "s",
-   "z"
+   "z",
+   "c"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "sun는 s로 시작해요.",
   "tag": "첫소리",
   "pic": "☀️",
@@ -2427,10 +2427,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "p",
-   "f",
-   "v"
+   "v",
+   "f"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "frog는 f로 시작해요.",
   "tag": "첫소리",
   "pic": "🐸",
@@ -2445,11 +2445,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "r",
    "n",
-   "l"
+   "l",
+   "r"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "lion는 l로 시작해요.",
   "tag": "첫소리",
   "pic": "🦁",
@@ -2464,11 +2464,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "t",
+   "k",
    "d",
-   "k"
+   "t"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "tiger는 t로 시작해요.",
   "tag": "첫소리",
   "pic": "🐯",
@@ -2484,10 +2484,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "q",
-   "p",
-   "b"
+   "b",
+   "p"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "pig는 p로 시작해요.",
   "tag": "첫소리",
   "pic": "🐷",
@@ -2521,11 +2521,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "o",
    "c",
-   "g"
+   "g",
+   "o"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "cow는 c로 시작해요.",
   "tag": "첫소리",
   "pic": "🐄",
@@ -2541,10 +2541,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "p",
-   "d",
-   "b"
+   "b",
+   "d"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "duck는 d로 시작해요.",
   "tag": "첫소리",
   "pic": "🦆",
@@ -2559,11 +2559,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "j",
+   "g",
    "q",
-   "g"
+   "j"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "grape는 g로 시작해요.",
   "tag": "첫소리",
   "pic": "🍇",
@@ -2578,11 +2578,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "o",
    "a",
+   "o",
    "i"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "d-o-g, dog(개)예요.",
   "tag": "빈 글자",
   "pic": "🐶",
@@ -2616,11 +2616,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "a",
    "o",
-   "u"
+   "u",
+   "a"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "h-a-t, hat(모자)이에요.",
   "tag": "빈 글자",
   "pic": "🎩",
@@ -2635,11 +2635,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "e",
    "i",
-   "a"
+   "a",
+   "e"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "b-e-d, bed(침대)예요.",
   "tag": "빈 글자",
   "pic": "🛏️",
@@ -2654,9 +2654,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "a",
+   "i",
    "u",
-   "i"
+   "a"
   ],
   "answer": 1,
   "explain": "s-u-n, sun(해)이에요.",
@@ -2673,11 +2673,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "o",
    "i",
+   "o",
    "a"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "f-o-x, fox(여우)예요.",
   "tag": "빈 글자",
   "pic": "🦊",
@@ -2692,8 +2692,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "e",
    "o",
+   "e",
    "a"
   ],
   "answer": 2,
@@ -2730,11 +2730,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "a",
+   "o",
    "i",
-   "o"
+   "a"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "m-a-p, map(지도)이에요.",
   "tag": "빈 글자",
   "pic": "🗺️",
@@ -2749,11 +2749,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "e",
    "a",
+   "e",
    "o"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "l-e-g, leg(다리)예요.",
   "tag": "빈 글자",
   "pic": "🦵",
@@ -2768,11 +2768,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "i",
    "u",
-   "a",
-   "i"
+   "a"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "b-u-s, bus(버스)예요.",
   "tag": "빈 글자",
   "pic": "🚌",
@@ -2787,11 +2787,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "u",
    "i",
-   "a"
+   "a",
+   "u"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "f-i-s-h, fish(물고기)예요.",
   "tag": "빈 글자",
   "pic": "🐟",
@@ -2806,9 +2806,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "a",
+   "o",
    "u",
-   "o"
+   "a"
   ],
   "answer": 1,
   "explain": "d-u-c-k, duck(오리)이에요.",
@@ -2825,11 +2825,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "a",
    "o",
-   "u",
-   "a"
+   "u"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "c-o-w, cow(소)예요.",
   "tag": "빈 글자",
   "pic": "🐄",
@@ -2844,11 +2844,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "o",
    "e",
-   "a",
-   "o"
+   "a"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "r-e-d, red(빨강)예요.",
   "tag": "빈 글자",
   "pic": "🟥",
@@ -2901,8 +2901,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "안녕!",
    "고마워요.",
+   "안녕!",
    "미안해요."
   ],
   "answer": 2,
@@ -2920,11 +2920,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "미안해!",
    "안녕하세요!",
-   "잘 가!",
-   "미안해!"
+   "잘 가!"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "헤어질 때 \"Bye!\"라고 손을 흔들어요.",
   "tag": "인사말",
   "pic": "👋",
@@ -2939,11 +2939,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "아니요.",
    "네.",
-   "몰라요."
+   "몰라요.",
+   "아니요."
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "Yes는 \"네\"예요.",
   "tag": "인사말",
   "pic": "⭕",
@@ -2958,11 +2958,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "아니요.",
+   "좋아요.",
    "네.",
-   "좋아요."
+   "아니요."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "No는 \"아니요\"예요.",
   "tag": "인사말",
   "pic": "❌",
@@ -2997,8 +2997,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "생일 축하해!",
-   "안녕히 주무세요!",
-   "잘 먹겠습니다!"
+   "잘 먹겠습니다!",
+   "안녕히 주무세요!"
   ],
   "answer": 0,
   "explain": "생일에 하는 말이에요.",
@@ -3016,10 +3016,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "먹자!",
-   "가자!",
-   "자자!"
+   "자자!",
+   "가자!"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "함께 출발할 때 \"Let's go!\"",
   "tag": "인사말",
   "pic": "🏃",
@@ -3034,9 +3034,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "조용히!",
+   "기다려요!",
    "도와주세요!",
-   "기다려요!"
+   "조용히!"
   ],
   "answer": 1,
   "explain": "도움이 필요할 때 \"Help me!\"",
@@ -3073,8 +3073,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "small",
-   "tall",
-   "long"
+   "long",
+   "tall"
   ],
   "answer": 0,
   "explain": "big ↔ small, 큰 ↔ 작은.",
@@ -3091,9 +3091,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "apple",
+   "appless",
    "apples",
-   "appless"
+   "apple"
   ],
   "answer": 1,
   "explain": "여러 개일 때는 끝에 s를 붙여서 apples라고 해요.",
@@ -3111,10 +3111,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "It's red.",
-   "It's blue.",
-   "It's green."
+   "It's green.",
+   "It's blue."
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "초록색이니까 It's green.이에요.",
   "tag": "묻고 답하기",
   "pic": "🟢",
@@ -3148,9 +3148,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "elephent",
+   "elefant",
    "elephant",
-   "elefant"
+   "elephent"
   ],
   "answer": 1,
   "explain": "e-l-e-p-h-a-n-t, ph가 \"f\" 소리를 내요.",
@@ -3167,11 +3167,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "앉으세요.",
    "손 드세요.",
-   "일어서세요."
+   "일어서세요.",
+   "앉으세요."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "sit down은 \"앉아요\", stand up은 \"일어서요\"예요.",
   "tag": "문장 뜻",
   "pic": "🪑",
@@ -3186,11 +3186,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "월요일",
    "금요일",
-   "일요일"
+   "일요일",
+   "월요일"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "Monday 월요일, Sunday 일요일, Friday 금요일이에요.",
   "tag": "요일",
   "pic": "📅",
@@ -3206,8 +3206,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "cold",
-   "wet",
-   "warm"
+   "warm",
+   "wet"
   ],
   "answer": 0,
   "explain": "hot ↔ cold, 뜨거운 ↔ 차가운이에요.",
@@ -3224,11 +3224,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "down",
+   "in",
    "on",
-   "in"
+   "down"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "up ↔ down, 위로 ↔ 아래로예요.",
   "tag": "반대말",
   "pic": "⬆️ ↔ ⬇️",
@@ -3243,11 +3243,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "nice",
+   "sad",
    "fun",
-   "sad"
+   "nice"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "happy ↔ sad, 기쁜 ↔ 슬픈이에요.",
   "tag": "반대말",
   "pic": "😀 ↔ 😢",
@@ -3262,8 +3262,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "cat",
    "a cat",
+   "cat",
    "cats"
   ],
   "answer": 2,
@@ -3300,11 +3300,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "I'm Jiwoo.",
    "I'm nine.",
-   "It's red.",
-   "I'm Jiwoo."
+   "It's red."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "What's your name?은 \"이름이 뭐니?\"예요. 이름을 말하면 돼요.",
   "tag": "묻고 답하기",
   "pic": "🏷️",
@@ -3319,8 +3319,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "I'm happy.",
    "I'm fine.",
+   "I'm happy.",
    "It's a dog."
   ],
   "answer": 2,
@@ -3357,11 +3357,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Tuesday",
    "Sunday",
+   "Tuesday",
    "Friday"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "Monday 다음은 Tuesday, 화요일이에요.",
   "tag": "요일",
   "pic": "📆",
@@ -3376,11 +3376,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "bananna",
    "benana",
-   "banana",
-   "bananna"
+   "banana"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "b-a-n-a-n-a, a와 n이 번갈아 나와요.",
   "tag": "철자",
   "pic": "🍌",
@@ -3395,11 +3395,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "school",
    "scool",
-   "shcool",
-   "school"
+   "shcool"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "s-c-h-o-o-l, c 다음에 h가 와요.",
   "tag": "철자",
   "pic": "🏫",
@@ -3415,8 +3415,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "일어서세요.",
-   "앉으세요.",
-   "조용히 하세요."
+   "조용히 하세요.",
+   "앉으세요."
   ],
   "answer": 0,
   "explain": "stand up은 \"일어서요\", sit down은 \"앉아요\"예요.",
@@ -3433,11 +3433,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "나는 졸려요.",
    "나는 기뻐요.",
-   "나는 배고파요.",
-   "나는 졸려요."
+   "나는 배고파요."
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "hungry는 \"배고픈\"이라는 뜻이에요.",
   "tag": "문장 뜻",
   "pic": null,
@@ -3452,11 +3452,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "창문을 열어요.",
    "문을 닫아요.",
-   "문을 열어요."
+   "문을 열어요.",
+   "창문을 열어요."
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "open은 \"열다\", door는 \"문\"이에요.",
   "tag": "문장 뜻",
   "pic": null,
@@ -3471,11 +3471,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "나는 개가 무서워요.",
    "나는 개를 좋아해요.",
-   "나는 개가 있어요.",
-   "나는 개가 무서워요."
+   "나는 개가 있어요."
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "like는 \"좋아하다\"라는 뜻이에요.",
   "tag": "문장 뜻",
   "pic": null,
@@ -3490,11 +3490,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "조용히 하세요.",
    "빨리 오세요.",
-   "손 드세요.",
-   "조용히 하세요."
+   "손 드세요."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "quiet는 \"조용한\"이에요. Be quiet.는 \"조용히 하세요\"지요.",
   "tag": "문장 뜻",
   "pic": null,
@@ -3528,11 +3528,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "여기 앉으세요.",
+   "이리 오세요.",
    "저리 가세요.",
-   "이리 오세요."
+   "여기 앉으세요."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "come은 \"오다\", here는 \"여기\"예요.",
   "tag": "문장 뜻",
   "pic": null,
@@ -3566,11 +3566,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "short",
    "long",
+   "short",
    "big"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "tall ↔ short, 키가 큰 ↔ 키가 작은이에요.",
   "tag": "반대말",
   "pic": null,
@@ -3585,11 +3585,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "fat",
    "slow",
+   "fat",
    "far"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "fast ↔ slow, 빠른 ↔ 느린이에요.",
   "tag": "반대말",
   "pic": "🐇 ↔ 🐢",
@@ -3623,11 +3623,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "up",
+   "out",
    "on",
-   "out"
+   "up"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "in ↔ out, 안으로 ↔ 밖으로예요.",
   "tag": "반대말",
   "pic": null,
@@ -3661,9 +3661,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "down",
+   "back",
    "right",
-   "back"
+   "down"
   ],
   "answer": 1,
   "explain": "left ↔ right, 왼쪽 ↔ 오른쪽이에요.",
@@ -3680,9 +3680,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "come",
+   "cut",
    "close",
-   "cut"
+   "come"
   ],
   "answer": 1,
   "explain": "open ↔ close, 열다 ↔ 닫다예요.",
@@ -3700,10 +3700,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "a car",
-   "car",
-   "cars"
+   "cars",
+   "car"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "네 대니까 끝에 s를 붙여서 cars라고 해요.",
   "tag": "여러 개",
   "pic": "🚗🚗🚗🚗",
@@ -3737,11 +3737,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "banana",
+   "bananas",
    "bananass",
-   "bananas"
+   "banana"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "하나일 때는 s를 붙이지 않고 banana라고 해요.",
   "tag": "여러 개",
   "pic": "🍌",
@@ -3756,11 +3756,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "two birds",
    "a birds",
+   "two birds",
    "two bird"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "두 마리니까 two birds라고 해요.",
   "tag": "여러 개",
   "pic": "🐦🐦",
@@ -3775,11 +3775,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "two balloon",
    "a balloon",
+   "two balloon",
    "balloons"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "하나일 때는 a를 붙여서 a balloon이라고 해요.",
   "tag": "여러 개",
   "pic": "🎈",
@@ -3794,11 +3794,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "pencil",
    "pencils",
-   "a pencil"
+   "a pencil",
+   "pencil"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "세 자루니까 끝에 s를 붙여서 pencils라고 해요.",
   "tag": "여러 개",
   "pic": "✏️✏️✏️",
@@ -3813,11 +3813,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Yes, it is.",
    "I'm fine.",
+   "Yes, it is.",
    "No, it isn't."
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "고양이가 맞으니까 Yes, it is.(네, 맞아요.)예요.",
   "tag": "묻고 답하기",
   "pic": "🐱",
@@ -3832,11 +3832,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "I'm seven.",
    "No, it isn't.",
+   "I'm seven.",
    "Yes, it is."
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "토끼니까 No, it isn't.(아니요.)라고 해요.",
   "tag": "묻고 답하기",
   "pic": "🐰",
@@ -3851,11 +3851,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Two apples.",
    "Red apples.",
-   "Four apples."
+   "Four apples.",
+   "Two apples."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "How many는 \"몇 개\"예요. 사과가 두 개니까 Two apples.예요.",
   "tag": "묻고 답하기",
   "pic": "🍎🍎",
@@ -3871,10 +3871,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "It's a cat.",
-   "He is my dad.",
-   "She is my mom."
+   "She is my mom.",
+   "He is my dad."
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "Who is she?는 \"이분은 누구니?\"예요. 엄마니까 She is my mom.이에요.",
   "tag": "묻고 답하기",
   "pic": "👩",
@@ -3890,10 +3890,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "Good night.",
-   "Nice to meet you, too.",
-   "I'm sorry."
+   "I'm sorry.",
+   "Nice to meet you, too."
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "\"만나서 반가워\"에는 \"나도 반가워\", Nice to meet you, too.라고 해요.",
   "tag": "묻고 답하기",
   "pic": "🤝",
@@ -3927,11 +3927,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Yes, it is.",
    "No, I'm not.",
-   "Yes, I am."
+   "Yes, I am.",
+   "Yes, it is."
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "Are you ~?에 \"네\"라고 할 때는 Yes, I am.이라고 해요.",
   "tag": "묻고 답하기",
   "pic": null,
@@ -3965,11 +3965,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "rabbit",
    "rabbitt",
-   "rabit"
+   "rabit",
+   "rabbit"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "r-a-b-b-i-t, b가 두 번 나와요.",
   "tag": "철자",
   "pic": "🐰",
@@ -3984,11 +3984,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "friend",
    "frend",
-   "freind",
-   "friend"
+   "freind"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "f-r-i-e-n-d, i 다음에 e가 와요.",
   "tag": "철자",
   "pic": null,
@@ -4003,11 +4003,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "water",
    "woter",
-   "watter"
+   "watter",
+   "water"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "w-a-t-e-r, w 다음에 a가 와요.",
   "tag": "철자",
   "pic": "💧",
@@ -4022,11 +4022,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "monkey",
    "monky",
+   "monkey",
    "mankey"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "m-o-n-k-e-y, 끝은 ey예요.",
   "tag": "철자",
   "pic": "🐒",
@@ -4042,8 +4042,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "yellow",
-   "yello",
-   "yelow"
+   "yelow",
+   "yello"
   ],
   "answer": 0,
   "explain": "y-e-l-l-o-w, l이 두 번 나오고 w로 끝나요.",
@@ -4079,11 +4079,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "토요일",
    "목요일",
-   "금요일"
+   "금요일",
+   "토요일"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "Friday는 금요일이에요. 목요일은 Thursday지요.",
   "tag": "요일",
   "pic": null,
@@ -4136,11 +4136,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Friday",
    "Tuesday",
-   "Thursday"
+   "Thursday",
+   "Friday"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "목요일은 Thursday예요. Th로 시작해요.",
   "tag": "요일",
   "pic": null,
@@ -4155,11 +4155,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Sunday",
    "Saturday",
+   "Sunday",
    "Thursday"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "Friday 다음은 Saturday, 토요일이에요.",
   "tag": "요일",
   "pic": null,
@@ -4174,11 +4174,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Monday",
+   "Tuesday",
    "Saturday",
-   "Tuesday"
+   "Monday"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "Sunday 다음은 Monday, 월요일이에요.",
   "tag": "요일",
   "pic": null,
@@ -4193,11 +4193,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "이분은 우리 엄마예요.",
    "나는 엄마를 좋아해요.",
-   "이분은 우리 아빠예요.",
-   "이분은 우리 엄마예요."
+   "이분은 우리 아빠예요."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "This is ~ 는 \"이것(이분)은 ~예요\", mom은 엄마예요.",
   "tag": "문장 뜻",
   "pic": "👩",
@@ -4212,11 +4212,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "can",
+   "am",
    "do",
-   "am"
+   "can"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "Can으로 물으면 can으로 대답해요.",
   "tag": "문장 완성",
   "pic": "🏊",
@@ -4231,9 +4231,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "dog",
+   "a dog",
    "dogs",
-   "a dog"
+   "dog"
   ],
   "answer": 1,
   "explain": "두 마리니까 dogs라고 해요.",
@@ -4250,11 +4250,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "playing",
    "played",
-   "play",
-   "playing"
+   "play"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "지나간 일은 끝에 ed를 붙여 played라고 해요.",
   "tag": "문장 완성",
   "pic": "⚽",
@@ -4269,11 +4269,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "on",
+   "in",
    "under",
-   "in"
+   "on"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "in 안에, on 위에, under 아래에.",
   "tag": "위치",
   "pic": "📦",
@@ -4288,11 +4288,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "선생님",
    "엄마",
-   "언니·누나·여동생"
+   "언니·누나·여동생",
+   "선생님"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "sister는 여자 형제예요. 남자 형제는 brother예요.",
   "tag": "낱말 뜻",
   "pic": "👧",
@@ -4307,9 +4307,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "1월",
+   "5월",
    "3월",
-   "5월"
+   "1월"
   ],
   "answer": 1,
   "explain": "January 1월, February 2월, March 3월이에요.",
@@ -4326,11 +4326,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "purple",
    "pizza",
-   "pencil"
+   "pencil",
+   "purple"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "피자는 pizza예요. pencil은 연필, purple은 보라색이지요.",
   "tag": "문장 완성",
   "pic": "🍕",
@@ -4345,11 +4345,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "am",
    "is",
-   "are",
-   "am"
+   "are"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "I(나는) 다음에는 am을 써요.",
   "tag": "문장 완성",
   "pic": "🎒",
@@ -4383,11 +4383,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "are",
    "is",
-   "am",
-   "are"
+   "am"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "They(그들은) 다음에는 are를 써요.",
   "tag": "문장 완성",
   "pic": "👫",
@@ -4402,11 +4402,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "나는 점프할 수 없어요.",
    "나는 점프하고 싶어요.",
-   "나는 점프할 수 있어요.",
-   "나는 점프할 수 없어요."
+   "나는 점프할 수 있어요."
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "can은 \"~할 수 있어요\"라는 뜻이에요.",
   "tag": "문장 뜻",
   "pic": "🐸",
@@ -4421,9 +4421,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "watching",
+   "watch",
    "watched",
-   "watch"
+   "watching"
   ],
   "answer": 1,
   "explain": "지나간 일은 끝에 ed를 붙여 watched라고 해요.",
@@ -4459,11 +4459,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "under",
    "on",
-   "in"
+   "in",
+   "under"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "위에 놓여 있을 때는 on을 써요.",
   "tag": "위치",
   "pic": "📖",
@@ -4478,9 +4478,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "10월",
+   "11월",
    "12월",
-   "11월"
+   "10월"
   ],
   "answer": 1,
   "explain": "October 10월, November 11월, December 12월이에요.",
@@ -4517,8 +4517,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "슬픈",
-   "졸린",
-   "신나는"
+   "신나는",
+   "졸린"
   ],
   "answer": 0,
   "explain": "sad는 \"슬픈\"이라는 뜻이에요.",
@@ -4535,11 +4535,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "angry",
    "sleepy",
-   "hungry",
-   "angry"
+   "hungry"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "화가 나면 angry예요. hungry는 배고픈, sleepy는 졸린이지요.",
   "tag": "감정",
   "pic": "😠",
@@ -4554,8 +4554,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "happy",
    "scared",
+   "happy",
    "sleepy"
   ],
   "answer": 2,
@@ -4592,11 +4592,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "축구 하자.",
    "축구를 봤어요.",
-   "야구 하자."
+   "야구 하자.",
+   "축구 하자."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "Let's ~는 \"~하자\"예요. soccer는 축구지요.",
   "tag": "문장 뜻",
   "pic": null,
@@ -4631,8 +4631,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "뛰지 마세요!",
-   "빨리 뛰세요!",
-   "여기 앉으세요!"
+   "여기 앉으세요!",
+   "빨리 뛰세요!"
   ],
   "answer": 0,
   "explain": "Don't ~는 \"~하지 마세요\"예요. run은 뛰다지요.",
@@ -4649,11 +4649,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "저 좀 도와주세요.",
    "저를 따라오세요.",
-   "저를 기다려 주세요."
+   "저를 기다려 주세요.",
+   "저 좀 도와주세요."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "help는 \"돕다\"예요. please를 붙이면 공손한 말이 돼요.",
   "tag": "문장 뜻",
   "pic": null,
@@ -4687,9 +4687,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "am not",
+   "don't",
    "can't",
-   "don't"
+   "am not"
   ],
   "answer": 1,
   "explain": "Can으로 물었으니 \"못 해요\"는 No, I can't.라고 해요.",
@@ -4706,11 +4706,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "am",
    "has",
-   "have",
-   "am"
+   "have"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "I(나는) 다음에 \"가지고 있어요\"는 have를 써요.",
   "tag": "문장 완성",
   "pic": "👀",
@@ -4725,11 +4725,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "are",
    "is",
-   "am",
-   "are"
+   "am"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "This(이것은) 다음에는 is를 써요.",
   "tag": "문장 완성",
   "pic": "📕",
@@ -4763,9 +4763,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "grandma",
+   "sister",
    "grandpa",
-   "sister"
+   "grandma"
   ],
   "answer": 1,
   "explain": "할아버지는 grandpa예요. 할머니는 grandma지요.",
@@ -4801,11 +4801,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Goodbye.",
    "Here you are.",
+   "Goodbye.",
    "I'm seven."
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "물건을 건네줄 때는 Here you are.(여기 있어요.)라고 해요.",
   "tag": "문장 완성",
   "pic": "💧",
@@ -4820,8 +4820,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "box",
    "boxs",
+   "box",
    "boxes"
   ],
   "answer": 2,
@@ -4840,10 +4840,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "am",
-   "is",
-   "are"
+   "are",
+   "is"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "여러 마리일 때는 There are를 써요.",
   "tag": "여러 개",
   "pic": "🐱🐱",
@@ -4858,11 +4858,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "am",
    "is",
-   "are",
-   "am"
+   "are"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "하나일 때는 There is를 써요.",
   "tag": "여러 개",
   "pic": "⚽",
@@ -4877,8 +4877,8 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "flower",
    "a flower",
+   "flower",
    "flowers"
   ],
   "answer": 2,
@@ -4897,8 +4897,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "cookies",
-   "cookie",
-   "a cookie"
+   "a cookie",
+   "cookie"
   ],
   "answer": 0,
   "explain": "두 개니까 끝에 s를 붙여서 cookies라고 해요.",
@@ -4915,11 +4915,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "물고기가 물 밖에 있어요.",
+   "물고기가 물속에 있어요.",
    "물고기가 물 위에 있어요.",
-   "물고기가 물속에 있어요."
+   "물고기가 물 밖에 있어요."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "in은 \"~ 안에\"예요. in the water는 \"물속에\"지요.",
   "tag": "위치",
   "pic": null,
@@ -4934,11 +4934,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "고양이가 침대 옆에 있어요.",
    "고양이가 침대 아래에 있어요.",
-   "고양이가 침대 위에 있어요."
+   "고양이가 침대 위에 있어요.",
+   "고양이가 침대 옆에 있어요."
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "on은 \"~ 위에\"라는 뜻이에요.",
   "tag": "위치",
   "pic": null,
@@ -4991,11 +4991,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "~ 아래에",
    "~ 위에",
+   "~ 아래에",
    "~ 안에"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "under는 \"~ 아래에\"예요. on은 위에, in은 안에지요.",
   "tag": "위치",
   "pic": null,
@@ -5048,11 +5048,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "아침밥",
+   "간식",
    "저녁밥",
-   "간식"
+   "아침밥"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "breakfast는 아침밥이에요. 저녁밥은 dinner지요.",
   "tag": "낱말 뜻",
   "pic": null,
@@ -5105,11 +5105,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "손",
    "이(이빨)",
-   "머리카락"
+   "머리카락",
+   "손"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "teeth는 이(이빨)예요. brush는 닦다지요.",
   "tag": "낱말 뜻",
   "pic": null,
@@ -5125,10 +5125,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "모자",
-   "우산",
-   "장화"
+   "장화",
+   "우산"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "umbrella는 우산이에요. 비 오는 날 써요.",
   "tag": "낱말 뜻",
   "pic": null,
@@ -5143,11 +5143,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "1월",
    "6월",
+   "1월",
    "7월"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "January는 1년의 첫 달, 1월이에요.",
   "tag": "달 이름",
   "pic": null,
@@ -5162,11 +5162,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "January",
    "July",
+   "January",
    "June"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "June 6월, July 7월이에요. 헷갈리지 않게 조심해요.",
   "tag": "달 이름",
   "pic": null,
@@ -5201,8 +5201,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "February",
-   "January",
-   "November"
+   "November",
+   "January"
   ],
   "answer": 0,
   "explain": "January 1월, February 2월이에요.",
@@ -5219,11 +5219,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "8월",
    "4월",
-   "10월"
+   "10월",
+   "8월"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "March 3월, April 4월, May 5월이에요.",
   "tag": "달 이름",
   "pic": null,
@@ -5238,11 +5238,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "무서운",
+   "배고픈",
    "기쁜",
-   "배고픈"
+   "무서운"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "scared는 \"무서운\"이라는 뜻이에요.",
   "tag": "감정",
   "pic": null,
@@ -5258,10 +5258,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "sleepy",
-   "surprised",
-   "hungry"
+   "hungry",
+   "surprised"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "깜짝 놀랐을 때는 surprised라고 해요.",
   "tag": "감정",
   "pic": "😲",
@@ -5276,11 +5276,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "피곤한",
+   "화난",
    "신나는",
-   "화난"
+   "피곤한"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "tired는 \"피곤한\"이라는 뜻이에요.",
   "tag": "감정",
   "pic": null,
@@ -5295,11 +5295,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "신나는",
    "슬픈",
+   "신나는",
    "졸린"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "excited는 \"신나는\"이라는 뜻이에요.",
   "tag": "감정",
   "pic": null,
@@ -5314,11 +5314,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "I am hungry.",
    "I am sick.",
-   "I am happy."
+   "I am happy.",
+   "I am hungry."
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "sick은 \"아픈\"이라는 뜻이에요.",
   "tag": "감정",
   "pic": "🤒",
@@ -5333,11 +5333,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "It's rainy.",
    "It's snowy.",
-   "It's sunny.",
-   "It's rainy."
+   "It's sunny."
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "해가 쨍쨍하니까 It's sunny.(맑아요.)예요.",
   "tag": "날씨",
   "pic": "☀️",
@@ -5352,9 +5352,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "It's snowy.",
+   "It's sunny.",
    "It's rainy.",
-   "It's sunny."
+   "It's snowy."
   ],
   "answer": 1,
   "explain": "비가 오면 It's rainy.라고 해요.",
@@ -5371,11 +5371,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "눈이 와요.",
    "비가 와요.",
-   "바람이 불어요."
+   "바람이 불어요.",
+   "눈이 와요."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "snow는 눈이에요. It's snowy.는 \"눈이 와요\"지요.",
   "tag": "날씨",
   "pic": "❄️",
@@ -5409,11 +5409,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "날씨가 어때요?",
    "몇 시예요?",
+   "날씨가 어때요?",
    "무슨 요일이에요?"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "time은 시간이에요. What time is it?은 \"몇 시예요?\"지요.",
   "tag": "시각",
   "pic": "⏰",
@@ -5428,11 +5428,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "It's three.",
    "It's twelve.",
-   "It's two."
+   "It's two.",
+   "It's three."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "짧은바늘이 3을 가리키니까 It's three.(3시예요.)예요.",
   "tag": "시각",
   "pic": "🕒",
@@ -5447,11 +5447,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "5시",
    "9시",
-   "10시",
-   "5시"
+   "10시"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "nine은 9예요. o'clock은 \"~시 정각\"이라는 뜻이지요.",
   "tag": "시각",
   "pic": null,
@@ -5467,10 +5467,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "It's five.",
-   "It's seven.",
-   "It's eleven."
+   "It's eleven.",
+   "It's seven."
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "짧은바늘이 7을 가리키니까 It's seven.(7시예요.)예요.",
   "tag": "시각",
   "pic": "🕖",
@@ -5485,11 +5485,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Yes, I do.",
+   "Yes, I am.",
    "Yes, I can.",
-   "Yes, I am."
+   "Yes, I do."
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "Do you ~?로 물으면 Yes, I do.로 대답해요.",
   "tag": "묻고 답하기",
   "pic": "🍎",
@@ -5562,8 +5562,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "나는 수영하고 있어요.",
-   "나는 수영했어요.",
-   "나는 수영할 수 있어요."
+   "나는 수영할 수 있어요.",
+   "나는 수영했어요."
   ],
   "answer": 0,
   "explain": "am + swimming은 \"지금 ~하고 있어요\"라는 뜻이에요.",
@@ -5580,9 +5580,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "run",
+   "runs",
    "running",
-   "runs"
+   "run"
   ],
   "answer": 1,
   "explain": "is 다음에 \"지금 하는 중\"이면 running처럼 ing를 붙여요.",
@@ -5599,11 +5599,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "I'm singing a song.",
    "I'm reading a book.",
+   "I'm singing a song.",
    "I'm eating."
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "책을 읽고 있으니까 I'm reading a book.이에요.",
   "tag": "하는 중",
   "pic": "📖",
@@ -5618,11 +5618,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "twelve",
    "eleven",
-   "twenty",
-   "twelve"
+   "twenty"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "eleven 11, twelve 12, twenty 20이에요.",
   "tag": "숫자",
   "pic": null,
@@ -5637,11 +5637,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "15",
+   "5",
    "50",
-   "5"
+   "15"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "teen으로 끝나면 10보다 큰 십몇이에요. fifteen은 15지요.",
   "tag": "숫자",
   "pic": null,
@@ -5657,10 +5657,10 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "twelve",
-   "eighteen",
-   "twenty"
+   "twenty",
+   "eighteen"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "10 더하기 10은 20, twenty예요.",
   "tag": "숫자",
   "pic": "🔟➕🔟",
@@ -5695,8 +5695,8 @@ QUIZ.english = [
   "image": null,
   "choices": [
    "his",
-   "her",
-   "my"
+   "my",
+   "her"
   ],
   "answer": 0,
   "explain": "남자아이의 것은 his, 여자아이의 것은 her예요.",
@@ -5713,11 +5713,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "went",
    "goes",
-   "goed"
+   "goed",
+   "went"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "go는 ed를 붙이지 않고 went로 바뀌어요.",
   "tag": "과거형",
   "pic": null,
@@ -5732,9 +5732,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "eated",
+   "eat",
    "ate",
-   "eat"
+   "eated"
   ],
   "answer": 1,
   "explain": "eat(먹다)의 과거는 ate예요.",
@@ -5751,11 +5751,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "나는 토끼를 볼 거예요.",
    "나는 토끼를 좋아해요.",
-   "나는 토끼를 봤어요.",
-   "나는 토끼를 볼 거예요."
+   "나는 토끼를 봤어요."
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "saw는 see(보다)의 과거예요. \"봤어요\"라는 뜻이지요.",
   "tag": "과거형",
   "pic": "🐰",
@@ -5770,11 +5770,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "make",
    "maked",
-   "made"
+   "made",
+   "make"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "make(만들다)의 과거는 made예요.",
   "tag": "과거형",
   "pic": "🎂",
@@ -5789,11 +5789,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "biggest",
    "big",
-   "bigger",
-   "biggest"
+   "bigger"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "\"~보다 더 큰\"은 bigger than이라고 해요.",
   "tag": "비교",
   "pic": "🐘🐕",
@@ -5808,11 +5808,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Tom",
+   "Amy",
    "둘이 같아요",
-   "Amy"
+   "Tom"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "taller than은 \"~보다 키가 더 큰\"이에요. Tom이 더 크지요.",
   "tag": "비교",
   "pic": null,
@@ -5827,11 +5827,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "faster",
    "fastest",
-   "fastter",
-   "faster"
+   "fastter"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "fast에 er을 붙이면 faster, \"더 빠른\"이에요.",
   "tag": "비교",
   "pic": "🐆",
@@ -5865,11 +5865,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "은행은 학교 옆에 있어요.",
    "은행은 학교 뒤에 있어요.",
-   "은행은 학교 안에 있어요.",
-   "은행은 학교 옆에 있어요."
+   "은행은 학교 안에 있어요."
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "next to는 \"~ 옆에\"라는 뜻이에요.",
   "tag": "위치",
   "pic": "🏦🏫",
@@ -5884,11 +5884,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "farmer",
    "singer",
-   "doctor",
-   "farmer"
+   "doctor"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "doctor는 의사예요. farmer는 농부, singer는 가수지요.",
   "tag": "낱말",
   "pic": "🩺",
@@ -5903,11 +5903,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "police officer",
    "teacher",
-   "firefighter",
-   "police officer"
+   "firefighter"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "firefighter는 소방관이에요. fire는 불이지요.",
   "tag": "낱말",
   "pic": "🚒",
@@ -5922,11 +5922,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "나는 7시에 일어나요.",
    "나는 7시에 밥을 먹어요.",
+   "나는 7시에 일어나요.",
    "나는 7시에 자요."
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "get up은 \"일어나다\"예요. 자는 것은 go to bed지요.",
   "tag": "낱말",
   "pic": "⏰",
@@ -5960,9 +5960,9 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "thirteen",
+   "three",
    "thirty",
-   "three"
+   "thirteen"
   ],
   "answer": 1,
   "explain": "thirteen은 13, thirty는 30이에요.",
@@ -5979,11 +5979,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Who",
    "What",
+   "Who",
    "Where"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "사람을 물을 때는 Who(누구)를 써요.",
   "tag": "의문사",
   "pic": "👩‍🏫",
@@ -5998,11 +5998,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Where",
    "Who",
-   "When"
+   "When",
+   "Where"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "장소를 물을 때는 Where(어디)를 써요.",
   "tag": "의문사",
   "pic": "🎒",
@@ -6017,11 +6017,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "Where",
    "When",
+   "Where",
    "Who"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "때를 물을 때는 When(언제)을 써요.",
   "tag": "의문사",
   "pic": "🎂",
@@ -6074,11 +6074,11 @@ QUIZ.english = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "거실",
    "부엌",
-   "화장실"
+   "화장실",
+   "거실"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "kitchen은 부엌이에요. in the kitchen은 \"부엌에\"지요.",
   "tag": "대화 읽기",
   "pic": "👩",

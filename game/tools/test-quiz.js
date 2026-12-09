@@ -21,9 +21,13 @@ for (const k of Qz.KEYS) {
 {
   const S = {}; const Q = Qz.state(S);
   const ids = new Set();
-  const n = Qz.pool('hangul', 3).length;
-  for (let i = 0; i < n; i++) { const q = Qz.question(Q, 'hangul', 3, rng); ids.add(q.id); Q.seen[q.id] = (Q.seen[q.id] || 0) + 1; }
+  const n = Qz.pool('science', 3).length;
+  for (let i = 0; i < n; i++) { const q = Qz.question(Q, 'science', 3, rng); ids.add(q.id); Q.seen[q.id] = (Q.seen[q.id] || 0) + 1; }
   ok(ids.size >= n - 2, `한 바퀴에 거의 다 나옴 (${ids.size}/${n})`);
+  // 한글은 📖 글 읽기를 더 자주 내지만 (2026-12-09), 그 안에서도 덜 본 문제부터 — 다 보기 전엔 겹치지 않음
+  const Q2 = Qz.state({}); const rdN = Qz.pool('hangul', 3).filter((q) => Qz.READ_TAGS.has(q.tag)).length;
+  const rd = []; for (let i = 0; i < 60; i++) { const q = Qz.question(Q2, 'hangul', 3, rng); Q2.seen[q.id] = (Q2.seen[q.id] || 0) + 1; if (Qz.READ_TAGS.has(q.tag)) rd.push(q.id); }
+  ok(new Set(rd.slice(0, rdN)).size === Math.min(rd.length, rdN), `한글 글 읽기도 다 보기 전엔 안 겹침 (${rd.length}번 중 ${new Set(rd).size}개, 모두 ${rdN}개)`);
 }
 // 계단: 다 맞히면 5, 다 틀리면 1, 3단계만 통과하면 3
 const run = (fn) => { const st = Qz.newStair(); for (let i = 0; i < 60; i++) { const r = Qz.stairAnswer(st, fn(st.stage)); if (r.done) return r.place; } return null; };

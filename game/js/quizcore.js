@@ -56,10 +56,17 @@
   const stageOf = (Q, k, lv) => Math.min(MAX_STAGE, Q.subj[k].base + lv - 1);
   const pool = (k, stage) => (window.QUIZ && window.QUIZ[k] ? window.QUIZ[k].filter((q) => q.level === stage) : []);
 
+  // 📖 문해력 (2026-12-09 사용자 요청: 한글은 맞춤법보다 읽고 생각하는 문제를 더 자주) — 그 단계에 글 읽기 문제가 있으면
+  //    한글 문제의 READ_SHARE 만큼은 글 읽기에서 낸다 (레벨 테스트는 골고루 — even)
+  const READ_TAGS = new Set(['글 읽기']), READ_SHARE = 0.6;
   // 문제 하나: 덜 본 것부터. 보기는 섞는다 (그림 보기면 그림도 같이)
-  function pick(Q, k, stage, rng, avoidId) {
+  function pick(Q, k, stage, rng, avoidId, even) {
     let list = pool(k, stage).filter((q) => q.id !== avoidId);
     if (!list.length) list = pool(k, Math.max(1, stage - 1));
+    if (k === 'hangul' && !even) {
+      const rd = list.filter((q) => READ_TAGS.has(q.tag));
+      if (rd.length && rd.length < list.length) list = rng() < READ_SHARE ? rd : list.filter((q) => !READ_TAGS.has(q.tag));
+    }
     const min = Math.min(...list.map((q) => Q.seen[q.id] || 0));
     const fresh = list.filter((q) => (Q.seen[q.id] || 0) === min);
     return shuffled(fresh[Math.floor(rng() * fresh.length)], rng, k);
@@ -74,14 +81,14 @@
       answer: order.indexOf(q.answer),
     };
   }
-  function question(Q, k, stage, rng, avoidId) {
+  function question(Q, k, stage, rng, avoidId, even) {
     const reviews = Q.wrong.filter((w) => w.subj === k && w.level <= stage && w.id !== avoidId);
     if (reviews.length && rng() < 0.2) {
       const w = reviews[Math.floor(rng() * reviews.length)];
       const src = (window.QUIZ[k] || []).find((q) => q.id === w.id);
       if (src) return Object.assign(shuffled(src, rng, k), { review: true });
     }
-    return pick(Q, k, stage, rng, avoidId);
+    return pick(Q, k, stage, rng, avoidId, even);
   }
 
   // ---------- 레벨 테스트 (계단) ----------
@@ -166,5 +173,5 @@
     return { total: t, boards: Math.floor(t / BOARD), cur: t % BOARD };
   }
 
-  MBB.Quiz = { SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, ROUND_CANDY, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool, locked, markRound };
+  MBB.Quiz = { READ_SHARE, READ_TAGS, SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, ROUND_CANDY, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool, locked, markRound };
 })();
