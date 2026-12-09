@@ -1,6 +1,6 @@
 // 🔒 부모 모드 — 5탭: 기록 · 코인·보상 · 난이도·설정 · 놀이 시간 · 저장·초기화
 // 되돌릴 수 없는 일은 모두 글자를 직접 써야 실행 (typedConfirm)
-import { h, toast, typedConfirm } from '../ui.js?v=2026-12-08m';
+import { h, toast, typedConfirm } from '../ui.js?v=2026-12-09a';
 const MBB = window.MBB;
 
 const TABS = [['rec', '① 기록'], ['coin', '② 코인·보상'], ['set', '③ 난이도·설정'], ['time', '④ 놀이 시간'], ['data', '⑤ 저장·초기화']];

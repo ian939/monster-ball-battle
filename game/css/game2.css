@@ -720,3 +720,20 @@ button.mrow:active { border-color: var(--yellow); }
 .dmgpop.bad { color: #b8c0d8; font-size: clamp(24px, 4vh, 34px); }
 .dmgpop.none { color: #8a8aa0; }
 @keyframes dmgUp { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); } 30% { transform: translate(-50%, -70%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -140%); } }
+
+/* 💢 게임 방법 ⑤ 데미지 (2026-12-09) */
+.hdm { grid-template-rows: 1fr; }
+.hdm-eq { font-size: clamp(18px, 3vh, 24px); font-weight: 800; background: #fff3c4; color: #2a2440; border: 3px solid var(--edge); padding: 6px 10px; text-align: center; }
+.hdm-eq small { display: block; font-size: 14px; font-weight: 600; opacity: .8; }
+.hdm-blks { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.hdm-blk { display: flex; align-items: center; gap: 6px; background: var(--bg2); border: 2px solid var(--edge); padding: 3px 8px; font-size: clamp(13px, 2vh, 16px); }
+.hdm-blk b { margin-left: auto; white-space: nowrap; }
+.hdm-blk.up b { color: #7dff9a; } .hdm-blk.down b { color: #ffb38a; }
+.hdm-ic { font-size: 1.2em; }
+.hdm-step { display: flex; align-items: center; gap: 10px; background: var(--bg2); border: 2px solid var(--edge); padding: 6px 10px; font-size: clamp(14px, 2.2vh, 17px); }
+.hdm-step b { margin-left: auto; font-size: 1.4em; color: var(--yellow); }
+.hdm-step.big b { color: #ff7a5c; font-size: 1.7em; }
+.hcard p.hdm-hp { font-weight: 800; color: #7dff9a; text-align: center; }
+.hcard p.hdm-adult { margin-top: auto; font-size: 13px; opacity: .75; line-height: 1.35; }
+.hdm-blk.wide { grid-column: 1 / -1; }
+.hdm-sub { opacity: .75; font-size: 14px; margin-top: -4px; }

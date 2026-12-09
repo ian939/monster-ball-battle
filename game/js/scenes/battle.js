@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-08m';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-08m';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-08m';
-import { chargeBoard } from '../chargepad.js?v=2026-12-08m';
-import { evolveFlow } from './evolve.js?v=2026-12-08m';
-import { VFX } from '../vfx.js?v=2026-12-08m';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-09a';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-09a';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-09a';
+import { chargeBoard } from '../chargepad.js?v=2026-12-09a';
+import { evolveFlow } from './evolve.js?v=2026-12-09a';
+import { VFX } from '../vfx.js?v=2026-12-09a';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -59,7 +59,7 @@ export default function battle(root, { go, S, app, params }) {
     box.replaceChildren(...[
       h('div', { class: 'hpn' }, isMe ? null : h('span', { class: 'fi-hint' }, '🔍'), h('b', {}, name(m.id)), h('span', {}, ` Lv${m.lv}`), m.big ? h('span', { class: 'bigtag' }, ' 거대!') : null, fastTag(side)),
       h('div', { class: 'hpbar' }, h('span', {}, 'HP'), h('div', { class: 'hpt' }, h('i', { style: { width: `${pct}%` }, class: pct > 50 ? 'g' : pct > 20 ? 'y' : 'r' }))),
-      isMe ? h('div', { class: 'hpnum' }, `${m.hp} / ${m.max}`) : null,
+      h('div', { class: 'hpnum' }, `${m.hp} / ${m.max}`), // 상대 HP 숫자도 (2026-12-09 사용자 요청)
       balls(isMe ? B.p : B.e)].filter(Boolean));
   }
   // 먼저 공격 표시: 두 포켓몬이 다 나와 있을 때 스피드가 더 높은 쪽에 ⚡ 빠름

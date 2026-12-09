@@ -31,6 +31,8 @@ with sync_playwright() as p:
           const cx = d.left + d.width / 2, dist = (r) => Math.abs(cx - (r.left + r.width / 2)); return { foe: dist(f), me: dist(m) }; })()''')
         tgt = 'foe' if hits[0]['side'] == 'p' else 'me'
         ok(near[tgt] < near['me' if tgt == 'foe' else 'foe'], f'[{W}] 숫자가 맞은 쪽({tgt}) 위에 {near}')
+        page.wait_for_function('document.querySelector(".foe-box .hpnum").textContent === __battle.B.e[0].hp + " / " + __battle.B.e[0].max', timeout=10000)
+        ok(True, f'[{W}] 상대 HP 숫자: {page.locator(".foe-box .hpnum").inner_text()}')
         page.screenshot(path=os.path.join(OUT, f'dmg-{W}.png'))
         if len(hits) > 1:
             page.wait_for_function(f'[...document.querySelectorAll(".dmgpop")].some((e) => e.textContent === "-{hits[1]["dmg"]}")', timeout=20000)

@@ -37,7 +37,7 @@ with sync_playwright() as p:
     page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, settings: {quizRotate: false}, mons: {25: {lv: 5, exp: 0}, 4: {lv: 5, exp: 0}}, team: [25], dex: {25: {n: 1}, 4: {n: 1}}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     page.click('text=❓ 게임 방법'); page.wait_for_selector('.scene.help')
-    for i, name in enumerate(['flow', 'crane', 'odds', 'battle', 'types']):
+    for i, name in enumerate(['flow', 'crane', 'odds', 'battle', 'damage', 'types']):
         page.locator('.help-tabs .btn').nth(i).click(); time.sleep(0.15)
         o = page.evaluate(OVER)
         ok(o <= 2, f'게임 방법 {name} 탭이 한 화면에 (넘침 {o}px)')

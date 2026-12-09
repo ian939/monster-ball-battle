@@ -1,9 +1,9 @@
 // 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
-import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-08m';
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-09a';
 const MBB = window.MBB;
 
 const TABS = [
-  ['flow', '① 하루 흐름'], ['crane', '② 뽑기 요령'], ['odds', '③ 볼 확률'], ['battle', '④ 배틀 방법'], ['types', '⑤ 상성표'],
+  ['flow', '① 하루 흐름'], ['crane', '② 뽑기 요령'], ['odds', '③ 볼 확률'], ['battle', '④ 배틀 방법'], ['damage', '⑤ 데미지'], ['types', '⑥ 상성표'],
 ];
 const TYPE_IC = { fire: '🔥', water: '💧', grass: '🌿', electric: '⚡', ice: '❄️', fighting: '👊', ground: '⛰️', flying: '🕊️', rock: '🪨', dragon: '🐉', fairy: '🧚', ghost: '👻', psychic: '🔮', dark: '🌙', steel: '⚙️', bug: '🐛', poison: '☠️', normal: '⭐' };
 
@@ -85,9 +85,40 @@ export default function help(root, { go, params }) {
         h('p', {}, '⚡빠름 = 더 빨라서 먼저 공격해요. ⏩ 먼저 기술은 느려도 먼저 나가요!'),
         h('p', {}, '🏟 관장마다 특수 규칙이 있어요! 배틀 전에 꼭 읽어 봐요.')),
       h('div', { class: 'hcard' }, h('h3', {}, '4. 자꾸 지면'),
-        h('p', {}, '💡 팁이 나와요! 연습 배틀·🍬 사탕으로 레벨을 올리거나, 내 포켓몬 → 기술 수첩에서 연습해요.'),
+        h('p', {}, '💡 팁이 나와요! 연습 배틀·🍬 사탕으로 레벨을 올리거나, 내 포켓몬 → 기술을 눌러 설명을 읽어 봐요.'),
         h('p', {}, '같은 상대에게 3번 지면 📣 응원 모드 (시간을 더 넉넉히 줘요).'),
         h('p', {}, '🏥 배틀이 끝나도 HP는 그대로예요. 포켓몬 센터에서 다친 포켓몬은 공짜로 치료, 쓰러진 포켓몬은 코인 1개로 살려요. 내일이면 저절로 나아요. 연습 배틀은 다치지 않아요.'))),
+
+    // 💢 데미지 공식 (2026-12-09 사용자 요청): 아이는 "곱하기 블록"으로, 어른은 아래 한 줄 공식. 예시는 실제 계산(Battle.damage)으로
+    damage: () => {
+      const Bt = MBB.Battle, Ch = MBB.Charge;
+      const A = Bt.makeMon({ id: 6, lv: 30 }), D = Bt.makeMon({ id: 3, lv: 30 }), mid = 53, mv = MBB.MOVES[mid];
+      const raw = (((2 * A.lv) / 5 + 2) * mv.p * (A.st.spa / D.st.spd)) / 50 + 2, base = Math.round(raw); // 화염방사 = 특수 기술
+      const d0 = Bt.damage(A, D, mid, 1).dmg, d8 = Bt.damage(A, D, mid, Ch.mult(mid, 8)).dmg;
+      const blk = (ic, t, x, cls = '') => h('div', { class: `hdm-blk ${cls}` }, h('span', { class: 'hdm-ic' }, ic), h('span', { class: 'hdm-t' }, t), h('b', {}, x));
+      const step = (t, n, cls = '') => h('div', { class: `hdm-step ${cls}` }, h('span', {}, t), h('b', {}, n));
+      return h('div', { class: 'hgrid hdm' },
+        h('div', { class: 'hcard' }, h('h3', {}, '💢 데미지는 이렇게 정해져요'),
+          h('div', { class: 'hdm-eq' }, '⚔️ 기술 위력 × 💪 내 힘 ÷ 🛡️ 상대 힘', h('small', {}, '레벨이 높을수록 💪 힘이 세요')),
+          h('p', {}, '여기에 아래 블록들을 곱해요! 👇'),
+          h('div', { class: 'hdm-blks' },
+            blk('🔥', '같은 타입 기술', '×1.5'),
+            blk('👍', '잘 듣는 상대', '×2.5', 'up'),
+            blk('👎', '잘 안 듣는 상대', '×0.35', 'down'),
+            blk('✖', '안 듣는 상대', '×0', 'down'),
+            blk('🇬🇧', '영어 8개 다 맞히기', '약 ×2', 'up'),
+            blk('💫', '기 모은 공격', '×1.5', 'up'),
+            blk('🔁', '교체 첫 공격', '×1.3', 'up'),
+            blk('🤔', '상성 퀴즈 정답', '×1.2', 'up'),
+            blk('😮‍💨', '같은 기술을 또 쓰면', '×0.7 → 0.5', 'down wide'))),
+        h('div', { class: 'hcard' }, h('h3', {}, `예) 리자몽 ${mv.n} → 이상해꽃`), h('small', { class: 'hdm-sub' }, '둘 다 Lv30이에요'),
+          step(`⚔️ 위력 ${mv.p} · 💪 특수공격 ${A.st.spa} ÷ 🛡️ 특수방어 ${D.st.spd}`, `${base}`),
+          step('🔥 불꽃 포켓몬이 불꽃 기술 ×1.5', `${Math.round(raw * 1.5)}`),
+          step('👍 불꽃은 풀에 잘 들어요 ×2.5', `${d0}`, 'big'),
+          step(`🇬🇧 영어 8개 다 맞히면 (위력 ${Ch.power(mid, 8)})`, `${d8}`, 'big'),
+          h('p', { class: 'hdm-hp' }, `이상해꽃 HP는 ${D.max}! 상성만 맞아도 한 방이에요 💥`),
+          h('p', { class: 'hdm-adult' }, '👨‍👩‍👧 어른용: (2×레벨÷5+2) × 위력 × 공격÷방어 ÷ 50 + 2 → × 같은 타입 × 상성 × 보너스 × 운(0.9~1). 몸 기술은 공격/방어, 특수 기술은 특수공격/특수방어를 써요.')));
+    },
 
     types: () => {
       const pairs = [['fire', 'grass'], ['water', 'fire'], ['grass', 'water'], ['electric', 'water'], ['electric', 'flying'],
