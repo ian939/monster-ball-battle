@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-09c';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-09c';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-09c';
-import { chargeBoard } from '../chargepad.js?v=2026-12-09c';
-import { evolveFlow } from './evolve.js?v=2026-12-09c';
-import { VFX } from '../vfx.js?v=2026-12-09c';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-09e';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-09e';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-09e';
+import { chargeBoard } from '../chargepad.js?v=2026-12-09e';
+import { evolveFlow } from './evolve.js?v=2026-12-09e';
+import { VFX } from '../vfx.js?v=2026-12-09e';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -504,7 +504,11 @@ export default function battle(root, { go, S, app, params }) {
     if (win) S.stats.wins++;
     // 연습 배틀은 경험치 30% (2026-12-07 사용자 결정 — 연습으로 레벨이 너무 쉽게 올랐음)
     const expMul = practice ? PRACTICE_EXP : 1;
-    const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx], exp: Math.max(1, Math.round(s.exp * expMul)) }));
+    // 경험치 (2026-12-09): 한 판 총량을 팀 전체가 나눠 갖고, 약한 포켓몬일수록 많이 (📈 따라잡기). 🪑 안 나간 팀 포켓몬도 조금
+    const usedIds = [...B.used].map((i) => party[i]);
+    const bench = [...new Set([...party, ...S.team])].filter((id) => S.mons[id] && !usedIds.includes(id));
+    const shares = Bt.expShares(B, bench.map((id) => ({ lv: S.mons[id].lv })))
+      .map((s) => ({ id: s.idx != null ? party[s.idx] : bench[s.bench], bench: s.role === 'bench', catch: s.catch, exp: Math.max(1, Math.round(s.exp * expMul)) }));
     const rows = shares.filter((s) => S.mons[s.id]).map((s) => ({ ...s, r: Gr.addExp(s.id, S.mons[s.id], s.exp) }));
     const pr = opp.kind === 'practice' ? {} : win ? P.onWin(S, opp, rng) : P.onLose(S, opp, rng);
     if (B.spell && B.spell.n) S.stats.lastAcc = +(B.spell.c / B.spell.n).toFixed(2);
@@ -536,7 +540,7 @@ export default function battle(root, { go, S, app, params }) {
       win ? null : tipBox(Tips.before(S, opp), true),
       h('div', { class: 'exprows' }, rows.map((x) => h('div', { class: 'exprow' },
         h('img', { src: spriteSrc(x.id, 'still'), alt: '' }),
-        h('div', {}, h('b', {}, name(x.id)), ` +${x.exp} 경험치`,
+        h('div', {}, h('b', {}, name(x.id)), x.bench ? h('span', { class: 'exp-tag bench' }, '🪑응원') : null, x.catch > 1 ? h('span', { class: 'exp-tag up' }, `📈×${+x.catch.toFixed(1)}`) : null, ` +${x.exp} 경험치`,
           x.r.up ? h('span', { class: 'lvup' }, ` Lv${x.r.fromLv} → Lv${x.r.toLv}!`) : null,
           ...x.r.newMoves.map((m) => h('div', { class: 'newmv' }, `새 기술: ${MBB.MOVES[m].n}!`)))))),
       ...blocks,

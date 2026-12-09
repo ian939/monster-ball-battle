@@ -157,11 +157,23 @@
   }
 
   // 끝난 뒤 경험치: 참가한 포켓몬 모두, 쓰러진 포켓몬·진 판은 절반
-  function expShares(B) {
+  // 경험치 나누기 (2026-12-09 사용자 결정): 한 판 경험치 총량은 정해져 있고(= 한 마리 몫 × POOL, 몇 마리가 나가든 같음), 팀 전체가 나눠 갖는다.
+  //   POOL 3 = 예전 난이도와 같음 (sim: 관장8 첫 도전 80→81%, 챔피언까지 45→41판. 나간 포켓몬 몫으로만 하면 32%·79판이라 너무 느림)
+  //   몫 = 📈 따라잡기(팀에서 제일 높은 레벨보다 10 낮을 때마다 +1, 최대 3) × 역할(나가서 버팀 1 · 쓰러짐 0.5 · 🪑 안 나감 0.3)
+  //   → 제일 약한 포켓몬이 가장 많이 가져간다. bench = 팀에 있지만 이번 배틀에 안 나간 포켓몬 [{ lv }]
+  const POOL = 3, CATCH_MAX = 3, CATCH_PER = 10, ROLE = { ok: 1, down: 0.5, bench: 0.3 };
+  const catchUp = (lv, top) => Math.min(CATCH_MAX, 1 + Math.max(0, top - lv) / CATCH_PER);
+  function expShares(B, bench = []) {
     // 상대가 몇 마리든 한 판 경험치는 3마리 기준으로 맞춘다 (리그 4~6마리에서 너무 빨리 크지 않게)
-    const total = B.defeated.reduce((a, lv) => a + MBB.Growth.expFor(lv), 0) * (3 / B.e.length) * (B.over === 'win' ? 1 : 0.5);
-    return [...B.used].map((i) => ({ idx: i, exp: Math.round(total * (B.p[i].hp > 0 ? 1 : 0.5)) }));
+    const per = B.defeated.reduce((a, lv) => a + MBB.Growth.expFor(lv), 0) * (3 / B.e.length) * (B.over === 'win' ? 1 : 0.5);
+    const used = [...B.used];
+    const pool = per * (MBB.EXP_POOL || POOL); // MBB.EXP_POOL = 시험용 덮어쓰기 (sim POOL=)
+    const rec = [...used.map((i) => ({ idx: i, lv: B.p[i].lv, role: B.p[i].hp > 0 ? 'ok' : 'down' })), ...bench.map((b, j) => ({ bench: j, lv: b.lv, role: 'bench' }))];
+    const top = Math.max(...rec.map((r) => r.lv));
+    rec.forEach((r) => { r.catch = catchUp(r.lv, top); r.w = r.catch * ROLE[r.role]; });
+    const sum = rec.reduce((a, r) => a + r.w, 0) || 1;
+    return rec.map((r) => ({ ...r, exp: Math.round((pool * r.w) / sum) }));
   }
 
-  MBB.Battle = { stats, makeMon, damage, eff, amp, fatigue, REP, ENTRY, LIGHT, KI, light, myPrio, create, turn, swapAfterFaint, expShares, alive, enemyMove, first, prio };
+  MBB.Battle = { stats, makeMon, damage, eff, amp, fatigue, REP, ENTRY, LIGHT, KI, light, myPrio, create, turn, swapAfterFaint, expShares, catchUp, ROLE, POOL, CATCH_MAX, alive, enemyMove, first, prio };
 })();

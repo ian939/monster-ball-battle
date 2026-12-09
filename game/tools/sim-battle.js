@@ -5,6 +5,7 @@
 const MBB = require('./load.js')('data/pokemon.js', 'data/types.js', 'data/trainers.js', 'js/rng.js', 'js/gacha.js',
   'js/spell.js', 'data/move-pp.js', 'js/charge.js', 'js/growth.js', 'js/battle.js', 'js/progress.js');
 const { Battle: Bt, Growth: Gr, Progress: P, Gacha: G } = MBB;
+if (process.env.POOL) MBB.EXP_POOL = Number(process.env.POOL); // 시험: 한 판 경험치 총량 = 한 마리 몫 × POOL (기본 Battle.POOL)
 const MISS = Number(process.argv[2] || 0.3); // 한 낱말에서 한 번이라도 틀릴 확률 (힌트 보면 절반)
 const PULL = Number(process.argv[3] || 0.6);
 const FIN = process.argv[4] !== 'off'; // 필살기·상성 퀴즈 켜기 (끄려면 4번째 인자 off)
@@ -66,7 +67,12 @@ function fight(S, opp, rng, seed) {
     Bt.turn(B, { move: mv, mult });
   }
   // 참가 포켓몬 id 는 배틀 시작 때 것으로 (진화하면 S.team 이 바뀐다)
-  const shares = Bt.expShares(B).map((s) => ({ id: party[s.idx].id, exp: s.exp }));
+  // 경험치 (2026-12-09): 안 나간 팀 포켓몬도 나눠 가짐. EXP=old 면 예전(나간 포켓몬마다 전부)
+  const usedIds = [...B.used].map((i) => party[i].id);
+  const bench = process.env.EXP === 'old' ? [] : S.team.filter((id) => S.mons[id] && !usedIds.includes(id));
+  const shares = process.env.EXP === 'old'
+    ? [...B.used].map((i) => ({ id: party[i].id, exp: Math.round(B.defeated.reduce((a, lv) => a + Gr.expFor(lv), 0) * (3 / B.e.length) * (B.over === 'win' ? 1 : 0.5) * (B.p[i].hp > 0 ? 1 : 0.5)) }))
+    : Bt.expShares(B, bench.map((id) => ({ lv: S.mons[id].lv }))).map((s) => ({ id: s.idx != null ? party[s.idx].id : bench[s.bench], exp: s.exp }));
   for (const s of shares) Gr.addExp(s.id, S.mons[s.id], s.exp);
   for (const s of shares) {
     const ev = S.mons[s.id] ? Gr.evoOptions(s.id, S.mons[s.id]) : [];

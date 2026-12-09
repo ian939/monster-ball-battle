@@ -1,5 +1,5 @@
 // 게임 방법 (탭 5개, 한 화면씩 — 스크롤 없이). params: { tab, back: { name, params } }
-import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-09c';
+import { h, bgStyle, ballImg, typeChip } from '../ui.js?v=2026-12-09e';
 const MBB = window.MBB;
 
 const TABS = [
@@ -86,6 +86,7 @@ export default function help(root, { go, params }) {
         h('p', {}, '🏟 관장마다 특수 규칙이 있어요! 배틀 전에 꼭 읽어 봐요.')),
       h('div', { class: 'hcard' }, h('h3', {}, '4. 자꾸 지면'),
         h('p', {}, '💡 팁이 나와요! 연습 배틀·🍬 사탕으로 레벨을 올리거나, 내 포켓몬 → 기술을 눌러 설명을 읽어 봐요.'),
+        h('p', {}, '📈 경험치는 팀 모두가 나눠 가져요. 레벨이 낮은 포켓몬일수록 더 많이! 배틀에 안 나간 🪑 포켓몬도 조금 받아요.'),
         h('p', {}, '같은 상대에게 3번 지면 📣 응원 모드 (시간을 더 넉넉히 줘요).'),
         h('p', {}, '🏥 배틀이 끝나도 HP는 그대로예요. 포켓몬 센터에서 다친 포켓몬은 공짜로 치료, 쓰러진 포켓몬은 코인 1개로 살려요. 내일이면 저절로 나아요. 연습 배틀은 다치지 않아요.'))),
 
