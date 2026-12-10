@@ -1,6 +1,6 @@
 // 진화 연출 (plan §8). 갈래가 여럿이면 고르고, "그대로 있을래" 도 된다 (지우 피카츄처럼).
-import { h, spriteSrc, wait } from '../ui.js?v=2026-12-10d';
-import { speed } from '../spellpad.js?v=2026-12-10d';
+import { h, spriteSrc, wait } from '../ui.js?v=2026-12-10e';
+import { speed } from '../spellpad.js?v=2026-12-10e';
 const MBB = window.MBB;
 
 export function evolveFlow(S, id, app) {

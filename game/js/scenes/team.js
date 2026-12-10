@@ -1,7 +1,7 @@
 // 내 포켓몬: 팀 꾸리기·사탕·진화·기술 수첩 (plan §8). params.back = { name, params } 돌아갈 곳
-import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter, megaLine, megaBadge } from '../ui.js?v=2026-12-10d';
-import { wordView, moveSrc } from '../spellpad.js?v=2026-12-10d';
-import { evolveFlow } from './evolve.js?v=2026-12-10d';
+import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter, megaLine, megaBadge } from '../ui.js?v=2026-12-10e';
+import { wordView, moveSrc } from '../spellpad.js?v=2026-12-10e';
+import { evolveFlow } from './evolve.js?v=2026-12-10e';
 const MBB = window.MBB;
 
 export default function team(root, { go, S, app, params }) {

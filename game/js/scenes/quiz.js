@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-10d';
+import { h, bgStyle, resources, wait, toast } from '../ui.js?v=2026-12-10e';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -36,9 +36,21 @@ export default function quiz(root, { go, S, app }) {
   const lockedToast = (k) => app.toast(`${Qz.SUBJ[k].n}은(는) 이번에 했어요! ${others(k)}을(를) 한 번씩 하면 다시 할 수 있어요.`, 3000);
 
   // ---------- 1. 과목 고르기 ----------
+  // 🍬 스탬프판 완성 선물 (2026-12-10): 한 장(30칸) 다 채우면 사탕 30개
+  function boardGift() {
+    const got = Qz.payBoards(S);
+    if (!got.length) return;
+    Store.save();
+    app.sfx('fanfare');
+    got.forEach((g, i) => setTimeout(() => toast(`🎉 ${Qz.SUBJ[g.k].n} 스탬프판 완성${g.boards > 1 ? ` ${g.boards}장` : ''}! 🍬 사탕 ${g.candy}개!`, 3000), i * 600));
+    if (resBox.firstChild) showRes(true);
+    window.__quiz = Object.assign(window.__quiz || {}, { gift: got });
+  }
+
   function menu() {
     session = null;
     showRes(true);
+    setTimeout(boardGift, 300); // 이 규칙 전에 다 채운 판도 여기서 한 번
     const anyBase = Qz.KEYS.some((k) => Q.subj[k].base);
     const l = left();
     body.replaceChildren(
@@ -66,11 +78,11 @@ export default function quiz(root, { go, S, app }) {
     showRes(false);
     body.replaceChildren(h('div', { class: 'qz-board' },
       h('h2', {}, '⭐ 스탬프판'),
-      h('p', { class: 'muted' }, `맞히면 ⭐ 하나, 틀렸던 문제를 다시 맞히면 ⭐ 하나 더! ${Qz.BOARD}칸을 채우면 한 장 완성이에요.`),
+      h('p', { class: 'muted' }, `맞히면 ⭐ 하나, 틀렸던 문제를 다시 맞히면 ⭐ 하나 더! ${Qz.BOARD}칸을 다 채우면 🍬 사탕 ${Qz.BOARD_CANDY}개!`),
       ...Qz.KEYS.map((k) => {
         const s = Qz.SUBJ[k], b = Qz.board(Q, k);
         return h('div', { class: 'qz-brow', style: { '--sc': s.c } },
-          h('div', { class: 'qz-bname' }, h('b', {}, `${s.ic} ${s.n}`), h('span', {}, `완성 ${b.boards}장`), b.boards ? h('span', { class: 'qz-medals' }, '🏅'.repeat(Math.min(b.boards, 6))) : null),
+          h('div', { class: 'qz-bname' }, h('b', {}, `${s.ic} ${s.n}`), h('span', {}, `완성 ${b.boards}장`), h('span', { class: 'qz-togo' }, `🍬까지 ${Qz.BOARD - b.cur}개`), b.boards ? h('span', { class: 'qz-medals' }, '🏅'.repeat(Math.min(b.boards, 6))) : null),
           h('div', { class: 'qz-slots' }, Array.from({ length: Qz.BOARD }, (_, i) => h('i', { class: i < b.cur ? 'on' : '' }, i < b.cur ? '⭐' : ''))));
       }),
       h('button', { class: 'btn big ghost', onclick: menu }, '돌아가기')));
@@ -183,6 +195,7 @@ export default function quiz(root, { go, S, app }) {
     session.stamps += r.stamps;
     session.results.push(r.ok);
     Store.save();
+    if (r.stamps) boardGift();
     btns.forEach((b, j) => {
       if (j === q.answer) { b.classList.add('right'); b.append(h('b', { class: 'qz-mark' }, '⭕')); }
       else if (j === i) { b.classList.add('wrong'); b.append(h('b', { class: 'qz-mark' }, '❌')); }

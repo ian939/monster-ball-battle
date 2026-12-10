@@ -1,0 +1,20 @@
+// 🍬 스탬프판 완성 = 사탕 30개 (2026-12-10): node tools/test-stamp-candy.js
+'use strict';
+const MBB = require('./load.js')('js/quizcore.js');
+const Qz = MBB.Quiz;
+let bad = 0;
+const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) bad++; };
+const S = { candy: 5 };
+const Q = Qz.state(S);
+Q.stamps.english = 29;
+ok(Qz.payBoards(S).length === 0 && S.candy === 5, '29개: 아직 없음');
+Q.stamps.english = 30;
+let g = Qz.payBoards(S);
+ok(g.length === 1 && g[0].k === 'english' && g[0].candy === 30 && S.candy === 35, '30개(한 장) → 🍬 30');
+ok(Qz.payBoards(S).length === 0 && S.candy === 35, '같은 장은 두 번 안 줌');
+Q.stamps.english = 61; Q.stamps.math = 95;
+g = Qz.payBoards(S);
+ok(S.candy === 35 + 30 + 90, `영어 2장째 + 수학 3장(이전 것도 한 번) → ${S.candy}`);
+ok(g.find((x) => x.k === 'math').boards === 3, '수학 3장 한꺼번에');
+console.log(bad ? `실패 ${bad}` : '모두 통과');
+process.exit(bad ? 1 : 0);
