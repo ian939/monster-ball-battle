@@ -38,11 +38,11 @@ for (const [k, name] of Object.entries(NAMES)) {
   for (let l = 1; l <= D.MAX_STAGE; l++) {
     if (k === 'math') {
       const seen = new Set(); let n = 0, tries = 0;
-      // 3단계(7살 = 보통 아이의 레벨 1)는 60문제로 더 다양하게 (2026-12-08 사용자 요청)
-      const want = l === 3 ? 60 : D.MATH[l].length > 7 ? 24 : 12;
-      while (n < want && tries < 3000) {
+      // 단계별 문제 수 (2026-12-10 사용자 요청: 수학을 더 채우고 7~8세(3·4단계)를 제일 많이)
+      const want = { 1: 30, 2: 30, 3: 150, 4: 150, 5: 60, 6: 36, 7: 36 }[l];
+      while (n < want && tries < 20000) {
         tries++;
-        const gens = D.MATH[l]; const gi = n % gens.length;
+        const gens = D.MATH[l]; const gi = tries % gens.length; // 겹치면 다음 종류로 넘어가 골고루
         const q = gens[gi]();
         const sig = q.text + JSON.stringify(q.pic) + JSON.stringify(q.optSvg || q.opts);
         if (seen.has(sig)) continue;

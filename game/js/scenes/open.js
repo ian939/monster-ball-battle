@@ -1,5 +1,5 @@
 // 볼 열기 연출: 흔들흔들 ×3 → 펑 → 그림자 "누구일까?" → 짠! (plan §5.5)
-import { h, sprite, stars, typeChip, ballImg, wait, GRADE_NAME } from '../ui.js?v=2026-12-10c';
+import { h, sprite, stars, typeChip, ballImg, wait, GRADE_NAME } from '../ui.js?v=2026-12-10d';
 const MBB = window.MBB;
 
 export async function showOpen(r, app, { again, dex }) {

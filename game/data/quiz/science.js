@@ -9,11 +9,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "야옹",
    "음매",
-   "멍멍",
-   "야옹"
+   "멍멍"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "소는 음매~ 하고 울어요.",
   "tag": "동물",
   "pic": "🐮",
@@ -28,11 +28,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐶 강아지",
    "🐟 물고기",
+   "🐶 강아지",
    "🐔 닭"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "물고기는 물속에서 헤엄치며 살아요.",
   "tag": "동물",
   "pic": null,
@@ -47,8 +47,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐱 고양이",
    "🐶 강아지",
+   "🐱 고양이",
    "🐔 닭"
   ],
   "answer": 2,
@@ -66,11 +66,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "보기",
    "듣기",
+   "보기",
    "냄새 맡기"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "눈으로 보고, 귀로 듣고, 코로 냄새를 맡아요.",
   "tag": "몸",
   "pic": "👀",
@@ -104,11 +104,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🧤 장갑",
    "☂️ 우산",
-   "🕶️ 선글라스",
-   "🧤 장갑"
+   "🕶️ 선글라스"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "비가 오면 우산을 써요.",
   "tag": "날씨",
   "pic": "🌧️",
@@ -123,11 +123,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🌞 해",
    "🌈 무지개",
-   "🌙 달"
+   "🌙 달",
+   "🌞 해"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "밤에는 달과 별이 떠요.",
   "tag": "하늘",
   "pic": "🌃",
@@ -142,11 +142,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🍬 사탕",
    "💧 물",
+   "🍬 사탕",
    "🧸 인형"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "식물은 물과 햇빛을 먹고 자라요.",
   "tag": "식물",
   "pic": "🌱",
@@ -180,11 +180,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "개굴개굴",
    "꿀꿀",
-   "야옹",
-   "개굴개굴"
+   "야옹"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "고양이는 야옹~ 하고 울어요.",
   "tag": "동물",
   "pic": "🐱",
@@ -199,11 +199,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "삐약삐약",
    "멍멍",
-   "꿀꿀",
-   "삐약삐약"
+   "꿀꿀"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "돼지는 꿀꿀 하고 울어요.",
   "tag": "동물",
   "pic": "🐷",
@@ -218,11 +218,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "꽥꽥",
+   "야옹",
    "음매",
-   "야옹"
+   "꽥꽥"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "오리는 꽥꽥 하고 울어요.",
   "tag": "동물",
   "pic": "🦆",
@@ -238,8 +238,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "🐦 새",
-   "🐟 물고기",
-   "🐄 소"
+   "🐄 소",
+   "🐟 물고기"
   ],
   "answer": 0,
   "explain": "새는 나무 위에 둥지를 짓고 그 안에 알을 낳아요.",
@@ -256,8 +256,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐰 토끼",
    "🐒 원숭이",
+   "🐰 토끼",
    "🐙 문어"
   ],
   "answer": 2,
@@ -275,11 +275,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "보기",
    "듣기",
-   "냄새 맡기",
-   "보기"
+   "냄새 맡기"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "코로 킁킁 냄새를 맡고 숨도 쉬어요.",
   "tag": "몸",
   "pic": "👃",
@@ -313,11 +313,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "말랑말랑한 느낌",
+   "새소리",
    "빵 냄새",
-   "새소리"
+   "말랑말랑한 느낌"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "손으로 만지면 딱딱한지 말랑한지, 뜨거운지 차가운지 알 수 있어요.",
   "tag": "몸",
   "pic": "✋",
@@ -332,8 +332,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🩳 반바지",
    "🕶️ 선글라스",
+   "🩳 반바지",
    "🧤 장갑"
   ],
   "answer": 2,
@@ -352,10 +352,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "🧥 두꺼운 외투",
-   "👕 반팔 옷",
-   "🧣 목도리"
+   "🧣 목도리",
+   "👕 반팔 옷"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "더운 날에는 시원한 반팔 옷을 입어요.",
   "tag": "날씨",
   "pic": "☀️",
@@ -371,8 +371,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "🌞 해",
-   "⭐ 별",
-   "🌙 달"
+   "🌙 달",
+   "⭐ 별"
   ],
   "answer": 0,
   "explain": "낮에는 해가 떠서 세상을 환하게 비춰요.",
@@ -389,11 +389,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🍂 낙엽",
    "❄️ 눈",
-   "🌸 꽃잎"
+   "🌸 꽃잎",
+   "🍂 낙엽"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "추운 겨울에는 하얀 눈이 펑펑 내려요.",
   "tag": "날씨·계절",
   "pic": "⛄",
@@ -408,11 +408,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🦋 나비",
    "🐞 무당벌레",
+   "🦋 나비",
    "🐝 벌"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "애벌레는 번데기가 되었다가 나비가 돼요.",
   "tag": "동물",
   "pic": "🐛",
@@ -427,11 +427,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🐢 거북",
    "🐸 개구리",
-   "🐟 물고기",
-   "🐢 거북"
+   "🐟 물고기"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "올챙이는 다리가 쏙쏙 나와서 개구리가 돼요.",
   "tag": "동물",
   "pic": null,
@@ -446,11 +446,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "💙 파랗게",
    "🍁 빨갛고 노랗게",
-   "⚫ 까맣게",
-   "💙 파랗게"
+   "⚫ 까맣게"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "가을에는 단풍이 들어 빨갛고 노랗게 변해요.",
   "tag": "날씨·계절",
   "pic": "🌳",
@@ -465,11 +465,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "👃 코",
    "👅 혀",
-   "👂 귀"
+   "👂 귀",
+   "👃 코"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "코로 킁킁 냄새를 맡아요.",
   "tag": "몸",
   "pic": "🌷",
@@ -484,8 +484,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "불이 나요",
    "더 단단해져요",
+   "불이 나요",
    "녹아서 물이 돼요"
   ],
   "answer": 2,
@@ -522,11 +522,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🧻 휴지",
    "📎 클립",
-   "🪵 나무"
+   "🪵 나무",
+   "🧻 휴지"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "클립처럼 쇠로 만든 물건은 자석에 착 붙어요.",
   "tag": "물질",
   "pic": "🧲",
@@ -541,11 +541,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐔 닭",
+   "🦆 오리",
    "🐦 참새",
-   "🦆 오리"
+   "🐔 닭"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "노란 병아리는 무럭무럭 자라서 닭이 돼요.",
   "tag": "동물",
   "pic": "🐣",
@@ -560,8 +560,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐑 양",
    "🐴 말",
+   "🐑 양",
    "🐄 소"
   ],
   "answer": 2,
@@ -599,8 +599,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "봄",
-   "겨울",
-   "여름"
+   "여름",
+   "겨울"
   ],
   "answer": 0,
   "explain": "봄이 되면 날이 따뜻해지고 개나리와 진달래가 피어요.",
@@ -617,11 +617,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "여름",
+   "봄",
    "가을",
-   "봄"
+   "여름"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "여름은 해가 뜨겁게 비춰서 가장 더워요.",
   "tag": "날씨·계절",
   "pic": "🏖️",
@@ -636,11 +636,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "4개",
    "6개",
-   "2개"
+   "2개",
+   "4개"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "봄, 여름, 가을, 겨울 네 계절이 차례로 바뀌어요.",
   "tag": "날씨·계절",
   "pic": "🗓️",
@@ -656,8 +656,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "🧊 얼음",
-   "☁️ 구름",
-   "🔥 불"
+   "🔥 불",
+   "☁️ 구름"
   ],
   "answer": 0,
   "explain": "아주 차가운 냉동실에서 물은 꽁꽁 얼어 얼음이 돼요.",
@@ -712,11 +712,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🦷 이",
+   "👃 코",
    "👂 귀",
-   "👃 코"
+   "🦷 이"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "이로 음식을 잘게 씹어서 삼켜요.",
   "tag": "몸",
   "pic": "🍎",
@@ -750,11 +750,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "10개",
+   "5개",
    "4개",
-   "5개"
+   "10개"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "한 손에 손가락이 5개, 두 손을 합치면 10개예요.",
   "tag": "몸",
   "pic": "✋",
@@ -769,11 +769,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "씨를 날려요",
    "꽃을 피워요",
-   "땅에서 물을 빨아들여요",
-   "씨를 날려요"
+   "땅에서 물을 빨아들여요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "뿌리는 땅속에서 물을 쭉쭉 빨아들이고 식물이 쓰러지지 않게 잡아 줘요.",
   "tag": "식물",
   "pic": "🌿",
@@ -788,9 +788,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "4개",
+   "8개",
    "6개",
-   "8개"
+   "4개"
   ],
   "answer": 1,
   "explain": "개미, 벌, 나비 같은 곤충은 다리가 6개예요.",
@@ -807,11 +807,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "💧 물",
+   "💡 빛",
    "🌬️ 바람",
-   "💡 빛"
+   "💧 물"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "빛이 물체에 가려지면 그림자가 생겨요.",
   "tag": "빛",
   "pic": "👤",
@@ -827,10 +827,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "모래",
-   "얼음",
-   "김(수증기)"
+   "김(수증기)",
+   "얼음"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "물이 끓으면 하얀 김이 모락모락 올라가요.",
   "tag": "물질",
   "pic": "♨️",
@@ -845,11 +845,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "화석",
    "자석",
+   "화석",
    "보석"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "공룡 뼈 같은 옛날 생물의 흔적이 돌에 남은 것이 화석이에요.",
   "tag": "지구",
   "pic": "🦕",
@@ -865,10 +865,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "🐔 닭",
-   "🐄 소",
-   "🐟 물고기"
+   "🐟 물고기",
+   "🐄 소"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "소는 송아지를 낳아 젖을 먹여요. 닭과 물고기는 알을 낳지요.",
   "tag": "동물",
   "pic": "🍼",
@@ -883,11 +883,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "동쪽",
    "북쪽",
+   "동쪽",
    "서쪽"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "해는 동쪽에서 떠서 서쪽으로 져요.",
   "tag": "하늘",
   "pic": "🌅",
@@ -902,8 +902,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "냄새를 맡아요",
    "음식을 소화해요",
+   "냄새를 맡아요",
    "몸을 받쳐 줘요"
   ],
   "answer": 2,
@@ -922,8 +922,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "열매",
-   "뿌리",
-   "잎"
+   "잎",
+   "뿌리"
   ],
   "answer": 0,
   "explain": "사과는 꽃이 지고 난 자리에 맺히는 열매예요.",
@@ -940,11 +940,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "꽃",
    "열매",
-   "뿌리"
+   "뿌리",
+   "꽃"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "당근의 주황색 부분은 땅속에서 굵게 자란 뿌리예요.",
   "tag": "식물",
   "pic": "🥕",
@@ -959,11 +959,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "열매",
    "줄기",
-   "꽃"
+   "꽃",
+   "열매"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "줄기는 뿌리가 빨아들인 물을 잎까지 보내고, 식물을 꼿꼿이 세워 줘요.",
   "tag": "식물",
   "pic": "🌻",
@@ -997,11 +997,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "5부분",
    "3부분",
+   "5부분",
    "2부분"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "곤충의 몸은 머리, 가슴, 배 세 부분으로 되어 있어요.",
   "tag": "동물",
   "pic": "🐞",
@@ -1016,11 +1016,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "빛의 반대쪽",
+   "늘 머리 위",
    "빛이 있는 쪽",
-   "늘 머리 위"
+   "빛의 반대쪽"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "빛이 물체에 막히면 빛의 반대쪽에 그림자가 생겨요.",
   "tag": "빛",
   "pic": "🔦",
@@ -1035,11 +1035,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "저녁",
    "아침",
-   "한낮",
-   "저녁"
+   "한낮"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "한낮에는 해가 하늘 높이 떠서 그림자가 가장 짧아져요.",
   "tag": "빛",
   "pic": "☀️",
@@ -1054,11 +1054,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "얼음이 돼요",
    "점점 줄어들어요",
+   "얼음이 돼요",
    "점점 늘어나요"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "끓는 물은 김(수증기)이 되어 날아가서 점점 줄어들어요.",
   "tag": "물질",
   "pic": "🍲",
@@ -1073,11 +1073,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "지금 시각",
    "옛날 생물의 모습",
-   "내일 날씨",
-   "지금 시각"
+   "내일 날씨"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "화석을 보면 아주 옛날에 어떤 생물이 살았는지 알 수 있어요.",
   "tag": "지구",
   "pic": "🦴",
@@ -1092,11 +1092,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "서쪽",
    "동쪽",
-   "남쪽",
-   "서쪽"
+   "남쪽"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "해는 동쪽에서 떠서 남쪽 하늘을 지나 서쪽으로 져요.",
   "tag": "하늘",
   "pic": "🌇",
@@ -1111,8 +1111,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "손톱",
    "머리카락",
+   "손톱",
    "근육"
   ],
   "answer": 2,
@@ -1130,11 +1130,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "허파(폐)",
    "뇌",
-   "위"
+   "위",
+   "허파(폐)"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "단단한 머리뼈가 생각을 하는 소중한 뇌를 지켜 줘요.",
   "tag": "몸",
   "pic": null,
@@ -1149,11 +1149,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "잎",
    "뿌리",
+   "잎",
    "열매"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "시금치는 넓고 초록색인 잎을 먹는 채소예요.",
   "tag": "식물",
   "pic": "🥗",
@@ -1168,11 +1168,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "씨",
+   "줄기",
    "뿌리",
-   "줄기"
+   "씨"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "수박의 까만 알갱이는 씨예요. 심으면 새 수박이 자랄 수 있어요.",
   "tag": "식물",
   "pic": "🍉",
@@ -1188,10 +1188,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "꽃이 더 많이 펴요",
-   "시들어요",
-   "더 쑥쑥 자라요"
+   "더 쑥쑥 자라요",
+   "시들어요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "식물은 물이 있어야 살아요. 물이 모자라면 잎이 축 처지고 시들어요.",
   "tag": "식물",
   "pic": "🪴",
@@ -1206,11 +1206,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "나무의 이름",
    "나무의 나이",
-   "열매의 개수",
-   "나무의 이름"
+   "열매의 개수"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "이 줄무늬를 나이테라고 해요. 해마다 한 줄씩 생겨서 세어 보면 나이를 알 수 있어요.",
   "tag": "식물",
   "pic": "🪵",
@@ -1225,9 +1225,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "은행나무",
+   "단풍나무",
    "소나무",
-   "단풍나무"
+   "은행나무"
   ],
   "answer": 1,
   "explain": "소나무는 바늘처럼 가는 잎이 겨울에도 초록색이에요. 단풍나무와 은행나무는 가을에 잎이 떨어지지요.",
@@ -1244,11 +1244,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "깃털",
    "딱딱한 껍데기",
+   "깃털",
    "비늘"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "새는 몸이 깃털로 덮여 있어요. 깃털이 몸을 따뜻하게 지켜 줘요.",
   "tag": "동물",
   "pic": "🐦",
@@ -1263,11 +1263,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐶 강아지",
    "🐔 닭",
-   "🐸 개구리"
+   "🐸 개구리",
+   "🐶 강아지"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "개구리는 추워지면 땅속이나 물 밑 진흙 속에 들어가 봄이 올 때까지 잠을 자요.",
   "tag": "동물",
   "pic": null,
@@ -1301,11 +1301,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "꽃의 단물(꿀)",
    "흙",
-   "나뭇잎",
-   "꽃의 단물(꿀)"
+   "나뭇잎"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "꿀벌은 꽃의 단물과 꽃가루를 모아 와서 꿀을 만들어요.",
   "tag": "동물",
   "pic": "🐝",
@@ -1320,11 +1320,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "땅 파기",
+   "헤엄치기",
    "나무 오르기",
-   "헤엄치기"
+   "땅 파기"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "물갈퀴가 물을 힘껏 밀어 줘서 오리가 헤엄을 잘 쳐요.",
   "tag": "동물",
   "pic": "🦆",
@@ -1339,11 +1339,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "알을 낳아요",
    "하늘을 날아요",
-   "물을 빨아올려요"
+   "물을 빨아올려요",
+   "알을 낳아요"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "코끼리는 긴 코로 물을 빨아올려 마시고, 물건도 집을 수 있어요.",
   "tag": "동물",
   "pic": "🐘",
@@ -1358,8 +1358,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "보들보들한 깃털",
    "미끌미끌한 비늘",
+   "보들보들한 깃털",
    "뾰족한 가시"
   ],
   "answer": 2,
@@ -1378,10 +1378,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "배가 고파서",
-   "몸을 따뜻하게 하려고",
-   "졸려서"
+   "졸려서",
+   "몸을 따뜻하게 하려고"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "근육이 덜덜 움직이면 열이 생겨서 몸이 따뜻해져요.",
   "tag": "몸",
   "pic": "🥶",
@@ -1396,11 +1396,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "뜨거워진 몸을 식히려고",
    "물을 많이 마셔서",
-   "목이 말라서"
+   "목이 말라서",
+   "뜨거워진 몸을 식히려고"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "땀이 마르면서 열을 가져가서 뜨거워진 몸이 식어요.",
   "tag": "몸",
   "pic": "🏃",
@@ -1415,11 +1415,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "손에 묻은 세균을 없애려고",
    "손이 커지라고",
+   "손에 묻은 세균을 없애려고",
    "손이 따뜻해지라고"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "눈에 안 보이는 세균이 손에 묻어 있어요. 씻지 않으면 음식과 함께 입으로 들어가요.",
   "tag": "몸",
   "pic": "🧼",
@@ -1434,11 +1434,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "피를 더 나게 해요",
    "상처를 덮어서 지켜 줘요",
-   "상처를 크게 해요"
+   "상처를 크게 해요",
+   "피를 더 나게 해요"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "딱지는 상처를 덮어서 세균이 못 들어오게 해요. 그 밑에서 새 살이 돋아나요.",
   "tag": "몸",
   "pic": "🩹",
@@ -1472,11 +1472,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "아무것도 안 나요",
+   "새 이",
    "손톱",
-   "새 이"
+   "아무것도 안 나요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "아기 때 난 이가 빠지면 그 자리에 더 튼튼한 새 이가 나요.",
   "tag": "몸",
   "pic": "🦷",
@@ -1492,10 +1492,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "그대로예요",
-   "부풀어요",
-   "작아져요"
+   "작아져요",
+   "부풀어요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "공기가 허파에 가득 들어가서 가슴이 볼록 부풀어요.",
   "tag": "몸",
   "pic": null,
@@ -1510,11 +1510,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "언제나 둘이 똑같이",
+   "번쩍하는 번개",
    "우르릉 천둥소리",
-   "번쩍하는 번개"
+   "언제나 둘이 똑같이"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "빛은 소리보다 훨씬 빨라요. 그래서 번개가 먼저 보이고 천둥소리는 나중에 들려요.",
   "tag": "날씨·계절",
   "pic": "⛈️",
@@ -1529,11 +1529,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "나뭇잎이 흔들려요",
    "해가 밝아져요",
-   "땅이 젖어요",
-   "나뭇잎이 흔들려요"
+   "땅이 젖어요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "바람은 눈에 안 보이지만 나뭇잎이나 깃발이 흔들리는 것을 보고 알 수 있어요.",
   "tag": "날씨·계절",
   "pic": null,
@@ -1548,11 +1548,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "똑같은 때 져요",
    "더 늦게 져요",
-   "더 일찍 져요"
+   "더 일찍 져요",
+   "똑같은 때 져요"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "겨울에는 낮이 짧아서 해가 일찍 지고 금방 깜깜해져요.",
   "tag": "날씨·계절",
   "pic": "🌆",
@@ -1568,8 +1568,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "장마",
-   "황사",
-   "가뭄"
+   "가뭄",
+   "황사"
   ],
   "answer": 0,
   "explain": "우리나라는 여름에 비가 오래 내리는 장마가 있어요.",
@@ -1586,11 +1586,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "서리",
    "이슬",
+   "서리",
    "모래"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "공기 속 수증기가 아주 차가운 풀잎에 닿아 하얗게 언 것이 서리예요. 덜 추우면 물방울인 이슬이 맺혀요.",
   "tag": "날씨·계절",
   "pic": "🌾",
@@ -1605,11 +1605,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "빨간 단풍잎",
    "새싹과 새잎",
+   "빨간 단풍잎",
    "하얀 눈"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "봄에 날이 따뜻해지면 나뭇가지에서 연둣빛 새싹과 새잎이 돋아나요.",
   "tag": "날씨·계절",
   "pic": "🌳",
@@ -1624,9 +1624,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "밤이 돼요",
+   "더 밝아져요",
    "조금 어두워지고 덜 따뜻해요",
-   "더 밝아져요"
+   "밤이 돼요"
   ],
   "answer": 1,
   "explain": "구름이 햇빛을 막아서 조금 어둡고 덜 따뜻해져요.",
@@ -1643,9 +1643,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🪨 돌멩이",
+   "🔑 쇠 열쇠",
    "🦆 고무 오리 장난감",
-   "🔑 쇠 열쇠"
+   "🪨 돌멩이"
   ],
   "answer": 1,
   "explain": "고무 오리 장난감은 속이 비어 있고 가벼워서 물에 떠요. 돌과 쇠 열쇠는 가라앉아요.",
@@ -1681,11 +1681,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "녹아요",
+   "더 커져요",
    "얼어요",
-   "더 커져요"
+   "녹아요"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "손의 따뜻한 열 때문에 초콜릿이 말랑하게 녹아요.",
   "tag": "물질",
   "pic": "🍫",
@@ -1700,11 +1700,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🧦 양말",
    "🧸 곰 인형",
-   "🥛 유리컵",
-   "🧦 양말"
+   "🥛 유리컵"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "유리는 단단하지만 부딪히면 쉽게 깨져요. 그래서 조심해서 다뤄야 해요.",
   "tag": "물질",
   "pic": null,
@@ -1719,11 +1719,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "수건이 뜨거워서",
    "수건이 물을 잘 빨아들여서",
+   "수건이 뜨거워서",
    "수건이 무거워서"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "수건의 보송보송한 실이 물을 쏙쏙 빨아들여요.",
   "tag": "물질",
   "pic": null,
@@ -1738,11 +1738,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "모두 네모가 돼요",
+   "그릇 모양을 따라 바뀌어요",
    "처음 모양 그대로예요",
-   "그릇 모양을 따라 바뀌어요"
+   "모두 네모가 돼요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "물은 정해진 모양이 없어서 담는 그릇의 모양을 따라 바뀌어요.",
   "tag": "물질",
   "pic": "🫙",
@@ -1776,11 +1776,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "해가 작아져서",
    "눈을 다칠 수 있어서",
+   "해가 작아져서",
    "해가 화를 내서"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "햇빛은 아주 강해서 똑바로 보면 눈이 다칠 수 있어요.",
   "tag": "빛",
   "pic": "😎",
@@ -1795,11 +1795,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "빛이 유리를 지나와서",
    "유리가 까매서",
-   "유리가 빛을 막아서"
+   "유리가 빛을 막아서",
+   "빛이 유리를 지나와서"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "유리는 투명해서 빛이 그대로 지나와요. 그래서 바깥이 잘 보여요.",
   "tag": "빛",
   "pic": "🪟",
@@ -1814,11 +1814,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "그 자리에 남아요",
+   "나를 따라 움직여요",
    "사라져요",
-   "나를 따라 움직여요"
+   "그 자리에 남아요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "내 몸이 빛을 가려서 그림자가 생기니까, 내가 움직이면 그림자도 따라와요.",
   "tag": "빛",
   "pic": "🚶",
@@ -1833,11 +1833,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "늘 똑같아요",
    "날마다 네모예요",
-   "조금씩 바뀌어 보여요",
-   "늘 똑같아요"
+   "조금씩 바뀌어 보여요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "달은 날마다 조금씩 모양이 바뀌어 보여요. 가늘었다가 둥글어지고 다시 가늘어져요.",
   "tag": "하늘",
   "pic": "🌙",
@@ -1852,11 +1852,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "초승달",
    "반달",
-   "보름달"
+   "보름달",
+   "초승달"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "동그랗게 꽉 찬 달은 보름달, 손톱처럼 가는 달은 초승달이에요.",
   "tag": "하늘",
   "pic": null,
@@ -1871,11 +1871,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "공처럼 둥글어요",
    "접시처럼 납작해요",
-   "상자처럼 네모나요"
+   "상자처럼 네모나요",
+   "공처럼 둥글어요"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "지구는 공처럼 둥글어요. 우주에서 찍은 사진을 보면 알 수 있어요.",
   "tag": "지구",
   "pic": null,
@@ -1890,11 +1890,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "단맛",
    "아무 맛도 없어요",
-   "짠맛",
-   "단맛"
+   "짠맛"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "바닷물에는 소금이 많이 녹아 있어서 짜요.",
   "tag": "지구",
   "pic": "🌊",
@@ -1909,8 +1909,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "4개",
    "6개",
+   "4개",
    "8개"
   ],
   "answer": 2,
@@ -1947,11 +1947,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "0도",
    "50도",
-   "100도"
+   "100도",
+   "0도"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "물은 0도에서 얼고, 100도에서 끓어요.",
   "tag": "물질",
   "pic": "🌡️",
@@ -1966,11 +1966,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🍃 잎",
    "🌱 뿌리",
-   "🌼 꽃",
-   "🍃 잎"
+   "🌼 꽃"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "초록 잎이 햇빛을 받아 양분을 만들어요.",
   "tag": "식물",
   "pic": "☀️",
@@ -1985,11 +1985,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "서로 밀어내요",
    "아무 일도 없어요",
-   "서로 끌어당겨요",
-   "서로 밀어내요"
+   "서로 끌어당겨요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "같은 극끼리는 밀어내고, 다른 극(N과 S)끼리는 끌어당겨요.",
   "tag": "자석",
   "pic": "🧲",
@@ -2004,11 +2004,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "북 가죽이 떨려서",
    "북이 차가워서",
+   "북 가죽이 떨려서",
    "북이 무거워서"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "소리는 물체가 떨려서 나요. 북 가죽이 부르르 떨리지요.",
   "tag": "소리",
   "pic": "🥁",
@@ -2042,11 +2042,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🌰 밤",
    "🍎 사과",
-   "🌼 민들레"
+   "🌼 민들레",
+   "🌰 밤"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "민들레 씨는 솜털 낙하산을 타고 후~ 날아가요.",
   "tag": "식물",
   "pic": "🌬️",
@@ -2061,11 +2061,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "심장",
    "위",
-   "허파(폐)",
-   "심장"
+   "허파(폐)"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "코와 입으로 들이마신 공기는 허파(폐)로 들어가요.",
   "tag": "몸",
   "pic": "🌬️",
@@ -2080,11 +2080,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "더 빨리 뛰어요",
    "더 천천히 뛰어요",
-   "멈춰요"
+   "멈춰요",
+   "더 빨리 뛰어요"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "몸을 많이 움직이면 피를 더 많이 보내야 해서 심장이 빨리 뛰어요.",
   "tag": "몸",
   "pic": "🏃",
@@ -2099,11 +2099,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "100도",
    "30도",
-   "0도",
-   "100도"
+   "0도"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "물은 100도가 되면 보글보글 끓어요.",
   "tag": "물질",
   "pic": "♨️",
@@ -2118,11 +2118,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "서로 끌어당겨요",
    "둘 다 녹아요",
+   "서로 끌어당겨요",
    "서로 밀어내요"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "다른 극끼리는 서로 착 끌어당겨요.",
   "tag": "자석",
   "pic": "🧲",
@@ -2137,11 +2137,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "어디나 똑같아요",
    "양쪽 끝",
-   "한가운데"
+   "한가운데",
+   "어디나 똑같아요"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "자석의 힘은 양쪽 끝(극)에서 가장 세요.",
   "tag": "자석",
   "pic": "📎",
@@ -2156,11 +2156,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "녹아요",
    "떨려요",
-   "길어져요",
-   "녹아요"
+   "길어져요"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "줄이 부르르 떨리면서 소리가 나요.",
   "tag": "소리",
   "pic": "🎸",
@@ -2176,10 +2176,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "소리가 높아져요",
-   "소리가 멈춰요",
-   "소리가 커져요"
+   "소리가 커져요",
+   "소리가 멈춰요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "손으로 잡으면 떨림이 멈춰서 소리도 그쳐요.",
   "tag": "소리",
   "pic": "🔔",
@@ -2194,11 +2194,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "도꼬마리",
    "연꽃",
+   "도꼬마리",
    "민들레"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "도꼬마리 열매에는 갈고리 가시가 있어서 동물 털에 붙어 멀리 가요.",
   "tag": "식물",
   "pic": "🐕",
@@ -2213,11 +2213,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🥥 코코넛",
+   "🍓 딸기",
    "🌰 밤",
-   "🍓 딸기"
+   "🥥 코코넛"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "코코넛 열매는 물에 떠서 바다를 건너 멀리 퍼져요.",
   "tag": "식물",
   "pic": "🌴",
@@ -2232,11 +2232,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🐔 닭",
    "🐢 거북",
-   "🐶 개",
-   "🐔 닭"
+   "🐶 개"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "개는 강아지를 낳아요. 거북과 닭은 알을 낳지요.",
   "tag": "동물",
   "pic": null,
@@ -2252,10 +2252,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "🐙 문어",
-   "🕷️ 거미",
-   "🐜 개미"
+   "🐜 개미",
+   "🕷️ 거미"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "개미는 곤충이라 다리가 6개예요. 거미와 문어는 다리가 8개랍니다.",
   "tag": "동물",
   "pic": null,
@@ -2289,11 +2289,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "아가미",
    "허파(폐)",
-   "꼬리",
-   "아가미"
+   "꼬리"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "물고기는 아가미로 물속에 녹아 있는 공기를 받아들여요.",
   "tag": "동물",
   "pic": "🐠",
@@ -2308,11 +2308,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "개구리, 뱀, 거북",
    "개, 고양이, 소",
+   "개구리, 뱀, 거북",
    "닭, 오리, 참새"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "개, 고양이, 소는 새끼를 낳아 젖을 먹여요. 나머지는 모두 알을 낳지요.",
   "tag": "동물",
   "pic": null,
@@ -2327,11 +2327,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "개, 소, 말",
    "닭, 거북, 개구리",
-   "고양이, 토끼, 돼지",
-   "개, 소, 말"
+   "고양이, 토끼, 돼지"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "닭, 거북, 개구리는 알을 낳아요. 개, 소, 말은 새끼를 낳지요.",
   "tag": "동물",
   "pic": null,
@@ -2346,8 +2346,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "하늘을 높이 날아요",
    "새끼에게 젖을 먹여요",
+   "하늘을 높이 날아요",
    "날지 못하지만 헤엄을 잘 쳐요"
   ],
   "answer": 2,
@@ -2365,11 +2365,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "다리가 6개인 곤충",
    "알을 낳는 새",
-   "새끼를 낳아 젖을 먹이는 동물"
+   "새끼를 낳아 젖을 먹이는 동물",
+   "다리가 6개인 곤충"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "박쥐는 날 수 있지만 새가 아니에요. 개나 고양이처럼 새끼를 낳아 젖을 먹여요.",
   "tag": "동물",
   "pic": "🦇",
@@ -2384,11 +2384,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "둘 다 다리가 6개인 곤충이라서",
    "둘 다 꿀을 만들어서",
-   "둘 다 새끼를 낳아서",
-   "둘 다 다리가 6개인 곤충이라서"
+   "둘 다 새끼를 낳아서"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "나비와 벌은 몸이 머리, 가슴, 배로 나뉘고 다리가 6개인 곤충이에요.",
   "tag": "동물",
   "pic": null,
@@ -2403,11 +2403,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "추운 곳에서 몸을 따뜻하게 하려고",
+   "빨리 달리려고",
    "물고기를 잘 보려고",
-   "빨리 달리려고"
+   "추운 곳에서 몸을 따뜻하게 하려고"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "북극은 아주 추워요. 두꺼운 털과 지방이 몸의 열을 지켜 줘요.",
   "tag": "동물",
   "pic": "🐻‍❄️",
@@ -2422,11 +2422,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "헤엄치고 방향을 바꿔요",
+   "숨을 쉬어요",
    "먹이를 씹어요",
-   "숨을 쉬어요"
+   "헤엄치고 방향을 바꿔요"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "물고기는 지느러미와 꼬리를 움직여 헤엄치고 방향을 바꿔요.",
   "tag": "동물",
   "pic": null,
@@ -2441,9 +2441,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "흙을 차갑게 얼려서",
+   "흙을 단단하게 굳혀서",
    "흙에 구멍을 내서 공기와 물이 잘 통해서",
-   "흙을 단단하게 굳혀서"
+   "흙을 차갑게 얼려서"
   ],
   "answer": 1,
   "explain": "지렁이가 흙 속을 다니며 길을 내서 공기와 물이 잘 들어가요. 지렁이 똥도 거름이 돼요.",
@@ -2460,11 +2460,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "더 진한 초록색이 돼요",
    "꽃이 더 많이 펴요",
-   "누렇게 되고 약해져요",
-   "더 진한 초록색이 돼요"
+   "누렇게 되고 약해져요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "식물은 햇빛을 받아 양분을 만들어요. 빛이 없으면 양분을 못 만들어서 약해져요.",
   "tag": "식물",
   "pic": "📦",
@@ -2479,11 +2479,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🥔 감자",
+   "🍑 복숭아",
    "🍅 토마토",
-   "🍑 복숭아"
+   "🥔 감자"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "감자는 땅속 줄기가 굵어진 거예요. 토마토와 복숭아는 꽃이 진 자리에 맺힌 열매예요.",
   "tag": "식물",
   "pic": null,
@@ -2498,11 +2498,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "잎을 무겁게 해요",
+   "물과 양분이 지나가는 길이에요",
    "벌레를 잡아요",
-   "물과 양분이 지나가는 길이에요"
+   "잎을 무겁게 해요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "잎맥은 물과 양분이 잎 구석구석까지 다니는 길이에요.",
   "tag": "식물",
   "pic": "🍃",
@@ -2517,9 +2517,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "물에 떠서 가요",
+   "바람에 날려 가요",
    "열매가 톡 터지면서 튕겨 내요",
-   "바람에 날려 가요"
+   "물에 떠서 가요"
   ],
   "answer": 1,
   "explain": "봉숭아 열매는 다 익으면 살짝만 건드려도 톡 터지면서 씨가 튀어 나가요.",
@@ -2536,11 +2536,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "씨가 아주 무거워서",
    "씨에 가시가 있어서",
-   "씨에 날개가 달려 있어서",
-   "씨가 아주 무거워서"
+   "씨에 날개가 달려 있어서"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "단풍나무 씨에는 얇은 날개가 있어서 바람을 타고 빙글빙글 날아가요.",
   "tag": "식물",
   "pic": "🍁",
@@ -2555,11 +2555,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "연못",
+   "높은 바위산",
    "사막",
-   "높은 바위산"
+   "연못"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "연꽃은 연못이나 논처럼 물이 고인 곳의 진흙에 뿌리를 내리고 자라요.",
   "tag": "식물",
   "pic": "🪷",
@@ -2593,11 +2593,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "뼈가 움직여서",
    "배가 고파서",
-   "심장이 피를 보내서"
+   "심장이 피를 보내서",
+   "뼈가 움직여서"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "심장이 피를 내보낼 때마다 핏줄이 콩콩 뛰어요. 이것을 맥박이라고 해요.",
   "tag": "몸",
   "pic": null,
@@ -2612,11 +2612,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "눈을 촉촉하고 깨끗하게 하려고",
    "눈을 크게 만들려고",
-   "소리를 잘 들으려고"
+   "소리를 잘 들으려고",
+   "눈을 촉촉하고 깨끗하게 하려고"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "눈을 깜빡이면 눈물이 눈을 적시고 먼지를 씻어 내요.",
   "tag": "몸",
   "pic": "👁️",
@@ -2631,11 +2631,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "커져요",
    "작아져요",
+   "커져요",
    "그대로예요"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "빛이 너무 많이 들어오지 않도록 눈동자 가운데가 작게 오므라들어요.",
   "tag": "몸",
   "pic": null,
@@ -2650,11 +2650,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "몸이 쉬고 쑥쑥 자라서",
+   "이가 깨끗해져서",
    "눈이 커져서",
-   "이가 깨끗해져서"
+   "몸이 쉬고 쑥쑥 자라서"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "잠을 자는 동안 몸이 쉬고, 키가 크는 데 도움이 돼요.",
   "tag": "몸",
   "pic": "😴",
@@ -2669,9 +2669,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "기침이 빨리 멈추게 하려고",
+   "목소리를 크게 하려고",
    "병균이 퍼지지 않게 하려고",
-   "목소리를 크게 하려고"
+   "기침이 빨리 멈추게 하려고"
   ],
   "answer": 1,
   "explain": "기침할 때 침방울과 함께 병균이 튀어 나가요. 가리면 다른 사람에게 덜 옮아요.",
@@ -2707,11 +2707,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "김",
+   "얼음",
    "물",
-   "얼음"
+   "김"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "얼음은 모양이 정해진 단단한 덩어리라서 손으로 잡을 수 있어요.",
   "tag": "물질",
   "pic": null,
@@ -2726,11 +2726,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "스펀지 공",
    "둘이 똑같아요",
-   "쇠공"
+   "쇠공",
+   "스펀지 공"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "크기가 같아도 무엇으로 만들었는지에 따라 무게가 달라요. 쇠가 훨씬 무거워요.",
   "tag": "물질",
   "pic": "⚖️",
@@ -2746,10 +2746,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "빛이 나서",
-   "물이 스며들지 않아서",
-   "무거워서"
+   "무거워서",
+   "물이 스며들지 않아서"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "비닐은 물이 스며들지 않아서 비를 막아 줘요.",
   "tag": "물질",
   "pic": "🌧️",
@@ -2765,10 +2765,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "쇠보다 단단해서",
-   "불에 잘 타서",
-   "열이 잘 전해지지 않아서"
+   "열이 잘 전해지지 않아서",
+   "불에 잘 타서"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "나무와 플라스틱은 열이 잘 전해지지 않아서 냄비가 뜨거워도 손잡이를 잡을 수 있어요.",
   "tag": "물질",
   "pic": "🍳",
@@ -2784,10 +2784,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "딱딱해져요",
-   "원래대로 줄어들어요",
-   "늘어난 채로 있어요"
+   "늘어난 채로 있어요",
+   "원래대로 줄어들어요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "고무는 늘어났다가 놓으면 다시 원래 길이로 돌아가요.",
   "tag": "물질",
   "pic": null,
@@ -2802,11 +2802,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "동전, 열쇠, 쇠구슬",
+   "스티로폼, 탁구공, 뚜껑 닫은 빈 페트병",
    "돌멩이, 쇠못, 유리구슬",
-   "스티로폼, 탁구공, 뚜껑 닫은 빈 페트병"
+   "동전, 열쇠, 쇠구슬"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "스티로폼, 탁구공, 빈 페트병은 가볍고 속에 공기가 많아서 물에 떠요.",
   "tag": "물질",
   "pic": "🌊",
@@ -2822,8 +2822,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "클립, 쇠못, 옷핀",
-   "유리구슬, 고무줄, 플라스틱 자",
-   "지우개, 종이, 나무젓가락"
+   "지우개, 종이, 나무젓가락",
+   "유리구슬, 고무줄, 플라스틱 자"
   ],
   "answer": 0,
   "explain": "자석은 철로 만든 물건을 끌어당겨요. 클립, 쇠못, 옷핀은 철로 만들었어요.",
@@ -2841,10 +2841,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "자석이 녹아요",
-   "클립이 멀리 날아가요",
-   "그래도 클립이 붙어요"
+   "그래도 클립이 붙어요",
+   "클립이 멀리 날아가요"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "자석의 힘은 얇은 종이를 지나서도 클립을 끌어당겨요.",
   "tag": "자석",
   "pic": "📎",
@@ -2859,11 +2859,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "밀어내요",
    "붙지 않아요",
+   "밀어내요",
    "착 붙어요"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "자석은 철을 끌어당겨요. 알루미늄은 금속이지만 철이 아니라서 붙지 않아요.",
   "tag": "자석",
   "pic": "🥫",
@@ -2878,11 +2878,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "소리가 사라져서",
    "소리가 귀로 덜 들어와서",
-   "눈을 감아서",
-   "소리가 사라져서"
+   "눈을 감아서"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "손이 귀를 막아서 소리가 귀 속으로 잘 들어오지 못해요.",
   "tag": "소리",
   "pic": "🙉",
@@ -2897,11 +2897,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "소리가 작아져서",
    "소리가 앞으로 모여 멀리 가서",
-   "목이 덜 아파서",
-   "소리가 작아져서"
+   "목이 덜 아파서"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "손이 소리를 앞으로 모아 줘서 더 멀리까지 들려요.",
   "tag": "소리",
   "pic": "📣",
@@ -2935,11 +2935,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "날개가 아주 빠르게 떨려서",
    "다리를 비벼서",
-   "입으로 노래해서",
-   "날개가 아주 빠르게 떨려서"
+   "입으로 노래해서"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "모기는 날개를 아주 빠르게 떨면서 날아요. 그 떨림이 윙윙 소리가 돼요.",
   "tag": "소리",
   "pic": "🦟",
@@ -2954,11 +2954,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "옷이 가벼워 보여서",
    "햇빛을 많이 튕겨 내서",
+   "옷이 가벼워 보여서",
    "하얀색이 차가워서"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "하얀색은 햇빛을 많이 튕겨 내고, 까만색은 햇빛을 많이 받아서 뜨거워져요.",
   "tag": "날씨·계절",
   "pic": "👕",
@@ -2974,10 +2974,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "별",
-   "먹구름",
-   "무지개"
+   "무지개",
+   "먹구름"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "물방울이 잔뜩 모인 먹구름이 몰려오면 곧 비가 내릴 수 있어요.",
   "tag": "날씨·계절",
   "pic": null,
@@ -2993,10 +2993,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "겨울",
-   "가을",
-   "여름"
+   "여름",
+   "가을"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "여름에는 해가 일찍 뜨고 늦게 져서 낮이 가장 길어요.",
   "tag": "날씨·계절",
   "pic": "🗓️",
@@ -3011,11 +3011,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "구슬",
    "바람개비",
-   "팽이",
-   "구슬"
+   "팽이"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "바람개비는 바람이 날개를 밀어서 돌아가요. 바람이 셀수록 빨리 돌아요.",
   "tag": "날씨·계절",
   "pic": null,
@@ -3030,11 +3030,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "별이 땅으로 내려와서",
    "햇빛이 너무 밝아서",
-   "별이 낮에는 잠을 자서",
-   "별이 땅으로 내려와서"
+   "별이 낮에는 잠을 자서"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "별은 낮에도 하늘에 있어요. 햇빛이 너무 밝아서 희미한 별빛이 안 보이는 거예요.",
   "tag": "하늘",
   "pic": "🌟",
@@ -3049,11 +3049,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "구름이 해를 가려서",
    "해가 꺼졌다 켜져서",
-   "지구가 스스로 빙글빙글 돌아서",
-   "구름이 해를 가려서"
+   "지구가 스스로 빙글빙글 돌아서"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "지구가 하루에 한 바퀴씩 돌아서, 해를 보는 쪽은 낮, 반대쪽은 밤이 돼요.",
   "tag": "지구",
   "pic": "🌍",
@@ -3087,11 +3087,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "물이 얼어서",
    "옷이 물을 먹어 버려서",
-   "물이 수증기가 되어 날아가서",
-   "물이 얼어서"
+   "물이 수증기가 되어 날아가서"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "물이 눈에 안 보이는 수증기가 되어 날아가요. 이것을 \"증발\"이라고 해요.",
   "tag": "물질",
   "pic": "👕",
@@ -3106,11 +3106,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "컵이 땀을 흘려서",
+   "공기 속 수증기가 차가워져 물이 되어서",
    "컵에 구멍이 나서",
-   "공기 속 수증기가 차가워져 물이 되어서"
+   "컵이 땀을 흘려서"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "공기 속 수증기가 차가운 컵에 닿아 물방울이 돼요. 이것을 \"응결\"이라고 해요.",
   "tag": "물질",
   "pic": "🥤",
@@ -3125,11 +3125,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐸 개구리",
    "🌞 해",
-   "🌿 풀"
+   "🌿 풀",
+   "🐸 개구리"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "메뚜기는 풀을 먹고, 개구리는 메뚜기를 잡아먹어요.",
   "tag": "먹이사슬",
   "pic": "🌾",
@@ -3144,11 +3144,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "🔩 쇠못",
    "🥢 나무젓가락",
-   "🧽 고무지우개",
-   "🔩 쇠못"
+   "🧽 고무지우개"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "쇠 같은 금속은 전기가 잘 통하고, 고무와 나무는 잘 안 통해요.",
   "tag": "전기",
   "pic": "🔋",
@@ -3163,11 +3163,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "3가지",
+   "7가지",
    "10가지",
-   "7가지"
+   "3가지"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "빨주노초파남보, 일곱 가지 색이라고 해요.",
   "tag": "빛",
   "pic": "🌈",
@@ -3201,11 +3201,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "하루",
    "일 년",
-   "한 달",
-   "하루"
+   "한 달"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "지구는 하루에 한 바퀴씩 스스로 빙글 돌아요.",
   "tag": "지구",
   "pic": "🌏",
@@ -3239,11 +3239,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "화석",
    "증발",
-   "응결",
-   "화석"
+   "응결"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "물이 눈에 안 보이는 수증기가 되어 날아가는 것을 증발이라고 해요.",
   "tag": "물질",
   "pic": "💨",
@@ -3258,11 +3258,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "연기",
    "솜",
-   "작은 물방울",
-   "연기"
+   "작은 물방울"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "구름은 아주 작은 물방울과 얼음 알갱이가 모여 생긴 거예요.",
   "tag": "물질",
   "pic": "☁️",
@@ -3296,11 +3296,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🐺 늑대",
    "🦅 독수리",
-   "🌿 풀"
+   "🌿 풀",
+   "🐺 늑대"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "토끼는 풀을 먹고, 여우는 토끼를 잡아먹어요.",
   "tag": "먹이사슬",
   "pic": "🦊",
@@ -3353,11 +3353,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🔋 전지",
    "🪨 돌",
-   "🧊 얼음"
+   "🧊 얼음",
+   "🔋 전지"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "전지와 전선으로 이어야 전기가 흘러서 전구에 불이 들어와요.",
   "tag": "전기",
   "pic": "💡",
@@ -3391,11 +3391,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "입",
+   "작은창자",
    "식도",
-   "작은창자"
+   "입"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "음식은 위에서 잘게 녹은 뒤 작은창자로 가서 영양분이 흡수돼요.",
   "tag": "몸",
   "pic": "🍽️",
@@ -3449,8 +3449,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "쇠못이 자석처럼 돼요",
-   "쇠못이 고무처럼 휘어요",
-   "쇠못이 녹아요"
+   "쇠못이 녹아요",
+   "쇠못이 고무처럼 휘어요"
   ],
   "answer": 0,
   "explain": "자석으로 문지른 쇠못은 잠깐 자석이 되어 작은 클립을 끌어당길 수 있어요.",
@@ -3467,11 +3467,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "떨어져 있어도 클립이 끌려와요",
    "클립이 멀리 밀려나요",
-   "꼭 닿아야만 붙어요",
-   "떨어져 있어도 클립이 끌려와요"
+   "꼭 닿아야만 붙어요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "자석의 힘은 떨어져 있어도 미쳐서, 가까이 가면 클립이 끌려와요.",
   "tag": "자석",
   "pic": "📎",
@@ -3505,11 +3505,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "빛을 비춘 손전등 모양",
    "늘 동그라미",
-   "빛을 가린 물체의 모양",
-   "빛을 비춘 손전등 모양"
+   "빛을 가린 물체의 모양"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "빛이 물체에 가려진 자리에 그림자가 생겨서 물체와 닮은 모양이 돼요.",
   "tag": "빛",
   "pic": null,
@@ -3524,9 +3524,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "동쪽",
+   "머리 바로 위",
    "서쪽",
-   "머리 바로 위"
+   "동쪽"
   ],
   "answer": 1,
   "explain": "그림자는 빛의 반대쪽에 생겨요. 해가 동쪽에 있으면 그림자는 서쪽으로 길게 생겨요.",
@@ -3544,10 +3544,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "둘이 똑같아요",
-   "도자기 컵",
-   "투명한 유리컵"
+   "투명한 유리컵",
+   "도자기 컵"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "도자기 컵은 빛을 거의 다 막아서 진한 그림자가, 유리컵은 빛이 많이 지나가서 연한 그림자가 생겨요.",
   "tag": "빛",
   "pic": "🔦",
@@ -3563,10 +3563,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "물이 빨대를 구부려서",
-   "빨대가 물에 녹아서",
-   "빛이 물과 공기 사이에서 꺾여서"
+   "빛이 물과 공기 사이에서 꺾여서",
+   "빨대가 물에 녹아서"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "빛은 공기에서 물로 들어갈 때 방향이 꺾여요. 그래서 빨대가 꺾인 것처럼 보여요.",
   "tag": "빛",
   "pic": "🥤",
@@ -3581,11 +3581,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "작게 보여요",
    "사라져요",
-   "크게 보여요",
-   "작게 보여요"
+   "크게 보여요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "돋보기는 가운데가 볼록한 렌즈라서 가까운 물체를 크게 보여 줘요.",
   "tag": "빛",
   "pic": "🔍",
@@ -3600,11 +3600,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "입김 속 수증기가 차가워져 작은 물방울이 돼서",
    "입김이 얼음 가루라서",
+   "입김 속 수증기가 차가워져 작은 물방울이 돼서",
    "입에서 연기가 나와서"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "눈에 안 보이는 수증기가 차가운 공기를 만나 아주 작은 물방울이 되어 하얗게 보여요.",
   "tag": "물질",
   "pic": "🌬️",
@@ -3620,8 +3620,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "물이 얼면 부피가 늘어나서",
-   "물이 얼면 부피가 줄어들어서",
-   "얼음이 뜨거워서"
+   "얼음이 뜨거워서",
+   "물이 얼면 부피가 줄어들어서"
   ],
   "answer": 0,
   "explain": "물은 얼음이 되면 부피가 늘어나요. 그래서 꽉 찬 병을 밀어 깨뜨릴 수 있어요.",
@@ -3638,11 +3638,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "그대로예요",
    "늘어나요",
-   "줄어들어요",
-   "그대로예요"
+   "줄어들어요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "모습만 얼음에서 물로 바뀐 거라서 무게는 그대로예요.",
   "tag": "물질",
   "pic": "⚖️",
@@ -3657,11 +3657,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "흐리고 바람이 없는 날",
    "비가 오는 날",
-   "해가 쨍쨍하고 바람이 부는 날",
-   "흐리고 바람이 없는 날"
+   "해가 쨍쨍하고 바람이 부는 날"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "햇볕이 따뜻하고 바람이 불면 물이 더 빨리 증발해서 빨래가 잘 말라요.",
   "tag": "물질",
   "pic": "👚",
@@ -3676,11 +3676,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "같은 물이 모습만 바뀐 거예요",
    "수증기는 연기예요",
+   "같은 물이 모습만 바뀐 거예요",
    "셋은 전혀 다른 물질이에요"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "물이 얼면 얼음, 끓거나 증발하면 수증기가 돼요. 모두 같은 물이에요.",
   "tag": "물질",
   "pic": null,
@@ -3695,11 +3695,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "물에 젖어서",
+   "열에 녹았다가 식어서",
    "바람에 얼어서",
-   "열에 녹았다가 식어서"
+   "물에 젖어서"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "초는 불의 열에 녹아 흘러내리고, 흘러내린 뒤 식으면 다시 단단하게 굳어요.",
   "tag": "물질",
   "pic": "🕯️",
@@ -3714,11 +3714,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "손이 미끄러워 플러그가 부러져서",
    "젖은 손은 전기가 잘 통해 감전될 수 있어서",
-   "물이 전기를 꺼 버려서"
+   "물이 전기를 꺼 버려서",
+   "손이 미끄러워 플러그가 부러져서"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "젖은 손은 전기가 잘 통해서 몸으로 전기가 흐를 수 있어요. 아주 위험해요.",
   "tag": "전기",
   "pic": "🔌",
@@ -3733,8 +3733,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "전지의 한쪽 끝에만 이어요",
    "전선을 중간에 끊어 놓아요",
+   "전지의 한쪽 끝에만 이어요",
    "전지의 양쪽 끝(+, -)에 모두 이어요"
   ],
   "answer": 2,
@@ -3791,10 +3791,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "우주가 깜깜해서",
-   "우주가 너무 추워서",
-   "소리를 전해 줄 공기가 없어서"
+   "소리를 전해 줄 공기가 없어서",
+   "우주가 너무 추워서"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "소리는 공기 같은 것이 떨려야 전해지는데, 우주에는 공기가 거의 없어요.",
   "tag": "소리",
   "pic": "🚀",
@@ -3809,11 +3809,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "바람이 소리를 만들어서",
    "산이 따라 말해서",
-   "소리가 산에 부딪혀 되돌아와서",
-   "바람이 소리를 만들어서"
+   "소리가 산에 부딪혀 되돌아와서"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "소리가 맞은편 산에 부딪혀 되돌아오는 것을 메아리라고 해요.",
   "tag": "소리",
   "pic": "⛰️",
@@ -3828,11 +3828,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "더 높아져요",
    "더 낮아져요",
+   "더 높아져요",
    "소리가 안 나요"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "팽팽할수록 고무줄이 더 빠르게 떨려서 높은 소리가 나요.",
   "tag": "소리",
   "pic": null,
@@ -3847,11 +3847,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "달이 지구 둘레를 돌면서 햇빛 받은 쪽이 보이는 만큼이 달라져서",
    "달이 날마다 조금씩 깨져서",
-   "구름이 달을 잘라서",
-   "달이 지구 둘레를 돌면서 햇빛 받은 쪽이 보이는 만큼이 달라져서"
+   "구름이 달을 잘라서"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "달은 햇빛을 받아 반쪽만 밝아요. 달이 지구 둘레를 돌면서 그 밝은 쪽이 보이는 만큼이 바뀌어요.",
   "tag": "우주",
   "pic": "🌓",
@@ -3885,8 +3885,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "햇빛을 받아 빛나는 행성",
    "아주 큰 구름",
+   "햇빛을 받아 빛나는 행성",
    "스스로 빛을 내는 별"
   ],
   "answer": 2,
@@ -3904,11 +3904,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "지구",
    "화성",
-   "토성",
-   "지구"
+   "토성"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "화성의 땅은 녹슨 쇠처럼 붉은 흙으로 덮여 있어서 붉게 보여요.",
   "tag": "우주",
   "pic": "🔴",
@@ -3924,8 +3924,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "일 년",
-   "한 시간",
-   "하루"
+   "하루",
+   "한 시간"
   ],
   "answer": 0,
   "explain": "지구는 스스로 하루에 한 바퀴 돌면서, 일 년에 걸쳐 해 둘레를 한 바퀴 돌아요.",
@@ -3942,11 +3942,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "공이 무서워서",
    "바람이 아래로 불어서",
-   "지구가 끌어당겨서"
+   "지구가 끌어당겨서",
+   "공이 무서워서"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "지구는 모든 물체를 자기 쪽으로 끌어당겨요. 그래서 물건을 놓으면 아래로 떨어져요.",
   "tag": "힘",
   "pic": "⚽",
@@ -3961,11 +3961,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "덜 미끄러지게 하려고",
    "소리가 나게 하려고",
-   "더 무겁게 하려고",
-   "덜 미끄러지게 하려고"
+   "더 무겁게 하려고"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "울퉁불퉁한 바닥은 땅과 더 잘 비벼져서 미끄러지지 않게 해 줘요.",
   "tag": "힘",
   "pic": "👟",
@@ -3980,11 +3980,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "푹신한 모래밭",
    "매끈한 마룻바닥",
-   "풀이 수북한 잔디밭",
-   "푹신한 모래밭"
+   "풀이 수북한 잔디밭"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "바닥이 매끈할수록 공을 멈추게 하는 힘이 작아서 더 멀리 굴러가요.",
   "tag": "힘",
   "pic": null,
@@ -3999,9 +3999,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "더 천천히 가요",
+   "그 자리에 그대로 있어요",
    "더 빠르고 멀리 가요",
-   "그 자리에 그대로 있어요"
+   "더 천천히 가요"
   ],
   "answer": 1,
   "explain": "더 큰 힘을 주면 공이 더 빠르게 움직여서 더 멀리 가요.",
@@ -4018,11 +4018,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "허파로 가요",
+   "큰창자를 지나 똥으로 나와요",
    "심장으로 가요",
-   "큰창자를 지나 똥으로 나와요"
+   "허파로 가요"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "작은창자에서 영양분을 흡수하고 남은 찌꺼기는 큰창자를 지나 똥으로 나와요.",
   "tag": "몸",
   "pic": "🚽",
@@ -4056,11 +4056,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "몸이 산소를 더 많이 필요로 해서",
    "허파가 작아져서",
+   "몸이 산소를 더 많이 필요로 해서",
    "코가 막혀서"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "많이 움직이면 몸이 산소를 더 많이 써요. 그래서 숨을 빨리 쉬어 산소를 더 들여와요.",
   "tag": "몸",
   "pic": "🏃",
@@ -4094,9 +4094,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "돌과 모래",
+   "햇빛과 바람",
    "곰팡이와 세균",
-   "햇빛과 바람"
+   "돌과 모래"
   ],
   "answer": 1,
   "explain": "곰팡이와 세균이 낙엽과 죽은 생물을 잘게 분해해서 흙의 양분으로 만들어요.",
@@ -4113,11 +4113,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "빛을 더 많이 받으려고",
    "물을 피하려고",
+   "빛을 더 많이 받으려고",
    "바람을 피하려고"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "식물은 햇빛이 있어야 양분을 만들 수 있어서 빛이 오는 쪽으로 자라요.",
   "tag": "식물",
   "pic": "🪴",
@@ -4132,8 +4132,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "더 빨리 자라요",
    "더 크게 울 수 있어요",
+   "더 빨리 자라요",
    "눈에 잘 띄지 않아 몸을 숨길 수 있어요"
   ],
   "answer": 2,
@@ -4151,11 +4151,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "작은 물방울이 모여 무거워져서",
    "해가 구름을 짜서",
-   "구름이 녹아서",
-   "작은 물방울이 모여 무거워져서"
+   "구름이 녹아서"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "구름 속 작은 물방울이 서로 합쳐져 무거워지면 아래로 떨어져 비가 돼요.",
   "tag": "날씨·계절",
   "pic": "🌧️",
@@ -4170,11 +4170,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "돋보기",
    "온도계",
-   "나침반"
+   "나침반",
+   "돋보기"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "온도계로 몇 도인지 재면 얼마나 덥고 추운지 숫자로 알 수 있어요.",
   "tag": "날씨·계절",
   "pic": null,
@@ -4190,10 +4190,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "말랑말랑 잘 늘어나요",
-   "단단하고 반짝여요",
-   "물에 넣으면 녹아요"
+   "물에 넣으면 녹아요",
+   "단단하고 반짝여요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "쇠 같은 금속은 단단하고 반짝반짝 광택이 나요.",
   "tag": "물질",
   "pic": "🔨",
@@ -4208,11 +4208,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🪟 유리창",
    "🔨 망치 머리",
-   "🎈 풍선"
+   "🎈 풍선",
+   "🪟 유리창"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "고무는 잘 늘어나고 줄어들어서 풍선을 만들기에 좋아요.",
   "tag": "물질",
   "pic": null,
@@ -4228,8 +4228,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "나무",
-   "돌",
-   "쇠"
+   "쇠",
+   "돌"
   ],
   "answer": 0,
   "explain": "나무는 대부분 물보다 가벼워서 물에 떠요.",
@@ -4246,11 +4246,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "불에 넣어도 안 녹아요",
    "가볍고 모양을 만들기 쉬워요",
+   "불에 넣어도 안 녹아요",
    "쇠보다 훨씬 단단해요"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "플라스틱은 가볍고 여러 가지 모양과 색깔로 만들기 쉬워요.",
   "tag": "물질",
   "pic": "🪣",
@@ -4265,11 +4265,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "가장 무거워서",
    "푹신하고 덜 미끄러워서",
-   "반짝반짝 빛나서"
+   "반짝반짝 빛나서",
+   "가장 무거워서"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "고무는 푹신해서 덜컹거림을 줄이고, 길에서 잘 미끄러지지 않아요.",
   "tag": "물질",
   "pic": "🚲",
@@ -4284,11 +4284,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "애벌레→알→나비→번데기",
    "알→애벌레→번데기→나비",
-   "알→번데기→애벌레→나비"
+   "알→번데기→애벌레→나비",
+   "애벌레→알→나비→번데기"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "나비는 알에서 애벌레가 나오고, 번데기가 되었다가 나비가 돼요.",
   "tag": "동물",
   "pic": "🦋",
@@ -4322,11 +4322,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "나무 속",
    "땅속",
-   "물속"
+   "물속",
+   "나무 속"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "잠자리 애벌레는 연못 같은 물속에서 살다가 물 밖으로 나와 어른벌레가 돼요.",
   "tag": "동물",
   "pic": null,
@@ -4361,10 +4361,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "모래",
-   "배추 잎",
-   "꽃의 꿀"
+   "꽃의 꿀",
+   "배추 잎"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "배추흰나비 애벌레는 배추나 케일 잎을 갉아 먹고 자라요. 꿀은 어른 나비가 먹지요.",
   "tag": "동물",
   "pic": "🐛",
@@ -4379,9 +4379,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "동쪽",
+   "남쪽",
    "북쪽",
-   "남쪽"
+   "동쪽"
   ],
   "answer": 1,
   "explain": "나침반 바늘은 작은 자석이라서 N극이 북쪽을 가리켜요.",
@@ -4398,11 +4398,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🧭 나침반",
+   "🥄 숟가락",
    "✏️ 연필",
-   "🥄 숟가락"
+   "🧭 나침반"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "나침반 바늘은 자석이에요. 그래서 방향을 알려 줄 수 있지요.",
   "tag": "자석",
   "pic": null,
@@ -4417,11 +4417,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "둘이 똑같아요",
    "육지",
-   "바다"
+   "바다",
+   "둘이 똑같아요"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "지구 겉면은 바다가 육지보다 훨씬 넓어요. 열 칸 중 일곱 칸쯤이 바다예요.",
   "tag": "지구",
   "pic": "🌍",
@@ -4437,8 +4437,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "공기와 물이 거의 없어요",
-   "바다에 물고기가 살아요",
-   "지구보다 더 커요"
+   "지구보다 더 커요",
+   "바다에 물고기가 살아요"
   ],
   "answer": 0,
   "explain": "달에는 공기와 물이 거의 없어서 생물이 살 수 없어요. 크기도 지구보다 작지요.",
@@ -4456,10 +4456,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "화산섬",
-   "충돌 구덩이",
-   "모래 언덕"
+   "모래 언덕",
+   "충돌 구덩이"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "우주의 돌덩이가 달에 부딪혀 생긴 구덩이를 충돌 구덩이(크레이터)라고 해요.",
   "tag": "지구",
   "pic": "🌑",
@@ -4474,11 +4474,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "눈에 보이는 하얀 연기예요",
    "무게가 전혀 없어요",
-   "보이지 않지만 공간을 차지해요",
-   "눈에 보이는 하얀 연기예요"
+   "보이지 않지만 공간을 차지해요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "공기는 눈에 안 보여도 풍선을 부풀릴 만큼 자리를 차지하고, 무게도 있어요.",
   "tag": "물질",
   "pic": "🎈",
@@ -4493,11 +4493,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "짧은 음판",
    "모두 똑같아요",
-   "긴 음판"
+   "긴 음판",
+   "짧은 음판"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "실로폰은 음판이 짧을수록 높은 소리, 길수록 낮은 소리가 나요.",
   "tag": "소리",
   "pic": "🎶",
@@ -4512,11 +4512,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "커져요",
    "높아져요",
+   "커져요",
    "작아져요"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "세게 치면 북 가죽이 크게 떨려서 소리가 커져요. 소리의 높낮이와 세기는 달라요.",
   "tag": "소리",
   "pic": "🥁",
@@ -4531,9 +4531,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "유리",
+   "얼음",
    "바위와 돌",
-   "얼음"
+   "유리"
   ],
   "answer": 1,
   "explain": "바위가 오랜 시간 물과 바람에 깎이고 부서져서 흙이 돼요.",
@@ -4550,11 +4550,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "운동장 흙",
    "바닷가 모래",
-   "화단 흙"
+   "화단 흙",
+   "운동장 흙"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "화단 흙에는 썩은 잎 같은 부식물이 많아서 식물이 잘 자라요.",
   "tag": "지구",
   "pic": "🌱",
@@ -4569,11 +4569,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "가운데층",
    "맨 위층",
-   "맨 아래층"
+   "맨 아래층",
+   "가운데층"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "지층은 아래에서부터 차곡차곡 쌓여요. 그래서 보통 아래층이 먼저 쌓인 거예요.",
   "tag": "지구",
   "pic": null,
@@ -4588,8 +4588,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "물 위에 둥둥 떠요",
    "햇볕을 오래 쬐어요",
+   "물 위에 둥둥 떠요",
    "흙에 빨리 묻혀요"
   ],
   "answer": 2,
@@ -4607,11 +4607,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "높은 산꼭대기",
    "바다나 물가",
+   "높은 산꼭대기",
    "사막"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "조개는 물에서 사니까, 조개 화석이 나온 곳은 옛날에 바다나 물가였어요.",
   "tag": "지구",
   "pic": "🐚",
@@ -4626,11 +4626,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "바닷물",
+   "용암",
    "빗물",
-   "용암"
+   "바닷물"
   ],
-  "answer": 2,
+  "answer": 0,
   "explain": "땅속 마그마가 땅 위로 흘러나온 것을 용암이라고 해요.",
   "tag": "지구",
   "pic": "🌋",
@@ -4645,11 +4645,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "책상 밑에서 머리 보호",
+   "창가에 서 있기",
    "엘리베이터 타기",
-   "창가에 서 있기"
+   "책상 밑에서 머리 보호"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "흔들릴 때는 튼튼한 책상 밑에 들어가 머리를 지켜요. 흔들림이 멈추면 계단으로 나가요.",
   "tag": "지구",
   "pic": null,
@@ -4664,8 +4664,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "먹이사슬",
    "지층",
+   "먹이사슬",
    "물의 순환"
   ],
   "answer": 2,
@@ -4683,11 +4683,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "🌙 달빛",
    "☀️ 햇빛",
-   "🧲 자석"
+   "🧲 자석",
+   "🌙 달빛"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "햇빛이 물을 데워 증발시켜서 물이 하늘로 올라가요.",
   "tag": "지구",
   "pic": "🔄",
@@ -4702,8 +4702,8 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "달콤한 설탕",
    "밝은 햇빛",
+   "달콤한 설탕",
    "알맞은 양의 물"
   ],
   "answer": 2,
@@ -4722,10 +4722,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "열매",
-   "꽃",
-   "뿌리"
+   "뿌리",
+   "꽃"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "씨에서 뿌리가 먼저 나와 땅을 붙잡고, 그다음 떡잎이 올라와요.",
   "tag": "식물",
   "pic": null,
@@ -4741,8 +4741,8 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "씨→싹→꽃→열매",
-   "싹→열매→씨→꽃",
-   "씨→꽃→싹→열매"
+   "씨→꽃→싹→열매",
+   "싹→열매→씨→꽃"
   ],
   "answer": 0,
   "explain": "씨가 싹 트고 자라서 꽃이 피고, 꽃이 진 자리에 열매가 맺혀요.",
@@ -4759,11 +4759,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "물에 뜨는 잎",
    "넓고 얇은 잎",
-   "뾰족한 가시"
+   "뾰족한 가시",
+   "물에 뜨는 잎"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "선인장의 잎은 가시로 바뀌어서 물이 빠져나가는 것을 줄여요.",
   "tag": "식물",
   "pic": "🌵",
@@ -4778,11 +4778,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "소나무",
    "선인장",
-   "부레옥잠",
-   "소나무"
+   "부레옥잠"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "부레옥잠은 잎자루가 공기주머니처럼 부풀어 있어서 물에 떠요.",
   "tag": "식물",
   "pic": null,
@@ -4797,11 +4797,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "더 많이 늘어나요",
    "더 짧아져요",
-   "그대로예요"
+   "그대로예요",
+   "더 많이 늘어나요"
   ],
-  "answer": 0,
+  "answer": 2,
   "explain": "물체가 무거울수록 용수철이 더 많이 늘어나요. 용수철저울은 이것을 이용해요.",
   "tag": "무게",
   "pic": null,
@@ -4816,11 +4816,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "일어서요",
    "가운데 쪽으로 앉아요",
-   "끝으로 더 가요"
+   "끝으로 더 가요",
+   "일어서요"
   ],
-  "answer": 1,
+  "answer": 0,
   "explain": "무거운 사람이 받침점(가운데)에 더 가까이 앉으면 수평을 잡을 수 있어요.",
   "tag": "무게",
   "pic": "⚖️",
@@ -4854,11 +4854,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "돋보기",
    "체",
-   "자석",
-   "돋보기"
+   "자석"
   ],
-  "answer": 0,
+  "answer": 1,
   "explain": "좁쌀은 체의 구멍을 빠져나가고 큰 콩은 남아서 나눌 수 있어요.",
   "tag": "물질",
   "pic": null,
@@ -4873,11 +4873,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "꽁꽁 얼려요",
    "자석을 대요",
-   "거름종이로 걸러요",
-   "꽁꽁 얼려요"
+   "거름종이로 걸러요"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "소금은 물에 녹고 모래는 안 녹아요. 거름종이로 거르면 모래만 남지요.",
   "tag": "물질",
   "pic": null,
@@ -4892,9 +4892,9 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
-   "아무것도 안 보여요",
+   "오른손 그대로 보여요",
    "왼손처럼 보여요",
-   "오른손 그대로 보여요"
+   "아무것도 안 보여요"
   ],
   "answer": 1,
   "explain": "거울에 비친 모습은 왼쪽과 오른쪽이 바뀌어 보여요.",
@@ -4911,11 +4911,11 @@ QUIZ.science = [
   "promptVoice": null,
   "image": null,
   "choices": [
+   "응결",
    "증발",
-   "반사",
-   "응결"
+   "반사"
   ],
-  "answer": 1,
+  "answer": 2,
   "explain": "빛이 거울에 부딪혀 되돌아 나오는 것을 빛의 반사라고 해요.",
   "tag": "빛",
   "pic": null,
@@ -4931,10 +4931,10 @@ QUIZ.science = [
   "image": null,
   "choices": [
    "없어져요",
-   "작아져요",
-   "커져요"
+   "커져요",
+   "작아져요"
   ],
-  "answer": 2,
+  "answer": 1,
   "explain": "손전등이 물체에 가까워지면 빛을 더 많이 가려서 그림자가 커져요.",
   "tag": "빛",
   "pic": "🔦",

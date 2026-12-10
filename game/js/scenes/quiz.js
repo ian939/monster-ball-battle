@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-10c';
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-10d';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -103,8 +103,14 @@ export default function quiz(root, { go, S, app }) {
   }
 
   // ---------- 4. 퀴즈 한 판 ----------
+  // 🌈 골고루: 영어는 한 문제 걸러 한 번 (10문제 중 5문제) — 2026-12-10 사용자 요청 "영어 문장·단어에 많이 노출"
+  function mixPool() {
+    const ks = Qz.KEYS.filter((k) => Q.subj[k].base);
+    if (!ks.includes('english') || ks.length < 2) return ks;
+    return ks.filter((k) => k !== 'english').flatMap((k) => ['english', k]);
+  }
   function start(which, lv) {
-    session = { mode: 'play', which, lv, idx: 0, results: [], stamps: 0, pool: which === 'mix' ? Qz.KEYS.filter((k) => Q.subj[k].base) : [which] };
+    session = { mode: 'play', which, lv, idx: 0, results: [], stamps: 0, pool: which === 'mix' ? mixPool() : [which] };
     ask();
   }
 

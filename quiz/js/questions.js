@@ -243,6 +243,67 @@
   const GEO = window.QUIZ_GEO || {};
   for (const s of Object.keys(GEO)) MATH[s].push(...GEO[s]);
 
+  // ---- 2026-12-10 추가: 7~8세(꽃봉오리·꽃) 문제 종류 늘리기 (사용자 요청 "수학을 단계별로 더 채우고 7~8세를 제일 많이") ----
+  const ANIMALS = ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐷', '🐯', '🦊', '🐵'];
+  const ORD = ['첫', '두', '세', '네', '다섯'];
+  MATH[1].push(
+    () => { const e = pick(FRUITS), n = rnd(1, 5), m = n + rnd(1, 3); return Q('하나 더', `${e} ${n}개보다 하나 더 많은 수는?`, rep(e, n), numOpts(n + 1, 1), `${n} 다음 수는 ${josa(n + 1, '이에요')}. 하나 더 많으면 ${n + 1}개!`); },
+    () => { const n = rnd(4, 9); return Q('수 순서', `${n}, ${n - 1}, ${n - 2}, 다음 수는 무엇일까요?`, '', numOpts(n - 3, 2), `하나씩 작아져요. 거꾸로 세면 ${n - 2} 다음은 ${josa(n - 3, '이에요')}.`); },
+  );
+  MATH[2].push(
+    () => { const a = rnd(2, 6), b = rnd(1, 3); const e = pick(['🐦', '🐟', '🦋']); return Q('문장제', `${e} ${a}마리가 있었는데 ${b}마리가 더 왔어요. 모두 몇 마리일까요?`, `${rep(e, a)} ➕ ${rep(e, b)}`, numOpts(a + b, 2), `${a}에 ${b}를 더하면 ${a + b}마리예요.`); },
+    () => { const row = [...ANIMALS].sort(() => Math.random() - 0.5).slice(0, 5), k = rnd(1, 5);
+      return Q('몇째', `왼쪽에서 ${ORD[k - 1]} 번째 동물은 누구일까요?`, row.join(' '), [row[k - 1], ...row.filter((_, i) => i !== k - 1).sort(() => Math.random() - 0.5).slice(0, 2)], `왼쪽부터 하나, 둘… 세어 보면 ${ORD[k - 1]} 번째는 ${row[k - 1]}예요.`); },
+  );
+  MATH[3].push(
+    () => { const [e, go] = pick([['🐦', '날아갔어요'], ['🐟', '헤엄쳐 갔어요'], ['🦋', '날아갔어요'], ['🐝', '날아갔어요'], ['🐰', '뛰어갔어요']]), a = rnd(5, 10), b = rnd(1, a - 2);
+      return Q('문장제', `${e} ${a}마리가 있었는데 ${b}마리가 ${go}. 남은 것은 몇 마리일까요?`, rep(e, a), numOpts(a - b, 2), `${a} − ${b} = ${a - b}, ${a - b}마리가 남아요.`); },
+    () => { const e = pick(FRUITS), a = rnd(2, 6), b = rnd(1, 10 - a);
+      return Q('문장제', `${e} ${a}개가 있는데 엄마가 ${b}개를 더 주셨어요. 모두 몇 개일까요?`, `${rep(e, a)} ➕ ${rep(e, b)}`, numOpts(a + b, 2), `${a} + ${b} = ${a + b}, 모두 ${a + b}개예요.`); },
+    () => { const a = rnd(1, 5), b = rnd(1, 4), c = rnd(1, Math.max(1, 10 - a - b));
+      return Q('세 수 덧셈', `${a} + ${b} + ${c} = ?`, '', numOpts(a + b + c, 2), `앞에서부터 차례로: ${a} + ${b} = ${a + b}, ${a + b} + ${c} = ${josa(a + b + c, '이에요')}.`); },
+    () => { const n = rnd(5, 10), a = rnd(1, n - 1);
+      return Q('빈칸 덧셈', `${a} + □ = ${n}, □에 알맞은 수는?`, '', numOpts(n - a, 2), `${a}에서 ${n}까지 몇 개 더 세면 될까요? ${n} − ${a} = ${josa(n - a, '이에요')}.`); },
+    () => { const row = [...ANIMALS].sort(() => Math.random() - 0.5).slice(0, 5), k = rnd(2, 5);
+      return Q('몇째', `오른쪽에서 ${ORD[k - 1]} 번째 동물은 누구일까요?`, row.join(' '), [row[5 - k], ...row.filter((_, i) => i !== 5 - k).sort(() => Math.random() - 0.5).slice(0, 2)], `오른쪽 끝부터 하나, 둘… 세어요. ${ORD[k - 1]} 번째는 ${row[5 - k]}예요.`); },
+    () => { const n = rnd(13, 30); return Q('수 순서', `${n}, ${n - 1}, ${n - 2}, 다음 수는 무엇일까요?`, '', numOpts(n - 3, 2), `하나씩 작아지는 거꾸로 세기예요. ${n - 2} 다음은 ${josa(n - 3, '이에요')}.`); },
+    () => { const s = new Set(); while (s.size < 3) s.add(rnd(5, 50)); const a = [...s]; const min = Math.min(...a);
+      return Q('수 크기', `가장 작은 수는 무엇일까요? ${a.join(', ')}`, '', [String(min), ...a.filter((x) => x !== min).map(String)], `십의 자리부터 비교해요. 가장 작은 수는 ${josa(min, '이에요')}.`); },
+    () => { const a = rnd(3, 30); const b = a + rnd(2, 4);
+      const mids = []; for (let x = a + 1; x < b; x++) mids.push(x); const ans = pick(mids);
+      return Q('수 순서', `${josa(a, '과')} ${b} 사이에 있는 수는 무엇일까요?`, '', [String(ans), String(a - 1), String(b + 1)], `${a}보다 크고 ${b}보다 작은 수는 ${mids.join(', ')}예요.`); },
+    () => { const a = rnd(2, 5), b = rnd(2, 5), e1 = pick(['🔴', '🍎', '🐶']), e2 = pick(['🔵', '🍌', '🐱']);
+      return Q('모으기', `${e1} ${a}개와 ${e2} ${b}개를 모두 모으면 몇 개일까요?`, `${rep(e1, a)} ${rep(e2, b)}`, numOpts(a + b, 2), `${a} + ${b} = ${a + b}개예요.`); },
+  );
+  MATH[4].push(
+    () => { const a = rnd(3, 9), n = rnd(11, 9 + a); return Q('빈칸 덧셈', `${a} + □ = ${n}, □에 알맞은 수는?`, '', numOpts(n - a, 2), `${n} − ${a} = ${n - a}. 그래서 □는 ${josa(n - a, '이에요')}.`); },
+    () => { const n = rnd(11, 18), b = rnd(n - 9, 9); return Q('빈칸 뺄셈', `${n} − □ = ${n - b}, □에 알맞은 수는?`, '', numOpts(b, 2), `${n}에서 얼마를 빼야 ${n - b}이(가) 될까요? ${n} − ${n - b} = ${josa(b, '이에요')}.`); },
+    () => { const a = rnd(2, 7), b = rnd(2, 7), c = rnd(2, 6); return Q('세 수 덧셈', `${a} + ${b} + ${c} = ?`, '', numOpts(a + b + c, 2), `${a} + ${b} = ${a + b}, ${a + b} + ${c} = ${josa(a + b + c, '이에요')}.`); },
+    () => { const a = rnd(10, 18), b = rnd(2, 8), c = rnd(1, 6); return Q('세 수 계산', `${a} − ${b} + ${c} = ?`, '', numOpts(a - b + c, 2), `앞에서부터 차례로: ${a} − ${b} = ${a - b}, ${a - b} + ${c} = ${josa(a - b + c, '이에요')}.`); },
+    () => { const a = rnd(10, 99); let b = rnd(10, 99); if (Math.random() < 0.2) b = a; const sign = a > b ? '>' : a < b ? '<' : '=';
+      return Q('비교 기호', `${a} ○ ${b}, ○ 안에 알맞은 것은?`, '', [sign, ...['>', '<', '='].filter((x) => x !== sign)], `${a > b ? `${josa(a, '이')} 더 커요` : a < b ? `${josa(b, '이')} 더 커요` : '두 수가 같아요'}. 벌린 입(> <)은 큰 쪽을 향해요.`); },
+    () => { const big = rnd(9, 18), small = rnd(3, big - 2), c1 = pick(['빨간 구슬', '사과', '딱지']), c2 = pick(['파란 구슬', '배', '스티커']);
+      return Q('얼마나 더', `${c1} ${big}개, ${c2} ${small}개가 있어요. ${c1}이(가) 몇 개 더 많을까요?`, '', numOpts(big - small, 2), `차이를 구할 때는 빼기! ${big} − ${small} = ${josa(big - small, '이에요')}.`); },
+    () => { const a = rnd(12, 18), b = rnd(a - 9, 9), thing = pick(['사탕', '쿠키', '딸기']);
+      return Q('문장제', `${thing} ${a}개 중에서 ${b}개를 먹었어요. 남은 ${thing}은(는) 몇 개일까요?`, '🍬', numOpts(a - b, 2), `${a} − ${b} = ${a - b}, ${a - b}개가 남아요.`); },
+    () => { const n = rnd(40, 98); return Q('수 순서', `${n} 다음 수는 무엇일까요?`, '', numOpts(n + 1, 2), `1 큰 수는 다음 수예요. ${n} 다음은 ${josa(n + 1, '이에요')}.`); },
+    () => { const n = rnd(41, 99); return Q('수 순서', `${n}보다 1 작은 수는 무엇일까요?`, '', numOpts(n - 1, 2), `1 작은 수는 바로 앞의 수예요. ${josa(n - 1, '이에요')}.`); },
+    () => { const t = rnd(2, 9) * 10; return Q('몇십', `10개씩 묶음 ${t / 10}개는 얼마일까요?`, rep('🔟', t / 10), uniq(t, [t / 10, t + 10, t - 10]), `10이 ${t / 10}개면 ${josa(t, '이에요')}.`); },
+    () => { const a = rnd(2, 8), b = rnd(2, 9 - Math.min(a, 7)); const e = pick(['🐟', '🐦', '🌸']);
+      return Q('가르기', `${e} ${a + b}마리 중에서 ${a}마리가 왼쪽에 있어요. 오른쪽에는 몇 마리 있을까요?`, rep(e, a + b), numOpts(b, 2), `${a + b}를 ${josa(a, '과')} ${b}로 가를 수 있어요. ${a + b} − ${a} = ${b}`); },
+  );
+  MATH[5].push(
+    () => { const a = rnd(20, 60), b = rnd(10, 30), [thing, ga, u] = pick([['색종이', '가', '장'], ['구슬', '이', '개'], ['스티커', '가', '장']]);
+      return Q('문장제', `${thing}${ga} ${a}${u} 있었는데 ${b}${u}을 더 샀어요. 모두 몇 ${u}일까요?`, '', [String(a + b), String(a + b - 10), String(a + b + 10)], `${a} + ${b} = ${josa(a + b, '이에요')}.`); },
+    () => { const per = rnd(2, 5), g = rnd(3, 6); return Q('곱셈식', '덧셈식을 곱셈식으로 바꾸면 무엇일까요?', Array(g).fill(per).join(' + '), [`${per} × ${g}`, `${per} + ${g}`, `${per} × ${g + 1}`], `같은 수를 여러 번 더하는 것은 곱셈이에요. ${per} × ${g} = ${per * g}`); },
+  );
+  MATH[6].push(
+    () => { const a = rnd(2, 9), b = rnd(2, 9); return Q('곱셈구구', `${a}단: ${a} × ${b} = ?`, '', uniq(a * b, [a * b + a, a * b - a, a * b + 1]), `${a}씩 ${b}번 뛰어 세면 ${josa(a * b, '이에요')}.`); },
+  );
+  MATH[7].push(
+    () => { const a = rnd(2, 9) * 10, b = rnd(2, 9); return Q('곱셈', `${a} × ${b} = ?`, '', uniq(a * b, [a * b + 10, a * b - 10, (a / 10) * b]), `${a / 10} × ${b} = ${(a / 10) * b}에 0을 붙여요. ${a * b}`); },
+  );
+
   /** 문제 하나 고르기. seen = {id: 본 횟수} — 덜 본 문제부터 */
   function makeQuestion(subj, level, seen) {
     let q, id, seenKey;

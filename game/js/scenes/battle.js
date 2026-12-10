@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10c';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10c';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-10c';
-import { chargeBoard } from '../chargepad.js?v=2026-12-10c';
-import { evolveFlow } from './evolve.js?v=2026-12-10c';
-import { VFX } from '../vfx.js?v=2026-12-10c';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10d';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10d';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-10d';
+import { chargeBoard } from '../chargepad.js?v=2026-12-10d';
+import { evolveFlow } from './evolve.js?v=2026-12-10d';
+import { VFX } from '../vfx.js?v=2026-12-10d';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
