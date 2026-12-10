@@ -146,7 +146,7 @@ with sync_playwright() as p:
     finish_result(page)
 
     # ---- 마스터즈 8강 → 결승 ----
-    page.evaluate('''(() => { const S = __T.S(); S.prog.league = { cls: 'master', rank: 8, wins: 0 }; __T.save(); __T.go('adventure'); })()''')
+    page.evaluate('''(() => { const S = __T.S(); S.prog.league = { cls: 'master', rank: 8, wins: 0 }; S.team.forEach((id) => { S.mons[id].lv = 85; S.mons[id].exp = 0; }); __T.save(); /* 마스터즈 72·76·80 (2026-12-10) */ __T.go('adventure'); })()''')
     page.wait_for_selector('.scene.adventure')
     shot(page, 'f12-masters')
     for rnd, who in enumerate(['성호', '난천', '단델']):

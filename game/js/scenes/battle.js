@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10f';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10f';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-10f';
-import { chargeBoard } from '../chargepad.js?v=2026-12-10f';
-import { evolveFlow } from './evolve.js?v=2026-12-10f';
-import { VFX } from '../vfx.js?v=2026-12-10f';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10g';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10g';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-10g';
+import { chargeBoard } from '../chargepad.js?v=2026-12-10g';
+import { evolveFlow } from './evolve.js?v=2026-12-10g';
+import { VFX } from '../vfx.js?v=2026-12-10g';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -165,7 +165,7 @@ export default function battle(root, { go, S, app, params }) {
   // ---------- 팁 (js/tips.js) ----------
   const Tips = MBB.Tips;
   const lostBefore = Tips.losses(S, opp);
-  const tipAct = { practice: ['연습 배틀', () => go('battle', { opp: P.practiceOpponent(S, Store.rng('opp')) })], team: ['내 포켓몬', () => go('team', { back: { name: 'battle', params } })], catch: ['뽑으러 가기', () => go('catch')], center: ['🏥 포켓몬 센터', toCenter] };
+  const tipAct = { practice: ['연습 배틀', () => go('battle', { opp: P.practiceOpponent(S, Store.rng('opp')) })], team: ['내 포켓몬', () => go('team', { back: { name: 'battle', params } })], catch: ['뽑으러 가기', () => go('catch')], quiz: ['✏️ 퀴즈 풀러 가기', () => go('quiz')], center: ['🏥 포켓몬 센터', toCenter] };
   // 소개 화면 팁 (2026-12-07): 한 줄 + 📖 모두 보기 (규칙이 있으면 자리가 좁아 다 못 보여 줬음)
   const introTips = (tips) => h('div', { class: 'tipbox intro-tip' },
     h('div', { class: 'tiphead' }, h('b', {}, '💡 이기는 팁'), h('button', { class: 'btn small blue', onclick: () => {

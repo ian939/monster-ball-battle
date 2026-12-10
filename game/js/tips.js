@@ -32,7 +32,9 @@
     const aceTypes = MBB.MONS[ace.id].t;
     const avg = party.length ? Math.round(party.reduce((a, id) => a + S.mons[id].lv, 0) / party.length) : 5;
     // 1) 레벨
-    if (avg < ace.lv - 2) out.push({ ic: '📈', text: `내 팀은 Lv${avg}, 상대 대장은 Lv${ace.lv}이에요. 연습 배틀이나 🍬 사탕으로 레벨을 올려 봐요!`, act: 'practice' });
+    // 마스터즈(2026-12-10 많이 어려워짐): 퀴즈 → ⭐ 스탬프 → 🍬 사탕으로 레벨 올리기 안내
+    if (avg < ace.lv - 2 && opp.kind === 'master') out.push({ ic: '✏️', text: `내 팀은 Lv${avg}, ${opp.n}의 대장은 Lv${ace.lv}! 퀴즈를 풀어 ⭐ 스탬프판을 채우면 🍬 사탕 30개. 사탕으로 레벨을 올리고 다시 도전해요!`, act: 'quiz' });
+    else if (avg < ace.lv - 2) out.push({ ic: '📈', text: `내 팀은 Lv${avg}, 상대 대장은 Lv${ace.lv}이에요. 연습 배틀이나 🍬 사탕으로 레벨을 올려 봐요!`, act: 'practice' });
     // 2) 잘 듣는 타입
     const good = Object.keys(MBB.TYPES).filter((t) => MBB.typeMult(t, aceTypes) >= 2);
     const inTeam = party.filter((id) => goodTypesOf(id, S.mons[id].lv, aceTypes).length);

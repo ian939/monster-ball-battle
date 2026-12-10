@@ -117,6 +117,8 @@ function pickTeam(S) {
 
 // ✏️ 퀴즈 사탕 (2026-12-10): 배틀 1번마다 퀴즈 QR판. 한 판 = 사탕 1~2 + 맞힌 ⭐ (스탬프 30개 = 사탕 30 → ⭐ 1개 ≈ 사탕 1)
 const QR = Number(process.env.QR || 0);
+const MQR = Number(process.env.MQR || process.env.QR || 0); // 마스터즈 동안 배틀당 퀴즈 판 수
+const mq = {}, winAt = {}, mStart = {};
 const QHIT = Number(process.env.QHIT || 0.85); // 한 문제 맞힐 확률
 function quizRound(S, rng) {
   let c = 0;
@@ -133,7 +135,8 @@ for (let run = 0; run < RUNS; run++) {
   const tried = new Set();
   while (P.phase(S) !== 'champion' && battles < 600) {
     if (rng() < PULL) pull(S, rng);
-    for (let q = QR; q > 0; q--) if (q >= 1 || rng() < q) quizRound(S, rng);
+    const qr = P.phase(S) === 'master' ? MQR : QR; // 마스터즈에서 막히면 퀴즈를 더 풀어요
+    for (let q = qr; q > 0; q--) if (q >= 1 || rng() < q) { quizRound(S, rng); if (P.phase(S) === 'master') mq[run] = (mq[run] || 0) + 1; }
     pickTeam(S);
     let opp;
     if (retry) { opp = P.practiceOpponent(S, rng); retry = false; }
@@ -151,6 +154,7 @@ for (let run = 0; run < RUNS; run++) {
       firstTry[key][`done${run}`] = 1; firstTry[key].n++; if (res === 'win') firstTry[key].w++;
     }
     if (opp.kind === 'practice') continue;
+    if (opp.kind === 'master') { if (mStart[run] == null) mStart[run] = battles; if (res === 'win') (winAt[key] = winAt[key] || []).push(battles - battlesTo[key][battlesTo[key].length - 1]); }
     if (res === 'win') P.onWin(S, opp, rng); else { P.onLose(S, opp, rng); retry = true; }
   }
   totals.push(battles);
@@ -164,4 +168,7 @@ for (const k of Object.keys(firstTry)) {
 }
 totals.sort((a, b) => a - b);
 console.log(`챔피언까지 배틀 수: 평균 ${avg(totals)}, 중앙 ${totals[RUNS >> 1]}, 90% ${totals[Math.floor(RUNS * 0.9)]}, 못 끝냄 ${totals.filter((t) => t >= 600).length}`);
+const mb = totals.map((t, r) => t - (mStart[r] || t));
+for (const k of Object.keys(winAt)) console.log(`${k}: 첫 도전부터 이길 때까지 배틀 평균 ${avg(winAt[k])} (최대 ${Math.max(...winAt[k])})`);
+console.log(`마스터즈 전체: 배틀 평균 ${avg(mb)}, 퀴즈 평균 ${avg(Object.values(mq).concat([0]))}판 (90% ${Object.values(mq).sort((a,b)=>a-b)[Math.floor(RUNS*0.9)] || 0}판)`);
 console.log('필살기 쓴 횟수', JSON.stringify(powerUse));

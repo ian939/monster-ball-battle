@@ -86,7 +86,8 @@
     if (ph === 'master' || ph === 'champion') {
       if (ph === 'champion') {
         const d = MBB.DEFENDERS[Math.floor(rng() * MBB.DEFENDERS.length)];
-        return { kind: 'defense', n: d.n, sprite: d.sprite, team: team(d.team, 60 + Math.min(6, p.defenses)), acc: [0.86, 0.95], ai: 3,
+        // 방어전: 단델(80)을 이긴 뒤라 72부터 (2026-12-10)
+        return { kind: 'defense', n: d.n, sprite: d.sprite, team: team(d.team, 72 + Math.min(8, p.defenses)), acc: [0.86, 0.95], ai: 3,
           stage: 'master', party: 6, hi: '새 챔피언, 실력을 보여 줘!', bye: '역시 챔피언이야!', bg: 'stadium' };
       }
       const m = MBB.MASTERS[p.master];
@@ -157,7 +158,7 @@
       p.league.rank = Math.min(MBB.LEAGUE.hyper.start, p.league.rank + 3 + Math.floor(rng() * 3));
       res.rankTo = p.league.rank;
     }
-    if (opp.kind === 'master') p.master = 0; // 토너먼트는 처음부터 다시
+    // 마스터즈: 진 라운드부터 다시 (2026-12-10 — 많이 어려워진 대신 처음으로 돌아가지 않음)
     return res;
   }
 
