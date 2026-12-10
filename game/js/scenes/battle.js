@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10b';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10b';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-10b';
-import { chargeBoard } from '../chargepad.js?v=2026-12-10b';
-import { evolveFlow } from './evolve.js?v=2026-12-10b';
-import { VFX } from '../vfx.js?v=2026-12-10b';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10c';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10c';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-10c';
+import { chargeBoard } from '../chargepad.js?v=2026-12-10c';
+import { evolveFlow } from './evolve.js?v=2026-12-10c';
+import { VFX } from '../vfx.js?v=2026-12-10c';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -149,8 +149,15 @@ export default function battle(root, { go, S, app, params }) {
     setTimeout(() => d.remove(), 1500 * speed());
   }
   function anim(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); return wait(ms * speed()); }
+  // 튀어 오르는 글자: 동시에 여러 개(메가 1.3배·등장 1.3배·효과 굉장 …)면 겹치지 않게 빈 줄에 차례로 (2026-12-10 사용자 요청)
+  const POP_LANES = [8, 23, 38, 53, 68]; // 필드 높이 % (위에서부터)
+  const popLane = POP_LANES.map(() => 0); // 줄마다 비는 시각
   function pop(text, cls) {
-    const p = h('div', { class: `pop ${cls || ''}` }, text);
+    const now = Date.now();
+    let i = popLane.findIndex((t) => t <= now);
+    if (i < 0) i = popLane.indexOf(Math.min(...popLane)); // 다 차 있으면 가장 먼저 비는 줄
+    popLane[i] = now + 1300;
+    const p = h('div', { class: `pop ${cls || ''}`, style: { top: `${POP_LANES[i]}%` } }, text);
     fx.append(p);
     setTimeout(() => p.remove(), 1400);
   }
@@ -200,7 +207,7 @@ export default function battle(root, { go, S, app, params }) {
     app.sfx('coin');
     B = Bt.create({ player: party.map((id) => ({ id, lv: S.mons[id].lv, hp: practice ? undefined : Ctr.hp(S, id) })), enemy: opp.team, acc: opp.acc, ai: opp.ai, seed: `${S.seed}:b${S.stats.battles}:${Date.now() % 1e6}` });
     root.firstChild.classList.remove('intro-mode');
-    window.__battle = { B, opp, vfx, meImg, foeImg };
+    window.__battle = { B, opp, vfx, meImg, foeImg, pop };
     if (opp.rule) field.append(h('div', { class: 'rulechip' }, `${opp.rule.ic} ${opp.rule.n}: ${P.ruleText(S, opp.rule)}`));
     ctl.replaceChildren();
     trainerImg.classList.add('leave');

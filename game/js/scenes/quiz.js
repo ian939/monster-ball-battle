@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-10b';
+import { h, bgStyle, resources, wait } from '../ui.js?v=2026-12-10c';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];

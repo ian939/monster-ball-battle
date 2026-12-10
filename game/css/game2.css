@@ -799,3 +799,7 @@ button.mrow:active { border-color: var(--yellow); }
 .megab { position: absolute; right: 3%; bottom: 3%; z-index: 1; width: 24%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
   border-radius: 50%; background: #0c2a3a; border: 2px solid #6fe3ff; font-size: 14cqw; line-height: 1; pointer-events: none; box-shadow: 0 0 6px #48c8ff88; }
 .tslot .megab { width: 16%; font-size: 9cqw; bottom: 16%; }
+/* 튀어 오르는 글자가 줄(15%)마다 쌓이므로 한 줄 높이 안에 들어가게 (2026-12-10) */
+.field .pop { font-size: clamp(24px, 5.2vh, 38px); line-height: 1.1; }
+.field .pop.super { font-size: clamp(22px, 4.6vh, 32px); }
+.field .pop.finisher { font-size: clamp(28px, 6.4vh, 48px); }
