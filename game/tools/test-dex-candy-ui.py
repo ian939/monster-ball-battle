@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page = b.new_page(viewport={'width': 1024, 'height': 690}, has_touch=True)
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(URL)
-    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, candy: 7, mons: {4: {lv: 14, exp: 0}}, team: [4], dex: {4: {n: 1, first: "x"}, 1: {n: 1, first: "x"}}}))')
+    page.evaluate('localStorage.clear(); localStorage.setItem("mbb.save", JSON.stringify({starter: true, candy: 7, mons: {4: {lv: 20, exp: 0}}, team: [4], dex: {4: {n: 1, first: "x"}, 1: {n: 1, first: "x"}}}))')
     page.reload(); page.wait_for_selector('.scene.home')
     page.evaluate('__T.go("dex")'); page.wait_for_selector('.scene.dex')
     page.locator('.dex-cell.seen').nth(0).click(); page.wait_for_selector('.dex-modal')

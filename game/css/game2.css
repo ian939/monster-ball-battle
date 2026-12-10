@@ -578,7 +578,7 @@
 .sc-name { font-size: clamp(15px, 2.5vh, 20px); line-height: 1.1; }
 .sc-info { gap: 0; }
 /* 스탬프판이 한 화면에 (칸 높이를 화면 높이에 맞춤 — 넓은 화면에서 칸이 커져 과학 줄이 잘렸음) */
-.qz-board { gap: clamp(6px, 1.2vh, 12px); }
+.qz-board { gap: clamp(4px, 0.9vh, 12px); }
 .qz-board h2 { font-size: clamp(24px, 4vh, 32px); }
 .qz-brow { padding: 4px 12px; }
 .qz-slots i { aspect-ratio: auto; height: clamp(18px, calc((var(--vh) - 380px) / 8), 44px); font-size: clamp(12px, 2vh, 18px); }
@@ -804,3 +804,8 @@ button.mrow:active { border-color: var(--yellow); }
 .field .pop.super { font-size: clamp(22px, 4.6vh, 32px); }
 .field .pop.finisher { font-size: clamp(28px, 6.4vh, 48px); }
 .qz-togo { display: block; white-space: nowrap; color: #ffd27a; } /* 스탬프판: 🍬 사탕까지 남은 칸 (2026-12-10) */
+/* 🍬 스탬프판 사탕: 눌러서 받기 (2026-12-10) */
+.btn.qz-claim { min-height: 44px; height: 44px; min-width: 140px; font-size: 17px; padding: 2px 8px; white-space: nowrap; animation: qzClaim 1s ease-in-out infinite; }
+@keyframes qzClaim { 50% { transform: scale(1.07); } }
+.btn.has-gift { position: relative; }
+.btn .gift-dot { position: absolute; top: -10px; right: -8px; background: #e23; color: #fff; font-size: 15px; border-radius: 12px; padding: 2px 7px; box-shadow: 0 2px 4px #0006; pointer-events: none; }

@@ -8,7 +8,7 @@
   // expFor 10 이면 늘 관장보다 5레벨 낮게 도착해서 20 으로 (sim-battle.js 로 맞춤, 2026-12-05)
   const need = (lv) => Math.round(lv * (10 + lv * 0.5));
   const expFor = (enemyLv) => 20 * enemyLv;
-  const CANDY_EXP = 40;
+  const CANDY_EXP = 60; // 2026-12-10: 40 → 60 (Lv40 에서 사탕 20개 = 1레벨, need(40)=1200)
 
   // 그 레벨에서 쓸 수 있는 기술 id
   const movesAt = (id, lv) => MBB.MONS[id].mv.filter(([, at]) => lv >= at).map(([m]) => m);

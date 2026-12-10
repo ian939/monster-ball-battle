@@ -174,17 +174,17 @@
     return { total: t, boards: Math.floor(t / BOARD), cur: t % BOARD };
   }
 
-  // 🍬 다 채운 스탬프판 사탕 주기: 과목마다 몇 장째까지 줬는지 Q.paid 에 적어 두고, 새로 완성한 장마다 BOARD_CANDY.
-  //    (이 규칙이 생기기 전에 완성한 장도 한 번 받는다) → [{ k, boards, candy }]
-  function payBoards(S) {
-    const Q = state(S), got = [];
+  // 🍬 다 채운 스탬프판 사탕: 과목마다 몇 장째까지 받았는지 Q.paid. 자동으로 들어오지 않고 스탬프판에서 🍬 를 눌러 받는다
+  //    (2026-12-10 사용자 요청 "클릭해서 수확"). 이 규칙 전에 완성한 장도 받을 수 있다
+  const unclaimed = (Q, k) => Math.max(0, Math.floor((Q.stamps[k] || 0) / BOARD) - ((Q.paid || {})[k] || 0));
+  function claimBoard(S, k) {
+    const Q = state(S), n = unclaimed(Q, k);
+    if (!n) return 0;
     Q.paid = Q.paid || {};
-    for (const k of KEYS) {
-      const b = Math.floor((Q.stamps[k] || 0) / BOARD), p = Q.paid[k] || 0;
-      if (b > p) { const candy = (b - p) * BOARD_CANDY; S.candy = (S.candy || 0) + candy; Q.paid[k] = b; got.push({ k, boards: b - p, candy }); }
-    }
-    return got;
+    Q.paid[k] = (Q.paid[k] || 0) + n;
+    S.candy = (S.candy || 0) + n * BOARD_CANDY;
+    return n * BOARD_CANDY;
   }
 
-  MBB.Quiz = { BOARD_CANDY, payBoards, READ_SHARE, READ_TAGS, SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, ROUND_CANDY, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool, locked, markRound };
+  MBB.Quiz = { BOARD_CANDY, unclaimed, claimBoard, READ_SHARE, READ_TAGS, SUBJ, KEYS, STAGES, ROUND, CLEAR, TEST_START, MAX_STAGE, ROUND_COINS, ROUND_CANDY, CLEAR_COINS, ROUNDS_PER_DAY, BOARD, state, importOld, stageOf, question, newStair, stairAnswer, place, answer, roundsLeft, roundEnd, board, pool, locked, markRound };
 })();

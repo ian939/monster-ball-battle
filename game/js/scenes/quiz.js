@@ -1,6 +1,6 @@
 // 퀴즈 화면 — 진행 규칙은 js/quizcore.js (퀴즈 앱과 같음).
 // 코인은 판이 끝날 때만 (문제 푸는 동안엔 코인을 숨기고 ⭐ 스탬프만 보여 준다 — 2026-12-05 사용자 결정)
-import { h, bgStyle, resources, wait, toast } from '../ui.js?v=2026-12-10e';
+import { h, bgStyle, resources, wait, toast } from '../ui.js?v=2026-12-10f';
 const MBB = window.MBB;
 
 const PRAISE = ['딩동댕!', '정답이에요!', '우와, 맞았어요!', '최고예요!', '척척박사!'];
@@ -36,21 +36,12 @@ export default function quiz(root, { go, S, app }) {
   const lockedToast = (k) => app.toast(`${Qz.SUBJ[k].n}은(는) 이번에 했어요! ${others(k)}을(를) 한 번씩 하면 다시 할 수 있어요.`, 3000);
 
   // ---------- 1. 과목 고르기 ----------
-  // 🍬 스탬프판 완성 선물 (2026-12-10): 한 장(30칸) 다 채우면 사탕 30개
-  function boardGift() {
-    const got = Qz.payBoards(S);
-    if (!got.length) return;
-    Store.save();
-    app.sfx('fanfare');
-    got.forEach((g, i) => setTimeout(() => toast(`🎉 ${Qz.SUBJ[g.k].n} 스탬프판 완성${g.boards > 1 ? ` ${g.boards}장` : ''}! 🍬 사탕 ${g.candy}개!`, 3000), i * 600));
-    if (resBox.firstChild) showRes(true);
-    window.__quiz = Object.assign(window.__quiz || {}, { gift: got });
-  }
+  // 🍬 스탬프판 완성 (2026-12-10): 한 장(30칸) 다 채우면 사탕 30개 — 스탬프판에서 🍬 를 눌러 받는다
+  const anyGift = () => Qz.KEYS.some((k) => Qz.unclaimed(Q, k) > 0);
 
   function menu() {
     session = null;
     showRes(true);
-    setTimeout(boardGift, 300); // 이 규칙 전에 다 채운 판도 여기서 한 번
     const anyBase = Qz.KEYS.some((k) => Q.subj[k].base);
     const l = left();
     body.replaceChildren(
@@ -64,10 +55,10 @@ export default function quiz(root, { go, S, app }) {
       })),
       h('div', { class: 'row qz-row' },
         anyBase ? h('button', { class: 'btn big blue', onclick: () => start('mix', null) }, '🌈 골고루 퀴즈') : null,
-        h('button', { class: 'btn big gold', onclick: stampBoard }, '⭐ 스탬프판'),
+        h('button', { class: `btn big gold ${anyGift() ? 'has-gift' : ''}`, onclick: stampBoard }, '⭐ 스탬프판', anyGift() ? h('span', { class: 'gift-dot' }, '🍬!') : null),
         !Qz.KEYS.every((k) => Q.subj[k].base) ? h('button', { class: 'btn big ghost', onclick: () => testIntro(Qz.KEYS.filter((k) => !Q.subj[k].base)) }, '🔍 남은 과목 알아보기') : null),
       rotate() ? h('div', { class: 'qz-cycle' }, '이번 바퀴: ', ...Qz.KEYS.map((k) => h('span', { class: Q.cycle.includes(k) ? 'on' : '' }, `${Q.cycle.includes(k) ? '✅' : '⬜'} ${Qz.SUBJ[k].n}`)),
-        h('small', {}, ' — 네 과목을 한 번씩 하면 다시 처음부터')) : null,
+        h('small', {}, ' — 네 과목을 한 번씩 하면 다시 처음부터')) : '', // null 은 replaceChildren 에서 "null" 글자로 찍힘
       h('div', { class: 'qz-note' },
         h('div', {}, '10문제를 끝까지 풀면 코인을 받아요: 10개 🪙4 · 8~9개 🪙3 · 6~7개 🪙2 · 그 밖 🪙1 · 레벨 처음 통과 🪙+3'),
         h('div', { class: 'qz-dayleft' }, l === Infinity ? '오늘은 판 제한이 없어요' : l > 0 ? `오늘 코인 받는 판이 ${l}번 남았어요` : '오늘 코인 판은 다 했어요! 지금부터는 연습판 (⭐ 스탬프는 계속 모여요)')));
@@ -82,11 +73,22 @@ export default function quiz(root, { go, S, app }) {
       ...Qz.KEYS.map((k) => {
         const s = Qz.SUBJ[k], b = Qz.board(Q, k);
         return h('div', { class: 'qz-brow', style: { '--sc': s.c } },
-          h('div', { class: 'qz-bname' }, h('b', {}, `${s.ic} ${s.n}`), h('span', {}, `완성 ${b.boards}장`), h('span', { class: 'qz-togo' }, `🍬까지 ${Qz.BOARD - b.cur}개`), b.boards ? h('span', { class: 'qz-medals' }, '🏅'.repeat(Math.min(b.boards, 6))) : null),
+          h('div', { class: 'qz-bname' }, h('b', {}, `${s.ic} ${s.n}`),
+            // 받을 사탕이 있으면 '완성 N장' 자리에 받기 버튼 (줄 높이가 그대로라 화면 밖으로 안 밀림)
+            ...(Qz.unclaimed(Q, k) ? [h('button', { class: 'btn small gold qz-claim', onclick: () => claim(k) }, `🍬 ${Qz.unclaimed(Q, k) * Qz.BOARD_CANDY}개 받기!`)]
+              : [h('span', {}, `완성 ${b.boards}장 `, b.boards ? h('span', { class: 'qz-medals' }, '🏅'.repeat(Math.min(b.boards, 3))) : null), h('span', { class: 'qz-togo' }, `🍬까지 ${Qz.BOARD - b.cur}개`)])),
           h('div', { class: 'qz-slots' }, Array.from({ length: Qz.BOARD }, (_, i) => h('i', { class: i < b.cur ? 'on' : '' }, i < b.cur ? '⭐' : ''))));
       }),
       h('button', { class: 'btn big ghost', onclick: menu }, '돌아가기')));
-    window.__quiz = { board: true };
+    window.__quiz = { board: true, claim };
+  }
+  function claim(k) {
+    const n = Qz.claimBoard(S, k);
+    if (!n) return;
+    Store.save();
+    app.sfx('fanfare');
+    toast(`🍬 사탕 ${n}개를 받았어요! 지금 사탕 ${S.candy}개`, 2600);
+    stampBoard();
   }
 
   // ---------- 2. 레벨 고르기 ----------
@@ -195,7 +197,8 @@ export default function quiz(root, { go, S, app }) {
     session.stamps += r.stamps;
     session.results.push(r.ok);
     Store.save();
-    if (r.stamps) boardGift();
+    // 30번째 ⭐: 판 완성 알림만 (사탕은 스탬프판에서 눌러 받기)
+    if (r.stamps && Math.floor(Q.stamps[q.subj] / Qz.BOARD) > Math.floor((Q.stamps[q.subj] - r.stamps) / Qz.BOARD)) { app.sfx('fanfare'); toast(`🎉 ${Qz.SUBJ[q.subj].n} 스탬프판 완성! ⭐ 스탬프판에서 🍬 사탕을 받아요!`, 3200); }
     btns.forEach((b, j) => {
       if (j === q.answer) { b.classList.add('right'); b.append(h('b', { class: 'qz-mark' }, '⭕')); }
       else if (j === i) { b.classList.add('wrong'); b.append(h('b', { class: 'qz-mark' }, '❌')); }

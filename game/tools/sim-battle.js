@@ -115,6 +115,14 @@ function pickTeam(S) {
   while (S.candy >= 5) { const id = S.team[S.candy % Math.min(3, S.team.length)]; Gr.feedCandy(S, id, 5); }
 }
 
+// ✏️ 퀴즈 사탕 (2026-12-10): 배틀 1번마다 퀴즈 QR판. 한 판 = 사탕 1~2 + 맞힌 ⭐ (스탬프 30개 = 사탕 30 → ⭐ 1개 ≈ 사탕 1)
+const QR = Number(process.env.QR || 0);
+const QHIT = Number(process.env.QHIT || 0.85); // 한 문제 맞힐 확률
+function quizRound(S, rng) {
+  let c = 0;
+  for (let i = 0; i < 10; i++) if (rng() < QHIT) c++;
+  S.candy += (c >= 8 ? 2 : 1) + c;
+}
 const firstTry = {}, lvAt = {}, battlesTo = {};
 let totals = [];
 for (let run = 0; run < RUNS; run++) {
@@ -125,6 +133,7 @@ for (let run = 0; run < RUNS; run++) {
   const tried = new Set();
   while (P.phase(S) !== 'champion' && battles < 600) {
     if (rng() < PULL) pull(S, rng);
+    for (let q = QR; q > 0; q--) if (q >= 1 || rng() < q) quizRound(S, rng);
     pickTeam(S);
     let opp;
     if (retry) { opp = P.practiceOpponent(S, rng); retry = false; }
@@ -147,7 +156,7 @@ for (let run = 0; run < RUNS; run++) {
   totals.push(battles);
 }
 const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(0);
-console.log(`틀리는 비율 ${MISS}, 힌트 ${HINT}, 판마다 뽑기 ${PULL}, ${RUNS}번`);
+console.log(`사탕 1개 = 경험치 ${Gr.CANDY_EXP}, 배틀당 퀴즈 ${QR}판 · 틀리는 비율 ${MISS}, 힌트 ${HINT}, 판마다 뽑기 ${PULL}, ${RUNS}번`);
 console.log('상대'.padEnd(12), '첫 도전 승률', ' 팀 평균Lv', ' 몇 번째 배틀');
 for (const k of Object.keys(firstTry)) {
   const f = firstTry[k];
