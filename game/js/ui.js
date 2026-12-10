@@ -177,3 +177,5 @@ export function megaLine(id) {
   return h('div', { class: 'mega-line' }, h('b', {}, '💎 메가진화할 수 있어요!'),
     h('div', { class: 'mega-forms' }, forms.map((f) => h('span', { class: 'mega-f' }, h('img', { src: spriteSrc(f.f, 'still'), alt: '' }), f.n))));
 }
+// 💎 메가진화 배지 (2026-12-10 사용자 요청): 도감·내 포켓몬 칸 모서리에 (그림을 덮지 않게)
+export const megaBadge = (id) => ((MBB.MEGA || {})[id] ? h('span', { class: 'megab', title: '메가진화할 수 있어요' }, '💎') : null);

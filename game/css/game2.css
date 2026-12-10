@@ -794,3 +794,8 @@ button.mrow:active { border-color: var(--yellow); }
 .help-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .help-body > .hgrid { grid-template-rows: none; grid-auto-rows: minmax(min-content, 1fr); }
 .help-body .hcard { overflow: visible; }
+/* 💎 메가진화 배지: 칸 모서리, 칸 크기에 맞춰 (도감·내 포켓몬 = 오른쪽 아래, 팀 칸 = 오른쪽 아래 HP 줄 위) */
+.dex-cell, .mcell, .tslot { container-type: inline-size; }
+.megab { position: absolute; right: 3%; bottom: 3%; z-index: 1; width: 24%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: #0c2a3a; border: 2px solid #6fe3ff; font-size: 14cqw; line-height: 1; pointer-events: none; box-shadow: 0 0 6px #48c8ff88; }
+.tslot .megab { width: 16%; font-size: 9cqw; bottom: 16%; }

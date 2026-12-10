@@ -1,7 +1,7 @@
 // 내 포켓몬: 팀 꾸리기·사탕·진화·기술 수첩 (plan §8). params.back = { name, params } 돌아갈 곳
-import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter, megaLine } from '../ui.js?v=2026-12-10a';
-import { wordView, moveSrc } from '../spellpad.js?v=2026-12-10a';
-import { evolveFlow } from './evolve.js?v=2026-12-10a';
+import { h, bgStyle, spriteSrc, typeChip, stars, modal, toast, filterBar, passFilter, megaLine, megaBadge } from '../ui.js?v=2026-12-10b';
+import { wordView, moveSrc } from '../spellpad.js?v=2026-12-10b';
+import { evolveFlow } from './evolve.js?v=2026-12-10b';
 const MBB = window.MBB;
 
 export default function team(root, { go, S, app, params }) {
@@ -20,7 +20,7 @@ export default function team(root, { go, S, app, params }) {
       const tag = i < 3 ? '체육관' : i < 4 ? '리그' : '마스터';
       return h('button', { class: `tslot ${id ? '' : 'empty'} ${i < 3 ? 't3' : i < 4 ? 't4' : 't6'}`, onclick: () => id && detail(id) },
         h('span', { class: 'tno' }, `${i + 1}`), h('span', { class: 'ttag' }, tag),
-        id ? [h('img', { src: spriteSrc(id, 'front'), alt: '' }), h('div', { class: 'tn' }, `${MBB.MONS[id].n}`), h('div', { class: 'tl' }, `Lv${S.mons[id].lv}`),
+        id ? [h('img', { src: spriteSrc(id, 'front'), alt: '' }), h('div', { class: 'tn' }, `${MBB.MONS[id].n}`), h('div', { class: 'tl' }, `Lv${S.mons[id].lv}`), megaBadge(id),
           h('div', { class: `t-hp ${MBB.Center.fainted(S, id) ? 'down' : ''}` }, h('i', { style: { width: `${(MBB.Center.hp(S, id) / MBB.Center.maxHp(S, id)) * 100}%` } }))] : h('div', { class: 'tn muted' }, '비어 있어요'));
     }));
     const st = fb.st;
@@ -29,7 +29,7 @@ export default function team(root, { go, S, app, params }) {
     countEl.textContent = `${ids.length}마리`;
     grid.replaceChildren(...ids.map((id) => h('button', { class: `mcell ${S.team.includes(id) ? 'in' : ''}`, onclick: () => detail(id) },
       h('img', { src: spriteSrc(id, 'still'), alt: '', loading: 'lazy' }), h('span', { class: 'ml' }, `Lv${S.mons[id].lv}`),
-      Gr.evoOptions(id, S.mons[id]).length ? h('span', { class: 'evob' }, '✨') : null)));
+      Gr.evoOptions(id, S.mons[id]).length ? h('span', { class: 'evob' }, '✨') : null, megaBadge(id))));
   }
 
   function detail(id) {

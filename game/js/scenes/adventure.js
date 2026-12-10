@@ -1,5 +1,5 @@
 // 모험 지도: 체육관 길 → 월드 챔피언십 → 마스터즈 에이트 (plan §7)
-import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-10a';
+import { h, bgStyle, spriteSrc, typeChip } from '../ui.js?v=2026-12-10b';
 const MBB = window.MBB;
 
 export default function adventure(root, { go, S }) {

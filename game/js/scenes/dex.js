@@ -1,6 +1,6 @@
 // 도감 (plan §8)
-import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, GRADE_NAME, filterBar, passFilter, megaLine } from '../ui.js?v=2026-12-10a';
-import { evolveFlow } from './evolve.js?v=2026-12-10a';
+import { h, bgStyle, sprite, stars, typeChip, modal, toast, GRADE_COL, GRADE_NAME, filterBar, passFilter, megaLine, megaBadge } from '../ui.js?v=2026-12-10b';
+import { evolveFlow } from './evolve.js?v=2026-12-10b';
 const MBB = window.MBB;
 
 export default function dex(root, { go, S, app }) {
@@ -21,7 +21,8 @@ export default function dex(root, { go, S, app }) {
       const d = S.dex[id];
       return h('button', { class: `dex-cell ${d ? 'seen' : ''}`, style: d ? { borderBottomColor: GRADE_COL[m.g] } : null, onclick: () => d && detail(id) },
         h('span', { class: 'dex-no' }, String(id)),
-        d ? h('img', { class: 'spr', src: `assets/sprites/${id}.png`, loading: 'lazy', alt: '' }) : h('span', { class: 'q' }, '?'));
+        d ? h('img', { class: 'spr', src: `assets/sprites/${id}.png`, loading: 'lazy', alt: '' }) : h('span', { class: 'q' }, '?'),
+        d ? megaBadge(id) : null);
     }));
   }
 
