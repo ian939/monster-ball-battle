@@ -1,10 +1,10 @@
 // 배틀 화면 (plan §6). params: { opp }  — opp 는 MBB.Progress 가 만든 상대
-import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-10g';
-import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-10g';
-import { sentenceBoard } from '../sentpad.js?v=2026-12-10g';
-import { chargeBoard } from '../chargepad.js?v=2026-12-10g';
-import { evolveFlow } from './evolve.js?v=2026-12-10g';
-import { VFX } from '../vfx.js?v=2026-12-10g';
+import { h, bgStyle, spriteSrc, typeChip, wait, toast, stars, modal } from '../ui.js?v=2026-12-11a';
+import { spellBoard, finisherBoard, speed } from '../spellpad.js?v=2026-12-11a';
+import { sentenceBoard } from '../sentpad.js?v=2026-12-11a';
+import { chargeBoard } from '../chargepad.js?v=2026-12-11a';
+import { evolveFlow } from './evolve.js?v=2026-12-11a';
+import { VFX } from '../vfx.js?v=2026-12-11a';
 const MBB = window.MBB;
 
 export default function battle(root, { go, S, app, params }) {
@@ -318,7 +318,8 @@ export default function battle(root, { go, S, app, params }) {
       full ? h('button', { class: 'btn red finbtn', onclick: () => pickPower(moves) }, '✨ 필살기!') : null,
       hintBtn,
       chargeMode ? null : h('button', { class: 'btn small ghost', onclick: () => pad.reset() }, '↩ 처음부터'),
-      h('button', { class: `btn small ${canSwap && !quiz ? 'ghost' : 'off'}`, onclick: () => canSwap && !quiz && pickSwap(false) }, '🔁 교체'),
+      // 2026-12-11: 상성 퀴즈 차례에도 교체 가능(바꾸면 퀴즈는 넘어감), 못 바꿀 땐 이유를 알려 줌
+      h('button', { class: `btn small ${canSwap ? 'ghost' : 'off'}`, onclick: () => (canSwap ? pickSwap(false) : toast('바꿀 수 있는 포켓몬이 없어요! 다른 포켓몬이 모두 쓰러졌거나 같이 오지 않았어요.', 2600)) }, '🔁 교체'),
       opp.kind === 'practice' ? h('button', { class: 'btn small ghost', onclick: () => go('adventure') }, '그만하기') : null);
     ctl.replaceChildren(h('div', { class: 'menu spell' }, pad.el, side));
     root.firstChild.classList.add('spell-mode');
@@ -561,6 +562,9 @@ export default function battle(root, { go, S, app, params }) {
 
   // 교체 고르기. forced = 쓰러져서 꼭 골라야 함
   function pickSwap(forced) {
+    // 상성 퀴즈 차례에 교체를 열면 퀴즈는 잠시 내려놓음 — 취소하면 다시 퀴즈로
+    const wasQuiz = !forced && B.quizNow;
+    if (wasQuiz) B.quizNow = false;
     return new Promise((res) => {
       msg.textContent = forced ? '다음 포켓몬을 골라요! 나오자마자 첫 공격 1.3배!' : '누구로 바꿀까? 새로 나온 포켓몬은 첫 공격 1.3배!';
       const list = B.p.map((m, i) => h('button', {
@@ -574,7 +578,7 @@ export default function battle(root, { go, S, app, params }) {
           res(i);
         },
       }, h('img', { src: spriteSrc(mSpr(m), 'still'), alt: '' }), h('div', {}, h('b', {}, mName(m)), h('div', {}, `Lv${m.lv} · HP ${m.hp}/${m.max}`))));
-      ctl.replaceChildren(h('div', { class: 'swaps' }, list, forced ? null : h('button', { class: 'btn ghost', onclick: () => menu() }, '취소')));
+      ctl.replaceChildren(h('div', { class: 'swaps' }, list, forced ? null : h('button', { class: 'btn ghost', onclick: () => { if (wasQuiz) B.quizAsked[B.ei] = false; menu(); } }, '취소')));
       window.__battle.swap = (i) => list[i].click();
     });
   }
